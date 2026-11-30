@@ -3,7 +3,13 @@
 Computations, hand proofs and a Lean 4 formalization for the largest `n` such that `{1,…,n}` can be
 split into **two** sets, each *weakly ℓ-sum-free modulo m* (no pairwise distinct `x₁,…,x_ℓ,y` in the
 set with `x₁+⋯+x_ℓ ≡ y (mod m)`).  Notation follows Chappelon–Revuelta–Sanz, *Modular Schur numbers*
-(arXiv:1306.5635).
+(arXiv:1306.5635).  Credit: the identity behind Lemma `wsf_iff_of_card_eq_add_one` (size `ℓ+1`
+sets) is the general-`m` form of [CRS, Lemmas 4.2/5.2]; the class-counting (projection) method is
+[CRS, Props. 3.1/3.2]; for `m=4` the odd/even splitting and the total-sum parity argument for
+`ℓ ≡ 2 (mod 4)` correspond to [CRS, Claims 4.6/4.5], and `WS_4(2,ℓ) ≥ WS_2(2,ℓ)` with the `m=2` values of
+[CRS, Thm 1.3].  The `ℓ+2`-element criterion (`wsf_iff_of_card_eq_add_two`) and everything built on it
+are ours.  The relation to D'Orville–Sim–Wong–Ho (Ramanujan J. 67 (2025), Art. 84) has **not** been
+checked (full text unavailable); do not claim novelty against it.
 
 ## Results
 

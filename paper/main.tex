@@ -94,8 +94,7 @@ $2\ell+2,2\ell+3,2\ell+4$ occur, and that for $\ell\ge m^2$ the value is periodi
 the exact value is given by Theorem~\ref{thm:six}. Together with Theorem~\ref{thm:two} it also gives partial exact values for every $m\equiv6\pmod{12}$ (Corollary~\ref{cor:sixdvd}). The formula of Theorem~\ref{thm:six} agrees with the computed values for every $\ell$ with $2\le\ell\le139$ (exhaustive search up to $\ell=47$, a class-level solver beyond).
 
 \paragraph{Method.}
-The central observation (Lemma~\ref{lem:crit}) is that an $(m,\ell)$-free set with exactly $\ell+2$ elements is characterised by a
-condition on pairs: $T$ is free iff $\sigma(T)\not\equiv 2y+x\pmod m$ for all distinct $x,y\in T$. For odd $m$ the map $a\mapsto2a$
+The main tool (Lemma~\ref{lem:crit}) is a criterion for freeness of sets with $\ell+1$ or $\ell+2$ elements. Part~(b), for $\ell+1$ elements, is the general-$m$ form of the identity used in~\cite[Lemmas~4.2 and~5.2]{CRS13} for $m=2,3$ (the observation that $\sum_{i\ne j}x_i\ne x_j$ for all $j$ means $\sum_i x_i\ne2x_j$). The new ingredient is part~(a), for $\ell+2$ elements: $T$ is free iff $\sigma(T)\not\equiv 2y+x\pmod m$ for all distinct $x,y\in T$, a condition on pairs, and it is on this condition that the whole paper rests. For odd $m$ the map $a\mapsto2a$
 is a bijection of $\Z/m$, and a counting argument combined with a pigeonhole argument shows that any $T\subset[2\ell+3]$ with $\ell+2$ elements violates this condition (Section~\ref{sec:odd}); replacing a single element gives a matching splitting of $[2\ell+2]$. For even $m$ the same condition only constrains
 the elements $x$ of the same parity as $\sigma(T)$, and the real work is to show that such elements are few
 (the \emph{parity lemma}, Sections~\ref{sec:parity}--\ref{sec:two}). For $m=4$ this is a short case analysis; for
@@ -112,7 +111,7 @@ Section~\ref{sec:lean} describes precisely what was formalized.
 \section{Preliminaries}\label{sec:prelim}
 
 For a finite $T\subset\N$ put $\sigma(T)=\sum_{t\in T}t$, and let $T_{\ev}$, $T_{\od}$ be its sets of even and odd elements.
-Residues modulo $m$ are identified with $\Z/m\Z$ whenever convenient.
+Residues modulo $m$ are identified with $\Z/m\Z$ whenever convenient. As in~\cite[Propositions~3.1 and~3.2]{CRS13}, whether a set is $(m,\ell)$-free depends only on its projection onto the multiset of its residues modulo $m$, i.e.\ on the numbers $\mathrm{cnt}_r(A)$ of its elements in each class $r$; this is how the criteria below are used at the level of residue classes in Section~\ref{sec:odd}, Section~\ref{sec:six} and the computations of Section~\ref{sec:data}.
 
 \begin{lemma}[basic facts]\label{lem:basic}
 \begin{enumerate}[label=(\alph*)]
@@ -140,6 +139,9 @@ $T\setminus\{y\}$ has $\ell+1$ elements, so $X=T\setminus\{x,y\}$ for a unique $
 the congruence reads $\sigma(T)-x-y\equiv y$, i.e.\ $\sigma(T)\equiv2y+x$. (b) is identical with $X=U\setminus\{y\}$ and
 $\sigma(U)-y\equiv y$.
 \end{proof}
+\begin{remark}
+Part~(b) is not new: for $m=2$ and $m=3$ it is \cite[Lemma~4.2 and Lemma~5.2]{CRS13}, whose proofs use exactly this identity $\sum_{i\ne j}x_i\equiv x_j\iff\sum_ix_i\equiv2x_j$. Part~(a) is the version one level up (sets with $\ell+2$ elements) and is what makes the argument work for sets of size $\ell+2$, which is where the extremal splittings live.
+\end{remark}
 
 \begin{lemma}[residue classes]\label{lem:classes}
 For $N,q\ge1$ and any residue $a$, the number of $x\in[N]$ with $x\equiv a\pmod q$ lies between $\lfloor N/q\rfloor$ and $\lfloor N/q\rfloor+1$.
@@ -266,6 +268,10 @@ We exhibit splittings; freeness is checked with Lemma~\ref{lem:crit} and the sum
 \emph{$\ell$ odd, $n=2\ell+4$.} Let $e_0=2$ if $\ell\equiv1$ and $e_0=4$ if $\ell\equiv3\pmod 4$ and put $A=(\{\text{odd}\}\setminus\{1\})\cup\{e_0\}$, $B=(\{\text{even}\}\setminus\{e_0\})\cup\{1\}$, both of size $\ell+2$. The sum of the odd numbers of $[n]$ is $(\ell+2)^2\equiv1$, hence $\sigma(A)\equiv1-1+e_0\equiv e_0\pmod 4$. The sum of the even numbers is $(\ell+2)(\ell+3)$, which is $\equiv0$ for $\ell\equiv1$ and $\equiv2$ for $\ell\equiv3$, so in both cases $\sigma(B)=(\ell+2)(\ell+3)-e_0+1\equiv3\pmod4$. For distinct $x,y\in A$: if $x$ and $y$ are odd then $2y+x$ is odd whereas $\sigma(A)$ is even; if $x=e_0$ then $y$ is odd and $2y+x\equiv2+e_0\not\equiv e_0$; if $y=e_0$ then $x$ is odd and the parities differ. For $B$, the verification is identical to the previous case. So $A,B$ are free.
 \end{proof}
 
+\begin{remark}[relation to modulus $2$]\label{rem:four-two}
+By Lemma~\ref{lem:basic}(b), $\WS_4(2,\ell)\ge\WS_2(2,\ell)$, and \cite[Theorem~1.3]{CRS13} gives $\WS_2(2,\ell)=2\ell+1$ for $\ell$ even and $\WS_2(2,\ell)=2\ell+2$ for $\ell$ odd. For $\ell\equiv2\pmod4$ Theorem~\ref{thm:four} gives $\WS_4(2,\ell)=2\ell+1=\WS_2(2,\ell)$: passing from modulus $2$ to modulus $4$ gains nothing there, which explains why this residue class is the smallest case. The splitting of $[2\ell+1]$ into odd and even numbers used in the proof of the lower bound is the construction of~\cite[Claim~4.6]{CRS13}, and case~(iii) of the upper-bound proof is a modulo-$4$ version of the parity argument on the total sum in~\cite[Claim~4.5]{CRS13}. For $\ell$ odd and for $\ell\equiv0\pmod4$ the value of $\WS_4(2,\ell)$ is strictly larger than that of $\WS_2(2,\ell)$ ($2\ell+4>2\ell+2$ and $2\ell+3>2\ell+1$), so the modulus-$2$ results of~\cite{CRS13} give neither the lower nor the upper bound there.
+\end{remark}
+
 \section{Moduli divisible by \texorpdfstring{$4$}{4}}\label{sec:fourdvd}
 
 \begin{theorem}[parity lemma for $4\mid m$]\label{thm:PL}
@@ -360,7 +366,7 @@ Lemma~\ref{lem:PLtwo} gives $\mathrm{PL}(m,\ell,\lfloor\ell/2\rfloor)$, and $2\l
 The value $\WS_m(2,\ell)$ for $m\equiv2\pmod 4$ is not determined by Theorem~\ref{thm:two}. For $m=6$ we can determine it, but the proof of Theorem~\ref{thm:six} contains two finite verifications for which we give no hand proof: they were carried out by evaluation in the Lean kernel (\texttt{decide}, without \texttt{native\_decide}).
 We outline the proof, writing $k\in\{3,4\}$ for $n=2\ell+k$ and $\ell=18j+i$ with $0\le i<18$, $j\ge2$.
 \begin{enumerate}[label=\textbf{S\arabic*.},nosep,leftmargin=*]
-\item \emph{Class-level criterion.} Let $\mathrm{cnt}_r(A)$ be the number of elements of $A$ in class $r\bmod6$. By Lemma~\ref{lem:crit}, a set $A$ with $\ell+2$ elements is free iff there are no classes $a\ne b$ with $\mathrm{cnt}_a,\mathrm{cnt}_b\ge1$ and $\sigma(A)\equiv2a+b$ and no class $a$ with $\mathrm{cnt}_a\ge2$ and $\sigma(A)\equiv3a$; a set with $\ell+1$ elements is free iff $\sigma(A)\not\equiv2a$ for every class with $\mathrm{cnt}_a\ge1$. So freeness depends only on the \emph{type} of $A$ (for each class: $0$, $1$ or $\ge2$ elements) and on $\sigma(A)\bmod6$.
+\item \emph{Class-level criterion} (the projection method of~\cite[Propositions~3.1, 3.2]{CRS13}). Let $\mathrm{cnt}_r(A)$ be the number of elements of $A$ in class $r\bmod6$. By Lemma~\ref{lem:crit}, a set $A$ with $\ell+2$ elements is free iff there are no classes $a\ne b$ with $\mathrm{cnt}_a,\mathrm{cnt}_b\ge1$ and $\sigma(A)\equiv2a+b$ and no class $a$ with $\mathrm{cnt}_a\ge2$ and $\sigma(A)\equiv3a$; a set with $\ell+1$ elements is free iff $\sigma(A)\not\equiv2a$ for every class with $\mathrm{cnt}_a\ge1$. So freeness depends only on the \emph{type} of $A$ (for each class: $0$, $1$ or $\ge2$ elements) and on $\sigma(A)\bmod6$.
 \item \emph{Sizes.} By Lemma~\ref{lem:PLtwo} and Proposition~\ref{prop:reduction}(a), $[2\ell+4]$ contains no free set with $\ell+3$ elements. Hence a splitting of $[2\ell+3]$ has parts of sizes $\ell+2,\ell+1$ and a splitting of $[2\ell+4]$ has parts of sizes $\ell+2,\ell+2$.
 \item \emph{Support (finite check).} A free set with $\ell+2$ elements meets at most $3$ of the $6$ classes. By S1 this is a statement about the $3^6\cdot6=4374$ possible (type, $\sigma\bmod6$) pairs, checked by \texttt{decide}.
 \item \emph{Capacity.} Hence the part $A$ with $\ell+2$ elements lies in exactly three classes, each of size about $n/6$, and misses at most $3$ elements of each of them (a linear-arithmetic check, by \texttt{omega}, for each of the $36$ pairs $(i\bmod18,k)$).
@@ -379,7 +385,7 @@ For the remaining residues the value is only known to lie between $2\ell+f(\ell\
 
 \section{Computational evidence and the case \texorpdfstring{$m\equiv2 \pmod 4$}{m = 2 mod 4}}\label{sec:data}
 
-We computed $\WS_m(2,\ell)$ by exhaustive search over residue-count vectors (a set is free iff a condition on the number of its elements in each class modulo $m$ holds, so one searches over splittings of the vector of class sizes of $[n]$; the program reproduces the Chappelon--Revuelta--Sanz formulas for $m=2,3$). Table~\ref{tab:data} lists $\WS_m(2,\ell)-2\ell$.
+We computed $\WS_m(2,\ell)$ by exhaustive search over residue-count vectors, following the projection method of~\cite[Propositions~3.1, 3.2]{CRS13} (a set is free iff a condition on the number of its elements in each class modulo $m$ holds, so one searches over splittings of the vector of class sizes of $[n]$; the program reproduces the Chappelon--Revuelta--Sanz formulas for $m=2,3$). Table~\ref{tab:data} lists $\WS_m(2,\ell)-2\ell$.
 
 \begin{table}[h]
 \centering\small
@@ -411,7 +417,7 @@ The proofs follow the arguments above. In particular the parity lemma for $4\mid
 
 \section*{Notes for the authors (remove before submission)}
 \begin{itemize}[nosep]
-\item \textbf{Literature check outstanding.} The closest published work is~\cite{DSWH25} (and the companion paper on non-weak modular Schur numbers~\cite{DSWH25b}). We have only been able to read the abstract of~\cite{DSWH25}. It must be checked whether that paper contains any statement for $k=2$, in particular for prime $m$ (which overlaps with Theorem~\ref{thm:odd}); the introduction should then be revised to state precisely what is new.
+\item \textbf{Literature check partly done.} \cite{CRS13} has been read: Lemma~\ref{lem:crit}(b) generalises its Lemmas~4.2/5.2, the residue-class/projection method is its Propositions~3.1/3.2, and the odd/even construction and the parity argument for $m=4$, $\ell\equiv2\pmod 4$ are its Claims~4.6/4.5 (see the remark after Theorem~\ref{thm:four}); the statement about $m=3$ in the introduction was checked against its Theorem~1.4. \textbf{Still outstanding:} the closest published work is~\cite{DSWH25} (and the companion paper on non-weak modular Schur numbers~\cite{DSWH25b}). We have only been able to read the abstract of~\cite{DSWH25}. It must be checked whether that paper contains any statement for $k=2$, in particular for prime $m$ (which overlaps with Theorem~\ref{thm:odd}); the introduction should then be revised to state precisely what is new.
 \item The proofs here follow the machine-checked proofs, but the typeset text is a human-readable summary and was not itself machine-checked; in particular small numerical constants (e.g.\ in Step~2 of Theorem~\ref{thm:PL}) should be re-verified against the Lean files when editing.
 \item Disclosure of AI assistance in producing proofs, computations and the Lean formalization must follow the policy of the target venue.
 \item The ranges of $\ell$ are not optimal. For odd $m$ the proved range is $4\ell\ge m(m+3)$ (the lower bound needs only $\ell\ge m+1$) while computations suggest that the upper-bound argument already works from about $\ell\approx3m$ on ($\Theta(m)\le65$ for $m\le23$); for $4\mid m$ the range $\ell\ge m^2$ comes from the integrality step in Step~3 of Theorem~\ref{thm:PL} and the true range appears to be much smaller (formula valid from $\ell=7$ for $m=24$). Closing this gap would require a genuinely sharper structural argument.
