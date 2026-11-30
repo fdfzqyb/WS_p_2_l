@@ -1,5 +1,7 @@
 # Two-colour modular weak Schur numbers `WS_m(2,ℓ)`
 
+Author: Gerard Ni.  The proofs, programs, Lean files and paper text were produced with AI assistance (Claude Code); see the section "Use of AI tools" in `paper/main.tex`.
+
 Computations, hand proofs and a Lean 4 formalization for the largest `n` such that `{1,…,n}` can be
 split into **two** sets, each *weakly ℓ-sum-free modulo m* (no pairwise distinct `x₁,…,x_ℓ,y` in the
 set with `x₁+⋯+x_ℓ ≡ y (mod m)`).  Notation follows Chappelon–Revuelta–Sanz, *Modular Schur numbers*
@@ -38,7 +40,7 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
   That paper proves `kℓ ≤ WS_m(k,ℓ) ≤ kℓm−1` (Prop. 2.2, Thm 7.3), determines `WS_m(1,ℓ)` for `ℓ ≥ m`
   (Thms 3.4, 5.3, 5.5) and gives, for **`k ≥ 6m`** and `ℓ ≥ m(k+1)−1`, an upper bound (Thm 7.5) that is
   attained for prime `m`, `ℓ ≢ 1 (mod m)` (Thm 7.8).  Every exact value for `k` colours there needs
-  `k ≥ 6m`, so it contains no exact value for `k = 2` beyond `m ≤ 3` (from CRS13); its general bounds for
+  `k ≥ 6m`, so, apart from `m ≤ 3` (from CRS13) and the trivial case `ℓ = 1` (`WS_m(k,1) = km`, Thm 2.3), it contains no exact value for `k = 2`; its general bounds for
   `k = 2` are `2ℓ ≤ WS ≤ 2ℓm−1`, far from `2ℓ+O(1)`.  The `k = 2` theorems in this repository are therefore
   not covered by it.  Overlaps in method: the size-`ℓ+1` criterion also appears there as Lemma 3.2
   (`k = 1`, even moduli), and the invertibility of 2 modulo an odd modulus is used in its Lemma 5.4 (`k = 1`).
