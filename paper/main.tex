@@ -32,7 +32,7 @@
 \begin{abstract}
 For positive integers $m,\ell$, a set $S\subset\N$ is \emph{weakly $\ell$-sum-free modulo $m$} if it contains no pairwise
 distinct $x_1,\dots,x_\ell,y$ with $x_1+\dots+x_\ell\equiv y \pmod m$. Let $\WS_m(2,\ell)$ be the largest $n$ such that
-$\{1,\dots,n\}$ can be split into two such sets. We determine $\WS_m(2,\ell)$ for every odd $m\ge5$ and $\ell\ge m^2$
+$\{1,\dots,n\}$ can be split into two such sets. We determine $\WS_m(2,\ell)$ for every odd $m\ge5$ and $4\ell\ge m(m+3)$
 (it equals $2\ell+2$), for $m=4$ and every $\ell\ge2$ (it equals $2\ell+4$, $2\ell+3$ or $2\ell+1$ according to
 $\ell \bmod 4$), and for every $m\ge 8$ divisible by $4$ and $\ell\ge m^2$ (it equals $2\ell+4$ for odd $\ell$ and $2\ell+3$ for
 even $\ell$). The proofs are elementary: a counting argument plus a pigeonhole principle for odd moduli, and, for even moduli,
@@ -61,7 +61,7 @@ we have not been able to consult its full text (see the notes at the end).
 In this note we look at the smallest nontrivial number of colours, $k=2$, and at moduli beyond $3$.
 
 \begin{theorem}[odd moduli]\label{thm:odd}
-Let $m\ge5$ be odd and $\ell\ge m^2$. Then $\WS_m(2,\ell)=2\ell+2$.
+Let $m\ge5$ be odd and $4\ell\ge m(m+3)$. Then $\WS_m(2,\ell)=2\ell+2$.
 \end{theorem}
 
 \begin{theorem}[modulus $4$]\label{thm:four}
@@ -76,15 +76,16 @@ Let $m\ge8$ with $4\mid m$ and $\ell\ge m^2$. Then $\WS_m(2,\ell)=2\ell+4$ if $\
 \end{theorem}
 
 Thus for $\ell\equiv 2 \pmod 4$ the value for $m=4$ is smaller than for the larger multiples $m$ of $4$ (in the range $\ell\ge m^2$).
-The hypothesis $\ell\ge m^2$ is certainly not sharp: exhaustive computation (Section~\ref{sec:data}) shows that the formulas hold from much
+The hypotheses on $\ell$ are certainly not sharp: exhaustive computation (Section~\ref{sec:data}) shows that the formulas hold from much
 smaller $\ell$ on for the moduli we tested ($\ell\ge 6$ for $m=5,9$, $\ell\ge9$ for $m=7$, $\ell\ge3$ for $m=8,12$).
+In Theorem~\ref{thm:odd} the range $4\ell\ge m(m+3)$ comes from a counting argument; the lower bound $2\ell+2\le\WS_m(2,\ell)$ already holds for $\ell\ge m+1$ (Proposition~\ref{prop:oddlow}). Computations suggest that the true range is of order $m$ rather than $m^2$ (Section~\ref{sec:data}), but a proof of this would need new ideas. The range $\ell\ge m^2$ in Theorem~\ref{thm:fourdvd} was not improved.
 For $m\equiv2\pmod 4$ the computed values behave differently (they appear to be periodic in $\ell$ with a longer period;
 for $m=6$ the data are consistent with period $18$) and we have no general statement.
 
 \paragraph{Method.}
 The central observation (Lemma~\ref{lem:crit}) is that an $(m,\ell)$-free set with exactly $\ell+2$ elements is characterised by a
 condition on pairs: $T$ is free iff $\sigma(T)\not\equiv 2y+x\pmod m$ for all distinct $x,y\in T$. For odd $m$ the map $a\mapsto2a$
-is a bijection of $\Z/m$, and a pigeonhole argument shows that any $T\subset[2\ell+3]$ with $\ell+2$ elements violates this condition (Section~\ref{sec:odd}); a swapping argument gives a matching splitting of $[2\ell+2]$. For even $m$ the same condition only constrains
+is a bijection of $\Z/m$, and a counting argument combined with a pigeonhole argument shows that any $T\subset[2\ell+3]$ with $\ell+2$ elements violates this condition (Section~\ref{sec:odd}); replacing a single element gives a matching splitting of $[2\ell+2]$. For even $m$ the same condition only constrains
 the elements $x$ of the same parity as $\sigma(T)$, and the real work is to show that such elements are few
 (the \emph{parity lemma}, Sections~\ref{sec:parity}--\ref{sec:fourdvd}). For $m=4$ this is a short case analysis; for
 $4\mid m$ it is a counting argument with one delicate extremal case, ruled out by a parity argument.
@@ -138,48 +139,53 @@ The even numbers in $[2k]$ are $k$ in number with sum $k(k+1)$; the odd numbers 
 \section{Odd moduli}\label{sec:odd}
 
 \begin{proposition}[upper bound]\label{prop:oddup}
-Let $m$ be odd and $\ell\ge m^2$. If $S\subset[2\ell+3]$ is $(m,\ell)$-free then $|S|\le\ell+1$. In particular $2\ell+3$ is not splittable.
+Let $m$ be odd and $4\ell\ge m(m+3)$. If $S\subset[2\ell+3]$ is $(m,\ell)$-free then $|S|\le\ell+1$. In particular $2\ell+3$ is not splittable.
 \end{proposition}
 \begin{proof}
-Put $N=2\ell+3$, $k=\lfloor N/m\rfloor$. Suppose $|S|\ge \ell+2$ and choose $T\subset S$ with $|T|=\ell+2$; $T$ is free
-by Lemma~\ref{lem:basic}(a). Let $\sigma=\sigma(T)$ and let $H\subset\Z/m$ be the set of residues containing at least two elements of $T$; put $h=|H|$.
-By Lemma~\ref{lem:classes} every class has at most $k+1$ elements of $[N]$, and classes outside $H$ contain at most one element of $T$, so
-\[ \ell+2=|T|\le h(k+1)+(m-h)=hk+m. \]
-We claim $2h\ge m+1$. Otherwise $2h\le m$, hence $2h\le m-1$ since $m$ is odd, so $(2h+1)k\le mk\le N=2\ell+3$. Since $N\ge 2m^2+3$, we have $k\ge 2m$. Therefore
-$2hk\le 2\ell+3-k\le2\ell+3-2m$, and $2(\ell+2)\le 2hk+2m\le 2\ell+3$, a contradiction.
+Put $N=2\ell+3$, $k=\lfloor N/m\rfloor$ and $r=N-km$, so $0\le r<m$. From $2N=4\ell+6>m(m+3)$ and $N<m(k+1)$ we get $m+3<2(k+1)$, hence $2k\ge m+3$ because $m$ is odd.
 
-As $m$ is odd, $a\mapsto 2a$ and $b\mapsto\sigma-b$ are bijections of $\Z/m$, so $2H$ and $\sigma-H$ both have $h$ elements, and $2h>m$ forces
-$2H\cap(\sigma-H)\ne\emptyset$: there are $a,b\in H$ with $2a+b\equiv\sigma$. Choose $y\in T$ in the class $a$ and $x\in T$ in the class $b$, with $x\ne y$ (possible: if $a\ne b$ they are in different classes; if $a=b$ the class has at least two elements).
-Then $\sigma\equiv 2y+x$, contradicting Lemma~\ref{lem:crit}(a).
+Suppose $|S|\ge\ell+2$ and choose $T\subset S$ with $|T|=\ell+2$; $T$ is free by Lemma~\ref{lem:basic}(a). Let $\sigma=\sigma(T)$, let $\mu_a$ be the number of elements of $T$ in the class $a\in\Z/m$ and $c_a$ the number of elements of $[N]$ in that class. Call $a$ \emph{fixed} if $3a=\sigma$. We use Lemma~\ref{lem:crit}(a) in the form: there are no distinct $x,y\in T$ with $2y+x\equiv\sigma$.
+
+\emph{(i)} If $a$ is fixed then $\mu_a\le1$: two distinct elements $x,y$ of the class $a$ would give $2y+x\equiv3a=\sigma$. If $a\ne b$ are classes with $\mu_a,\mu_b\ge1$, then $b\ne\sigma-2a$: otherwise pick $y\in T$ in the class $a$ and $x\in T$ in the class $b$; then $x\ne y$ and $2y+x\equiv\sigma$.
+
+\emph{(ii)} Let $S_*$ be the set of non-fixed classes $a$ with $\mu_a\ge1$, and $F$ the set of fixed classes with $\mu_a\ge1$; put $s=|S_*|$, $f=|F|$. The three sets $2S_*$, $\sigma-S_*$ and $2F$ are subsets of $\Z/m$ of sizes $s,s,f$ (the maps $a\mapsto2a$ and $a\mapsto\sigma-a$ are injective since $m$ is odd), and they are pairwise disjoint: $2a=\sigma-b$ with $a,b\in S_*$ is impossible (for $a=b$ the class would be fixed; for $a\ne b$ it contradicts (i)); $2a=2g$ with $a\in S_*$, $g\in F$ forces $a=g$, which is both fixed and non-fixed; $\sigma-a=2g$ with $3g=\sigma$ forces $a=g$ again. Hence
+\begin{equation}\label{eq:2sf}
+2s+f\le m.
+\end{equation}
+
+\emph{(iii)} By (i), $\ell+2=|T|=\sum_a\mu_a\le\sum_{a\in S_*}c_a+f$. By Lemma~\ref{lem:classes}, $k\le c_a\le k+1$ for every $a$, and $\sum_ac_a=N$. Therefore $\sum_{a\in S_*}c_a\le(k+1)s$, and also $\sum_{a\in S_*}c_a\le N-(m-s)k=ks+r$. Altogether
+\begin{equation}\label{eq:star}
+\ell+2\le ks+\min(s,r)+f.
+\end{equation}
+
+\emph{(iv)} We show that \eqref{eq:2sf}, \eqref{eq:star}, $N=km+r$ and $2k\ge m+3$ are contradictory. Note $2(\ell+2)=km+r+1$.
+If $f\le1$, then $2s+1\le m$ (as $m$ is odd), so $2ks\le km-k$, and \eqref{eq:star} gives $km+r+1\le km-k+2\min(s,r)+2f\le km-k+s+r+2f$, i.e.\ $k+1\le s+2f\le\frac{m-1}2+2$, so $2k\le m+1$, a contradiction.
+If $f\ge2$, then $2s+3\le m$ (again by parity) and $f\le m-2s$. Write $k=k'+1$. From \eqref{eq:star}, $\min(s,r)\le s$ and $f\le m-2s$ we get $\ell+2\le k's+m$, so $2\ell+4\le2k's+2m\le k'(m-3)+2m$. Since $2\ell+4=k'm+m+r+1$, this gives $3k'+r+1\le m$. But $2k\ge m+3$ means $k'\ge(m+1)/2$, so $3k'+1>m$, a contradiction.
 \end{proof}
 
-\begin{lemma}[swapping]\label{lem:swap}
-Let $P\subset\N$ be finite, $r\in\Z/m$, and let $E,F\subset P$ have $|E|=|F|=m-1$, with all elements of $E$ in the class $r$ and all
-elements of $F$ in the class $r+1$. Let $m-1\le w$ and $w+(m-1)\le|P|$. Then for every $\tau\in\Z/m$ there is $W\subset P$ with $|W|=w$ and $\sigma(W)\equiv\tau\pmod m$.
+\begin{lemma}[one replacement]\label{lem:swap}
+Let $P\subset\N$ be finite and let $Q\subset\Z/m$ be such that (a) $P$ contains at least two elements of every class $q\in Q$, and (b) for every $d\ne0$ in $\Z/m$ there is $a\in Q$ with $a+d\in Q$. Let $|Q|\le w\le|P|-|Q|$. Then for every $\tau\in\Z/m$ there is $W\subset P$ with $|W|=w$ and $\sigma(W)\equiv\tau\pmod m$.
 \end{lemma}
 \begin{proof}
-$E,F$ are disjoint. Choose $X\subset P\setminus(E\cup F)$ with $|X|=w-(m-1)$ (possible since $|P\setminus(E\cup F)|=|P|-2(m-1)\ge w-(m-1)$) and
-put $W_0=E\cup X$, so $|W_0|=w$ and $W_0\cap F=\emptyset$. Let $j\in\{0,\dots,m-1\}$ be the residue of $\tau-\sigma(W_0)$, choose $E_j\subset E$ and
-$F_j\subset F$ with $|E_j|=|F_j|=j$ and put $W=(W_0\setminus E_j)\cup F_j$. Then $|W|=w$ and
-$\sigma(W)\equiv\sigma(W_0)-jr+j(r+1)=\sigma(W_0)+j\equiv\tau$.
+For each $q\in Q$ choose distinct $x_q,y_q\in P$ in the class $q$. The sets $X=\{x_q\}$ and $Y=\{y_q\}$ are disjoint and each has $|Q|$ elements. Choose $Z\subset P\setminus(X\cup Y)$ with $|Z|=w-|Q|$ (possible as $|P|-2|Q|\ge w-|Q|$) and put $W_0=X\cup Z$, so $|W_0|=w$ and $W_0\cap Y=\emptyset$. If $d:=\tau-\sigma(W_0)\equiv0$ take $W=W_0$. Otherwise choose $a\in Q$ with $a+d\in Q$ and put $W=(W_0\setminus\{x_a\})\cup\{y_{a+d}\}$. Then $|W|=w$ and $\sigma(W)\equiv\sigma(W_0)-a+(a+d)=\tau$.
 \end{proof}
 
 \begin{proposition}[lower bound]\label{prop:oddlow}
-Let $m\ge5$ be odd and $\ell\ge m^2$. Then $2\ell+2$ is $(m,\ell)$-splittable.
+Let $m\ge5$ be odd and $\ell\ge m+1$. Then $2\ell+2$ is $(m,\ell)$-splittable.
 \end{proposition}
 \begin{proof}
 Let $n=2\ell+2$ and $t=(\ell+1)(2\ell+3)=\sigma([n])$. Since $2$ is invertible modulo $m$ we can choose $u\ne v$ in $\Z/m$ with $2(u+v)\equiv t$
-(take $(u,v)=(0,t/2)$ if $t\not\equiv0$ and $(1,-1)$ otherwise). Since $m\ge5$ there is a residue $r\notin\{u,v,u-1,v-1\}$; then neither $r$ nor $r+1$ is in $\{u,v\}$.
-Let $C_a=\{x\in[n]:x\equiv a\}$ and $P=[n]\setminus(C_u\cup C_v)$, and put $c=\lfloor n/m\rfloor$. By Lemma~\ref{lem:classes}, $c\le|C_a|\le c+1$, and $5c\le mc\le n$, $\ell\ge m^2\ge5m$.
-Hence $c\ge2m$, so we can pick $E\subset C_r$, $F\subset C_{r+1}$ of size $m-1$, inside $P$. Put $w=\ell+1-|C_v|$. Then
-\[ w\ge\ell-c\ge\tfrac{3\ell-2}{5}\ge m-1,\qquad |P|-w=\ell+1-|C_u|\ge\ell-c\ge m-1. \]
+(take $(u,v)=(0,t/2)$ if $t\not\equiv0$ and $(1,-1)$ otherwise). Let $C_a=\{x\in[n]:x\equiv a\}$, $P=[n]\setminus(C_u\cup C_v)$, $Q=\Z/m\setminus\{u,v\}$, and $c=\lfloor n/m\rfloor$. By Lemma~\ref{lem:classes}, $c\le|C_a|\le c+1$. We check the hypotheses of Lemma~\ref{lem:swap}.
+(a) $c\ge2$ because $n\ge2m+4$; every class in $Q$ lies entirely in $P$.
+(b) Given $d\ne0$ choose $a\notin\{u,v,u-d,v-d\}$, possible since $m\ge5$; then $a,a+d\in Q$.
+Moreover $c\le\ell-m+2$: otherwise $mc\ge m(\ell-m+3)$, and with $mc\le n=2\ell+2$ we get $(m-2)\ell\le(m-1)(m-2)$, i.e.\ $\ell\le m-1$. Put $w=\ell+1-|C_v|$. Then $w\ge\ell-c\ge m-2=|Q|$ and $|P|-w=\ell+1-|C_u|\ge\ell-c\ge m-2=|Q|$ (recall $|P|=n-|C_u|-|C_v|$).
 By Lemma~\ref{lem:swap} there is $W\subset P$ with $|W|=w$ and $\sigma(W)\equiv2u-\sigma(C_v)$. Let $U=C_v\cup W$ and $V=[n]\setminus U$.
 Then $|U|=\ell+1=|V|$, $\sigma(U)\equiv2u$, and $\sigma(V)\equiv t-2u\equiv2v$. No element of $U$ is $\equiv u$ (elements of $C_v$ are $\equiv v\ne u$; elements of $W\subset P$ avoid the class $u$), and no element of $V$ is
 $\equiv v$ (since $C_v\subset U$). If $\sigma(U)\equiv2y$ for some $y\in U$ then $2y\equiv2u$, so $y\equiv u$, which is impossible; similarly for $V$. By Lemma~\ref{lem:crit}(b), $U$ and $V$ are free.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:odd}]
-Proposition~\ref{prop:oddlow} shows that $2\ell+2$ is splittable, and Proposition~\ref{prop:oddup} together with Lemma~\ref{lem:basic}(c) shows that no $n\ge2\ell+3$ is.
+If $4\ell\ge m(m+3)$ and $m\ge5$ then $\ell\ge2m\ge m+1$, so $2\ell+2$ is splittable by Proposition~\ref{prop:oddlow}; Proposition~\ref{prop:oddup} together with Lemma~\ref{lem:basic}(c) shows that no $n\ge2\ell+3$ is.
 \end{proof}
 
 \section{The parity lemma and its consequences for even moduli}\label{sec:parity}
@@ -315,21 +321,34 @@ We computed $\WS_m(2,\ell)$ by exhaustive search over residue-count vectors (a s
 \caption{Values of $\WS_m(2,\ell)-2\ell$, computed by exhaustive search.}\label{tab:data}
 \end{table}
 
+\paragraph{Thresholds for odd $m$.}
+Let $\Theta(m)$ be the largest $\ell$ for which some $(m,\ell)$-free set with $\ell+2$ elements exists inside $[2\ell+3]$; this is exactly the situation that the proof of Proposition~\ref{prop:oddup} has to exclude, and it can be decided exactly by a constraint-solver on residue-count vectors. Proposition~\ref{prop:oddup} shows $\Theta(m)<m(m+3)/4$. The computed values are:
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$m$ & 5 & 7 & 9 & 11 & 13 & 15 & 17 & 19 & 21 & 23\\
+$\Theta(m)$ & 5 & 11 & 9 & 6 & 27 & 19 & 44 & 15 & 45 & 65\\
+$m(m+3)/4$ & 10 & 17.5 & 27 & 38.5 & 52 & 67.5 & 85 & 104.5 & 126 & 149.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+(For $m\ge19$ only $\ell\le260$ was scanned.) So our proven range is a factor $2$--$3$ above the method's true limit for these moduli, and the limit itself looks like $O(m)$, though irregular in $m$. These values do not prove that $\WS_m(2,\ell)\ne2\ell+2$ below $\Theta(m)$, but it does happen: for $m=13$ the exhaustive search gives $\WS_{13}(2,17)=38=2\ell+4$.
+
 For $m=5,7,9$ the value stabilises at $2$ from $\ell=6,9,6$ on, for $m=8,12$ it alternates $3,4$ from $\ell=3$ on, as predicted by Theorems~\ref{thm:odd} and \ref{thm:fourdvd}. We also computed the corresponding numbers up to $m=24$ (and $\ell\le 40$ for $m\le8$) and found the same alternation for $m=16,20,24$. For $m\equiv2 \pmod4$ ($m=6,10,14,18$) the values lie in $\{2,3,4\}$ without such a simple pattern; for $m=6$ the data up to $\ell=47$ are consistent with period $18$. The parity argument of Section~\ref{sec:fourdvd} breaks down for these moduli, because $M=m/2$ is odd and the residues modulo $M$ no longer see the class modulo~$4$. For comparison, the values for more colours behave differently: e.g.\ $\WS_5(k,\ell)$ for $\ell=6,\dots,8$ is $14,16,18$ ($k=2$), $23,27,30$ ($k=3$), $32,38,41$ ($k=4$) and $40,54,64$ ($k=5$); in the range computed ($6\le\ell\le10$) the excess $\WS_5(k,\ell)-k\ell$ stays small for $k<5$, whereas for $k=5$ it increases quickly with $\ell$, which is consistent with the possibility of putting a whole nonzero residue class into one colour once $k\ge m$. We do not pursue more than two colours here.
 
 \section{The Lean formalization}\label{sec:lean}
 
 The development is in the repository \url{https://github.com/fdfzqyb/WS_p_2_l} (directory \texttt{lean/}), written for Lean~4.36 and Mathlib. It builds without \texttt{sorry} and the main theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The definitions are: \texttt{WSF m l S} (no $X\subseteq S$ with $|X|=\ell$ and $y\in S\setminus X$ with $\sum X\equiv y\ (m)$), \texttt{Feasible m l n} ($[n]$ is a disjoint union of two such sets) and \texttt{IsWS m l n} ($n$ is the greatest feasible number). The theorems formalized are
-\texttt{isWS\_odd} (Theorem~\ref{thm:odd}), \texttt{isWS\_four\_odd}, \texttt{isWS\_four\_zero}, \texttt{isWS\_four\_two} (Theorem~\ref{thm:four}) and \texttt{isWS\_four\_dvd} (Theorem~\ref{thm:fourdvd}), the last one via \texttt{pl\_four\_dvd} (Theorem~\ref{thm:PL}).
-The proofs follow the arguments above. In particular the parity lemma for $4\mid m$ is proved in the files \texttt{PLCount}, \texttt{PLRes}, \texttt{PLArith}, \texttt{PLSat}, \texttt{PLMain}: \texttt{pl\_core} carries out Steps~0--4 and shows that either $|X|\le\ell/2$ or the extremal case of Step~3 occurs; \texttt{pl\_saturated\_false} derives property~(4) from that case, and \texttt{no\_alternating\_set} is the parity argument of Step~5. The formal statements quantify over naturals with explicit hypotheses ($m$ odd, $5\le m$, $m^2\le \ell$, etc.) exactly as in the theorems.
+\texttt{isWS\_odd2} (Theorem~\ref{thm:odd}; the earlier version \texttt{isWS\_odd} with $\ell\ge m^2$ is kept), \texttt{isWS\_four\_odd}, \texttt{isWS\_four\_zero}, \texttt{isWS\_four\_two} (Theorem~\ref{thm:four}) and \texttt{isWS\_four\_dvd} (Theorem~\ref{thm:fourdvd}), the last one via \texttt{pl\_four\_dvd} (Theorem~\ref{thm:PL}).
+The proofs follow the arguments above. In particular the parity lemma for $4\mid m$ is proved in the files \texttt{PLCount}, \texttt{PLRes}, \texttt{PLArith}, \texttt{PLSat}, \texttt{PLMain}: \texttt{pl\_core} carries out Steps~0--4 and shows that either $|X|\le\ell/2$ or the extremal case of Step~3 occurs; \texttt{pl\_saturated\_false} derives property~(4) from that case, and \texttt{no\_alternating\_set} is the parity argument of Step~5. The formal statements quantify over naturals with explicit hypotheses ($m$ odd, $5\le m$, $m(m+3)\le 4\ell$, etc.) exactly as in the theorems.
 
 \section*{Notes for the authors (remove before submission)}
 \begin{itemize}[nosep]
 \item \textbf{Literature check outstanding.} The closest published work is~\cite{DSWH25} (and the companion paper on non-weak modular Schur numbers~\cite{DSWH25b}). We have only been able to read the abstract of~\cite{DSWH25}. It must be checked whether that paper contains any statement for $k=2$, in particular for prime $m$ (which overlaps with Theorem~\ref{thm:odd}); the introduction should then be revised to state precisely what is new.
 \item The proofs here follow the machine-checked proofs, but the typeset text is a human-readable summary and was not itself machine-checked; in particular small numerical constants (e.g.\ in Step~2 of Theorem~\ref{thm:PL}) should be re-verified against the Lean files when editing.
 \item Disclosure of AI assistance in producing proofs, computations and the Lean formalization must follow the policy of the target venue.
-\item The hypotheses $\ell\ge m^2$ are not optimal; a cheap improvement would be to determine the true thresholds computationally and prove a linear bound.
+\item The ranges of $\ell$ are not optimal. For odd $m$ the proved range is $4\ell\ge m(m+3)$ (the lower bound needs only $\ell\ge m+1$) while computations suggest that the upper-bound argument already works from about $\ell\approx3m$ on ($\Theta(m)\le65$ for $m\le23$); for $4\mid m$ the range $\ell\ge m^2$ comes from the integrality step in Step~3 of Theorem~\ref{thm:PL} and the true range appears to be much smaller (formula valid from $\ell=7$ for $m=24$). Closing this gap would require a genuinely sharper structural argument.
 \end{itemize}
 
 \begin{thebibliography}{99}

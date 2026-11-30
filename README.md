@@ -9,10 +9,12 @@ set with `x₁+⋯+x_ℓ ≡ y (mod m)`).  Notation follows Chappelon–Revuelta
 
 | Modulus | Statement | Hand proof | Lean |
 |---|---|---|---|
-| odd `m ≥ 5`, `ℓ ≥ m²` | `WS_m(2,ℓ) = 2ℓ+2` | `notes/WS_p_2_l.md` | **complete** (`isWS_odd`) |
+| odd `m ≥ 5`, `4ℓ ≥ m(m+3)` | `WS_m(2,ℓ) = 2ℓ+2` | `notes/WS_p_2_l.md`, `paper/` | **complete** (`isWS_odd2`; the lower bound `2ℓ+2 ≤ WS_m(2,ℓ)` already holds for `ℓ ≥ m+1`, `feasible_odd2`; the earlier `ℓ ≥ m²` version `isWS_odd` is kept) |
 | `m = 4`, `ℓ ≥ 2` | `2ℓ+4` (ℓ odd), `2ℓ+3` (ℓ ≡ 0 mod 4), `2ℓ+1` (ℓ ≡ 2 mod 4) | yes | **complete** (`isWS_four_odd`, `isWS_four_zero`, `isWS_four_two`) |
 | `4 ∣ m`, `m ≥ 8`, `ℓ ≥ m²` | `2ℓ+4` (ℓ odd), `2ℓ+3` (ℓ even) | yes, including the parity lemma | **complete** (`isWS_four_dvd`; the parity lemma is `pl_four_dvd`) |
 | `m ≡ 2 (mod 4)`, `k ≥ 3` colours | — | none (computational data only) | none |
+
+**On the ranges of `ℓ`.**  For odd `m` the range was tightened from `ℓ ≥ m²` to `4ℓ ≥ m(m+3)`.  Computations (`data/odd_threshold_free_set.txt`) indicate that the upper-bound argument really needs only `ℓ` of order `m` (largest failing `ℓ` is `65` for `m = 23`), so the proved range is not sharp; improving it to a linear bound would need new ideas.  For `4 ∣ m` the range `ℓ ≥ m²` was not improved (observed: the formula holds from `ℓ = 7` for `m = 24`).
 
 Everything in `lean/` compiles with no `sorry` and depends only on `propext`, `Classical.choice`,
 `Quot.sound`; no hypothesis is assumed.  (Earlier versions of `isWS_four_dvd` took the parity lemma
@@ -41,7 +43,7 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
 * `notes/WS_p_2_l.md` — the full hand proofs (written in Chinese) and the computational evidence.
 * `lean/` — Lean 4 (v4.36.0) + Mathlib (v4.36.0) project.  Build with `cd lean && lake exe cache get && lake build`.
   Main files: `Basic.lean` (definitions, criteria), `OddUpper.lean`, `OddLower.lean`, `Swap.lean`,
-  `OddMain.lean` (odd moduli); `Parity.lean`, `Reduction.lean` (parity-lemma reductions);
+  `OddMain.lean` (odd moduli, range `ℓ ≥ m²`); `OddCount.lean`, `OddUpper2.lean`, `Swap2.lean`, `OddLower2.lean`, `OddMain2.lean` (odd moduli, improved range); `Parity.lean`, `Reduction.lean` (parity-lemma reductions);
   `PL4.lean`, `M4Constr.lean`, `M4Upper.lean`, `M4Main.lean` (modulus 4);
   `PLSat.lean`, `PLRes.lean`, `PLArith.lean`, `PLCount.lean`, `PLMain.lean` (the parity lemma for
   `4 ∣ m`, `pl_four_dvd`); `FourDvd.lean` (`4 ∣ m`, `m ≥ 8`).
