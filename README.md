@@ -12,7 +12,7 @@ set with `x₁+⋯+x_ℓ ≡ y (mod m)`).  Notation follows Chappelon–Revuelta
 | odd `m ≥ 5`, `ℓ ≥ m²` | `WS_m(2,ℓ) = 2ℓ+2` | `notes/WS_p_2_l.md` | **complete** (`isWS_odd`) |
 | `m = 4`, `ℓ ≥ 2` | `2ℓ+4` (ℓ odd), `2ℓ+3` (ℓ ≡ 0 mod 4), `2ℓ+1` (ℓ ≡ 2 mod 4) | yes | **complete** (`isWS_four_odd`, `isWS_four_zero`, `isWS_four_two`) |
 | `4 ∣ m`, `m ≥ 8`, `ℓ ≥ m²` | `2ℓ+4` (ℓ odd), `2ℓ+3` (ℓ even) | yes, including the parity lemma | **complete** (`isWS_four_dvd`; the parity lemma is `pl_four_dvd`) |
-| `m ≡ 2 (mod 4)` (`k = 2`) | `2ℓ+2 ≤ WS ≤ 2ℓ+4` **observed**, period `m²/2` in `ℓ`, no closed formula | none (computational evidence only; see the notes) | none |
+| `m ≡ 2 (mod 4)`, `m ≥ 6`, `ℓ ≥ m²` | `2ℓ+2 ≤ WS ≤ 2ℓ+4` (`≤ 2ℓ+3` for even `ℓ`); **exact value not determined** (data: all three values occur, period `m²/2` in `ℓ`, no closed formula) | yes, for the bounds | **complete for the bounds** (`exists_isWS_two_mod_four`) |
 | `k ≥ 3` colours | — | none | none |
 
 Everything in `lean/` compiles with no `sorry` and depends only on `propext`, `Classical.choice`,
@@ -44,7 +44,9 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
   `OddMain.lean` (odd moduli); `Parity.lean`, `Reduction.lean` (parity-lemma reductions);
   `PL4.lean`, `M4Constr.lean`, `M4Upper.lean`, `M4Main.lean` (modulus 4);
   `PLSat.lean`, `PLRes.lean`, `PLArith.lean`, `PLCount.lean`, `PLMain.lean` (the parity lemma for
-  `4 ∣ m`, `pl_four_dvd`); `FourDvd.lean` (`4 ∣ m`, `m ≥ 8`).
+  `4 ∣ m`, `pl_four_dvd`); `FourDvd.lean` (`4 ∣ m`, `m ≥ 8`);
+  `PLTwo.lean` (parity lemma for `m ≡ 2 (mod 4)`, `pl_two_mod_four`), `LowerEven.lean` (lower bound for even `m ≥ 6`),
+  `TwoModFour.lean` (`m ≡ 2 (mod 4)` bounds).
 * `scripts/` — brute-force solvers (`ws2f.cpp`, `wsk.cpp` for general `k`), exhaustive checks of the
   lemmas, the CP-SAT experiment on the parity lemma (`pl_cp.py`), and for `m ≡ 2 (mod 4)` a class-level
   CP-SAT solver (`ws_cls.py`) plus a full-class half-system search (`ws_fc.cpp`, `ws_fc4.cpp`).
