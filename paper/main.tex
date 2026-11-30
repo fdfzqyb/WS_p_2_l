@@ -35,7 +35,9 @@ distinct $x_1,\dots,x_\ell,y$ with $x_1+\dots+x_\ell\equiv y \pmod m$. Let $\WS_
 $\{1,\dots,n\}$ can be split into two such sets. We determine $\WS_m(2,\ell)$ for every odd $m\ge5$ and $4\ell\ge m(m+3)$
 (it equals $2\ell+2$), for $m=4$ and every $\ell\ge2$ (it equals $2\ell+4$, $2\ell+3$ or $2\ell+1$ according to
 $\ell \bmod 4$), and for every $m\ge 8$ divisible by $4$ and $\ell\ge m^2$ (it equals $2\ell+4$ for odd $\ell$ and $2\ell+3$ for
-even $\ell$). The proofs are elementary: a counting argument plus a pigeonhole principle for odd moduli, and, for even moduli,
+even $\ell$). For $m\equiv2\pmod4$ and $\ell\ge m^2$ we show $2\ell+2\le\WS_m(2,\ell)\le2\ell+4$, and we determine $\WS_6(2,\ell)$ exactly for
+$\ell\ge36$ (it depends on $\ell\bmod18$; this last part relies on finite verifications that were carried out inside Lean).
+The proofs are elementary: a counting argument plus a pigeonhole principle for odd moduli, and, for even moduli,
 a ``parity lemma'' that forces all large admissible sets to be almost entirely of one parity. All statements have been
 machine-checked in Lean~4 with Mathlib.
 \end{abstract}
@@ -75,23 +77,34 @@ For $\ell\ge2$,
 Let $m\ge8$ with $4\mid m$ and $\ell\ge m^2$. Then $\WS_m(2,\ell)=2\ell+4$ if $\ell$ is odd and $\WS_m(2,\ell)=2\ell+3$ if $\ell$ is even.
 \end{theorem}
 
+\begin{theorem}[moduli $\equiv2 \pmod4$]\label{thm:two}
+Let $m\ge6$ with $m\equiv2\pmod 4$ and $\ell\ge m^2$. Then $\WS_m(2,\ell)$ exists, $2\ell+2\le\WS_m(2,\ell)\le2\ell+4$, and $\WS_m(2,\ell)\le2\ell+3$ if $\ell$ is even.
+\end{theorem}
+
+\begin{theorem}[modulus $6$]\label{thm:six}
+Let $\ell\ge36$. Then $\WS_6(2,\ell)=2\ell+f(\ell \bmod 18)$, where $f(i)=4$ for $i\in\{1,5\}$, $f(i)=3$ for $i\in\{0,9,10,12,15\}$ and $f(i)=2$ otherwise.
+\end{theorem}
+
 Thus for $\ell\equiv 2 \pmod 4$ the value for $m=4$ is smaller than for the larger multiples $m$ of $4$ (in the range $\ell\ge m^2$).
 The hypotheses on $\ell$ are certainly not sharp: exhaustive computation (Section~\ref{sec:data}) shows that the formulas hold from much
 smaller $\ell$ on for the moduli we tested ($\ell\ge 6$ for $m=5,9$, $\ell\ge9$ for $m=7$, $\ell\ge3$ for $m=8,12$).
 In Theorem~\ref{thm:odd} the range $4\ell\ge m(m+3)$ comes from a counting argument; the lower bound $2\ell+2\le\WS_m(2,\ell)$ already holds for $\ell\ge m+1$ (Proposition~\ref{prop:oddlow}). Computations suggest that the true range is of order $m$ rather than $m^2$ (Section~\ref{sec:data}), but a proof of this would need new ideas. The range $\ell\ge m^2$ in Theorem~\ref{thm:fourdvd} was not improved.
-For $m\equiv2\pmod 4$ the computed values behave differently (they appear to be periodic in $\ell$ with a longer period;
-for $m=6$ the data are consistent with period $18$) and we have no general statement.
+For $m\equiv2\pmod 4$ the situation is different: we can only prove the bounds of Theorem~\ref{thm:two}. Computations show that all three values
+$2\ell+2,2\ell+3,2\ell+4$ occur, and that for $\ell\ge m^2$ the value is periodic in $\ell$ with period $m^2/2$ (checked for $m=6,10,14,18$), but we know no closed formula; for $m=6$
+the exact value is given by Theorem~\ref{thm:six}. The formula of Theorem~\ref{thm:six} agrees with the computed values for every $\ell$ with $2\le\ell\le139$ (exhaustive search up to $\ell=47$, a class-level solver beyond).
 
 \paragraph{Method.}
 The central observation (Lemma~\ref{lem:crit}) is that an $(m,\ell)$-free set with exactly $\ell+2$ elements is characterised by a
 condition on pairs: $T$ is free iff $\sigma(T)\not\equiv 2y+x\pmod m$ for all distinct $x,y\in T$. For odd $m$ the map $a\mapsto2a$
 is a bijection of $\Z/m$, and a counting argument combined with a pigeonhole argument shows that any $T\subset[2\ell+3]$ with $\ell+2$ elements violates this condition (Section~\ref{sec:odd}); replacing a single element gives a matching splitting of $[2\ell+2]$. For even $m$ the same condition only constrains
 the elements $x$ of the same parity as $\sigma(T)$, and the real work is to show that such elements are few
-(the \emph{parity lemma}, Sections~\ref{sec:parity}--\ref{sec:fourdvd}). For $m=4$ this is a short case analysis; for
-$4\mid m$ it is a counting argument with one delicate extremal case, ruled out by a parity argument.
+(the \emph{parity lemma}, Sections~\ref{sec:parity}--\ref{sec:two}). For $m=4$ this is a short case analysis; for
+$4\mid m$ it is a counting argument with one delicate extremal case, ruled out by a parity argument; for $m\equiv2\pmod4$ the
+doubling map is injective on residues of a fixed parity, and the parity lemma becomes an easy counting argument (Lemma~\ref{lem:PLtwo}), but then the exact value depends on
+$\ell$ modulo about $m^2/2$.
 
 \paragraph{Formalization.}
-All results in this paper (Theorems~\ref{thm:odd}, \ref{thm:four}, \ref{thm:fourdvd}) have been formalized in Lean~4~\cite{Lean4} with
+All results in this paper (Theorems~\ref{thm:odd}, \ref{thm:four}, \ref{thm:fourdvd}, \ref{thm:two}, \ref{thm:six}) have been formalized in Lean~4~\cite{Lean4} with
 Mathlib~\cite{Mathlib}; the code is available at \url{https://github.com/fdfzqyb/WS_p_2_l}. The formal proof of the parity lemma for
 $4\mid m$ treats the extremal case (Step~5 of Theorem~\ref{thm:PL}) by the alternating-set argument given below.
 Section~\ref{sec:lean} describes precisely what was formalized.
@@ -311,6 +324,47 @@ The first two statements follow from the splittings used in the proof of Theorem
 Let $4\mid m$, $m\ge8$, $\ell\ge m^2$ (so $\ell\ge m\ge8$ and $2K\le\ell$ for $K=\lfloor\ell/2\rfloor$). Theorem~\ref{thm:PL} gives $\mathrm{PL}(m,\ell,\lfloor\ell/2\rfloor)$. If $\ell$ is odd, Proposition~\ref{prop:reduction}(b) shows that $2\ell+5$ is not splittable and Proposition~\ref{prop:lowfour} that $2\ell+4$ is. If $\ell$ is even, Proposition~\ref{prop:reduction}(c) shows that $2\ell+4$ is not splittable and Proposition~\ref{prop:lowfour} that $2\ell+3$ is.
 \end{proof}
 
+\section{Moduli \texorpdfstring{$m\equiv2\pmod4$}{m = 2 mod 4}}\label{sec:two}
+
+Throughout this section $m=2M$ with $M\ge3$ odd.
+
+\begin{lemma}[parity lemma for $M$ odd]\label{lem:PLtwo}
+Let $m=2M$ with $M$ odd, $\ell\ge m^2$, $T\subset[2\ell+5]$ $(m,\ell)$-free with $|T|=\ell+2$ and $\sigma=\sigma(T)$. Let $X=\{x\in T:x\equiv\sigma\pmod 2\}$. Then $|X|\le\ell/2$. That is, $\mathrm{PL}(m,\ell,\lfloor\ell/2\rfloor)$ holds.
+\end{lemma}
+\begin{proof}
+As in Step~0 of Theorem~\ref{thm:PL}, for $x\in X$ put $\tau(x)=\sigma-x$ (an even residue modulo $m$); the criterion of Lemma~\ref{lem:crit}(a) says that $2y\not\equiv\tau(x)\pmod m$ for all $y\in T\setminus\{x\}$.
+Let $P\subset\Z/m$ be the set of classes of elements of $X$, put $W=\tau(P)$ (so $|W|=|P|$, and $W$ consists of even residues), $D(r)=2r$, and $P_{ok}=\{r\in P: D(r)\notin W\}$. Let $c=\lfloor(2\ell+5)/m\rfloor+1$, an upper bound for the size of a class in $[2\ell+5]$.
+\emph{(1)} For $w\in W$ at most one element $y\in T$ has $2y\equiv w$ (if there were two, one of them would differ from some $x\in X$ with $\tau(x)=w$, contradicting the criterion). So at most $|W|$ elements of $T$ have $D(y)\in W$, and the remaining elements of $X$ lie in classes of $P_{ok}$: $|X|\le|W|+c|P_{ok}|$.
+\emph{(2)} Because $M$ is odd, $D$ is injective on residues of the same parity ($2r\equiv2r'\pmod{2M}$ gives $r\equiv r'\pmod M$, and with equal parities $r\equiv r'\pmod{2M}$). $D(P)$ consists of even residues, of which there are $M$, so $|P|\le M$; and $D(P_{ok})$ lies among the even residues outside $W$, so $|P_{ok}|\le M-|W|$. Since also $|P_{ok}|\le|P|=|W|$, we get $2|P_{ok}|\le M$, hence $2|P_{ok}|\le M-1$ as $M$ is odd.
+\emph{(3)} Therefore $2|X|\le2|W|+2c|P_{ok}|\le2M+c(M-1)=cM+2M-c$. From $cm\le2\ell+5+m$ we get $cM\le\ell+M+2$, and from $cm>2\ell+5\ge2m^2+5$ we get $c\ge2m+1=4M+1\ge3M+2$. Hence $2|X|\le\ell+3M+2-c\le\ell$.
+\end{proof}
+
+\begin{proposition}[lower bound for even $m\ge6$]\label{prop:evenlow}
+Let $m=2M$ with $M\ge3$ and $\ell\ge m^2$. Then $2\ell+2$ is $(m,\ell)$-splittable.
+\end{proposition}
+\begin{proof}
+Let $n=2\ell+2$ and $P=\{x\in[n]:M\nmid x\}$, $Q=\Z/m\setminus\{0,M\}$; $P$ contains all elements of the classes in $Q$, each of which has at least $\lfloor n/m\rfloor\ge2$ elements. For $d\ne0$ pick $a\notin\{0,M,-d,M-d\}$ (possible as $m\ge6$); then $a,a+d\in Q$. Moreover $|P|=n-\lfloor n/M\rfloor\ge\ell+m-1$ since $\ell\ge3m-7$, so $|Q|=m-2\le\ell+1\le|P|-|Q|$. By Lemma~\ref{lem:swap} there is $V\subset P$ with $|V|=\ell+1$ and $\sigma(V)\equiv\ell \bmod 2\in\{0,1\}$ as a residue modulo $m$. Let $U=[n]\setminus V$, $|U|=\ell+1$.
+$\sigma(U)+\sigma(V)=(\ell+1)(2\ell+3)\equiv\ell+1\pmod 2$ and $\sigma(V)\equiv\ell\pmod2$, so $\sigma(U)$ is odd. As $m$ is even, $\sigma(U)\equiv2y\pmod m$ is impossible, so $U$ is free by Lemma~\ref{lem:crit}(b). If $\ell$ is odd, $\sigma(V)$ is odd and $V$ is free for the same reason. If $\ell$ is even, $\sigma(V)\equiv0\pmod m$, and $\sigma(V)\equiv2y\pmod m$ would give $M\mid y$, which is impossible for $y\in V\subset P$; so $V$ is free.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Lemma~\ref{lem:PLtwo} gives $\mathrm{PL}(m,\ell,\lfloor\ell/2\rfloor)$, and $2\lfloor\ell/2\rfloor\le\ell$. By Proposition~\ref{prop:reduction}(b),(c), $2\ell+5$ is not splittable for $\ell$ odd and $2\ell+4$ is not splittable for $\ell$ even. Together with Proposition~\ref{prop:evenlow} and Lemma~\ref{lem:basic}(c) this gives the bounds, and shows that the maximum exists.
+\end{proof}
+
+\subsection{The modulus 6}\label{sec:six}
+
+The value $\WS_m(2,\ell)$ for $m\equiv2\pmod 4$ is not determined by Theorem~\ref{thm:two}. For $m=6$ we can determine it, but the proof of Theorem~\ref{thm:six} contains two finite verifications for which we give no hand proof: they were carried out by evaluation in the Lean kernel (\texttt{decide}, without \texttt{native\_decide}).
+We outline the proof, writing $k\in\{3,4\}$ for $n=2\ell+k$ and $\ell=18j+i$ with $0\le i<18$, $j\ge2$.
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{Class-level criterion.} Let $\mathrm{cnt}_r(A)$ be the number of elements of $A$ in class $r\bmod6$. By Lemma~\ref{lem:crit}, a set $A$ with $\ell+2$ elements is free iff there are no classes $a\ne b$ with $\mathrm{cnt}_a,\mathrm{cnt}_b\ge1$ and $\sigma(A)\equiv2a+b$ and no class $a$ with $\mathrm{cnt}_a\ge2$ and $\sigma(A)\equiv3a$; a set with $\ell+1$ elements is free iff $\sigma(A)\not\equiv2a$ for every class with $\mathrm{cnt}_a\ge1$. So freeness depends only on the \emph{type} of $A$ (for each class: $0$, $1$ or $\ge2$ elements) and on $\sigma(A)\bmod6$.
+\item \emph{Sizes.} By Lemma~\ref{lem:PLtwo} and Proposition~\ref{prop:reduction}(a), $[2\ell+4]$ contains no free set with $\ell+3$ elements. Hence a splitting of $[2\ell+3]$ has parts of sizes $\ell+2,\ell+1$ and a splitting of $[2\ell+4]$ has parts of sizes $\ell+2,\ell+2$.
+\item \emph{Support (finite check).} A free set with $\ell+2$ elements meets at most $3$ of the $6$ classes. By (1) this is a statement about the $3^6\cdot6=4374$ possible (type, $\sigma\bmod6$) pairs, checked by \texttt{decide}.
+\item \emph{Capacity.} Hence the part $A$ with $\ell+2$ elements lies in exactly three classes, each of size about $n/6$, and misses at most $3$ elements of each of them (a linear-arithmetic check, by \texttt{omega}, for each of the $36$ pairs $(i\bmod18,k)$).
+\item \emph{Finite model (finite check).} The class $r$ of $[2\ell+k]$ has $6j+\delta(i,k,r)$ elements. By (1), the type of each of the two parts of a splitting depends only on $(i,k)$ and on the configuration (support, deficits), and not on $j$, as soon as $j\ge2$ (this is the content of \texttt{SixBridge.lean}); one may therefore take $j=2$. For this model all (support, deficit) configurations were enumerated by \texttt{decide}: a splitting exists iff $i\in F_k$, where $F_4=\{1,5\}$ and $F_3=\{0,1,5,9,10,12,15\}$. The splittings found are unions of three complete classes.
+\item \emph{Assembly.} By (3)--(5), $2\ell+3$ is not splittable for $i\notin F_3$ and $2\ell+4$ is not splittable for $i\notin F_4$, and both are splittable for $i\in F_3$, resp.\ $F_4$. The value $2\ell+2$ is always attained (Theorem~\ref{thm:two}), and $2\ell+5$ is excluded since $\ell\in F_4$ is odd (Proposition~\ref{prop:reduction}(b)). This gives Theorem~\ref{thm:six}.
+\end{enumerate}
+The same finite model, written in Python (\texttt{scripts/m6\_model.py}), agrees with a constraint-solver on all $\ell=36,\dots,89$.
+
 \section{Computational evidence and the case \texorpdfstring{$m\equiv2 \pmod 4$}{m = 2 mod 4}}\label{sec:data}
 
 We computed $\WS_m(2,\ell)$ by exhaustive search over residue-count vectors (a set is free iff a condition on the number of its elements in each class modulo $m$ holds, so one searches over splittings of the vector of class sizes of $[n]$; the program reproduces the Chappelon--Revuelta--Sanz formulas for $m=2,3$). Table~\ref{tab:data} lists $\WS_m(2,\ell)-2\ell$.
@@ -334,13 +388,13 @@ $m(m+3)/4$ & 10 & 17.5 & 27 & 38.5 & 52 & 67.5 & 85 & 104.5 & 126 & 149.5\\
 \end{center}
 (For $m\ge19$ only $\ell\le260$ was scanned.) So our proven range is a factor $2$--$3$ above the method's true limit for these moduli, and the limit itself looks like $O(m)$, though irregular in $m$. These values do not prove that $\WS_m(2,\ell)\ne2\ell+2$ below $\Theta(m)$, but it does happen: for $m=13$ the exhaustive search gives $\WS_{13}(2,17)=38=2\ell+4$.
 
-For $m=5,7,9$ the value stabilises at $2$ from $\ell=6,9,6$ on, for $m=8,12$ it alternates $3,4$ from $\ell=3$ on, as predicted by Theorems~\ref{thm:odd} and \ref{thm:fourdvd}. We also computed the corresponding numbers up to $m=24$ (and $\ell\le 40$ for $m\le8$) and found the same alternation for $m=16,20,24$. For $m\equiv2 \pmod4$ ($m=6,10,14,18$) the values lie in $\{2,3,4\}$ without such a simple pattern; for $m=6$ the data up to $\ell=47$ are consistent with period $18$. The parity argument of Section~\ref{sec:fourdvd} breaks down for these moduli, because $M=m/2$ is odd and the residues modulo $M$ no longer see the class modulo~$4$. For comparison, the values for more colours behave differently: e.g.\ $\WS_5(k,\ell)$ for $\ell=6,\dots,8$ is $14,16,18$ ($k=2$), $23,27,30$ ($k=3$), $32,38,41$ ($k=4$) and $40,54,64$ ($k=5$); in the range computed ($6\le\ell\le10$) the excess $\WS_5(k,\ell)-k\ell$ stays small for $k<5$, whereas for $k=5$ it increases quickly with $\ell$, which is consistent with the possibility of putting a whole nonzero residue class into one colour once $k\ge m$. We do not pursue more than two colours here.
+For $m=5,7,9$ the value stabilises at $2$ from $\ell=6,9,6$ on, for $m=8,12$ it alternates $3,4$ from $\ell=3$ on, as predicted by Theorems~\ref{thm:odd} and \ref{thm:fourdvd}. We also computed the corresponding numbers up to $m=24$ (and $\ell\le 40$ for $m\le8$) and found the same alternation for $m=16,20,24$. For $m\equiv2 \pmod4$ the values lie in $\{2,3,4\}$ for $m=6,10,14,18$, as Theorem~\ref{thm:two} predicts for $\ell\ge m^2$. These computations (for $m\ge10$ with a class-level constraint-solver, validated against exhaustive search on $82$ values; computed for $\ell\le139,201,393,649$ for $m=6,10,14,18$) show a different structure from the cases above: for $\ell\ge m^2$ the value $\WS_m(2,\ell)-2\ell$ is periodic in $\ell$ with period $m^2/2=2M^2$ ($18,50,98,162$; the computed range $\ell\ge m^2$ covers about two periods for $m=10,14,18$ and more than five for $m=6$), and the largest value $2\ell+4$ occurs only for $\ell$ in an irregular set of residues modulo $2M^2$ (for $M=3,5,7,9$ this set has $2,11,21,34$ elements). In the same range, whenever $[2\ell+4]$ is splittable the splittings found by the solver are \emph{half-systems}: one part is a union of $M$ complete residue classes modulo~$m$, the other one the complementary union. In particular, no simple rule such as ``$2\ell+4$ iff $\ell\equiv1,5\pmod m$'' holds in general: it is true for $m=10,14,18$, but for $m=22$ only $8$ of the $22$ residues $\ell\equiv1,5 \pmod{22}$ modulo $242$ give the value $4$ (the $m=22$ data come from the half-system criterion alone and were not cross-checked by the constraint-solver). These observations are computational and are not proved here, apart from the bounds of Theorem~\ref{thm:two} and the case $m=6$ (Theorem~\ref{thm:six}). For comparison, the values for more colours behave differently: e.g.\ $\WS_5(k,\ell)$ for $\ell=6,\dots,8$ is $14,16,18$ ($k=2$), $23,27,30$ ($k=3$), $32,38,41$ ($k=4$) and $40,54,64$ ($k=5$); in the range computed ($6\le\ell\le10$) the excess $\WS_5(k,\ell)-k\ell$ stays small for $k<5$, whereas for $k=5$ it increases quickly with $\ell$, which is consistent with the possibility of putting a whole nonzero residue class into one colour once $k\ge m$. We do not pursue more than two colours here.
 
 \section{The Lean formalization}\label{sec:lean}
 
 The development is in the repository \url{https://github.com/fdfzqyb/WS_p_2_l} (directory \texttt{lean/}), written for Lean~4.36 and Mathlib. It builds without \texttt{sorry} and the main theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The definitions are: \texttt{WSF m l S} (no $X\subseteq S$ with $|X|=\ell$ and $y\in S\setminus X$ with $\sum X\equiv y\ (m)$), \texttt{Feasible m l n} ($[n]$ is a disjoint union of two such sets) and \texttt{IsWS m l n} ($n$ is the greatest feasible number). The theorems formalized are
-\texttt{isWS\_odd2} (Theorem~\ref{thm:odd}; the earlier version \texttt{isWS\_odd} with $\ell\ge m^2$ is kept), \texttt{isWS\_four\_odd}, \texttt{isWS\_four\_zero}, \texttt{isWS\_four\_two} (Theorem~\ref{thm:four}) and \texttt{isWS\_four\_dvd} (Theorem~\ref{thm:fourdvd}), the last one via \texttt{pl\_four\_dvd} (Theorem~\ref{thm:PL}).
+\texttt{isWS\_odd2} (Theorem~\ref{thm:odd}; the earlier version \texttt{isWS\_odd} with $\ell\ge m^2$ is kept), \texttt{isWS\_four\_odd}, \texttt{isWS\_four\_zero}, \texttt{isWS\_four\_two} (Theorem~\ref{thm:four}) and \texttt{isWS\_four\_dvd} (Theorem~\ref{thm:fourdvd}), the last one via \texttt{pl\_four\_dvd} (Theorem~\ref{thm:PL}). Theorem~\ref{thm:two} is \texttt{exists\_isWS\_two\_mod\_four} (files \texttt{PLTwo}, \texttt{LowerEven}, \texttt{TwoModFour}; the parity lemma of Lemma~\ref{lem:PLtwo} is \texttt{pl\_two\_mod\_four}, and the lower bound is \texttt{feasible\_even}, proved there with the earlier $(m-1)$-fold swap lemma instead of Lemma~\ref{lem:swap}). Theorem~\ref{thm:six} is \texttt{isWS\_six} (files \texttt{SixCls}, \texttt{SixStruct}, \texttt{SixCheck}, \texttt{SixBridge}, \texttt{SixNec}, \texttt{SixMain}, \texttt{SixFinal}); the support lemma and the finite model of Section~\ref{sec:six} are proved there by \texttt{decide} (kernel evaluation), which adds no axioms and does not use \texttt{native\_decide}. In particular, for $m=6$ the trust base includes these kernel computations, which have no human-readable proof.
 The proofs follow the arguments above. In particular the parity lemma for $4\mid m$ is proved in the files \texttt{PLCount}, \texttt{PLRes}, \texttt{PLArith}, \texttt{PLSat}, \texttt{PLMain}: \texttt{pl\_core} carries out Steps~0--4 and shows that either $|X|\le\ell/2$ or the extremal case of Step~3 occurs; \texttt{pl\_saturated\_false} derives property~(4) from that case, and \texttt{no\_alternating\_set} is the parity argument of Step~5. The formal statements quantify over naturals with explicit hypotheses ($m$ odd, $5\le m$, $m(m+3)\le 4\ell$, etc.) exactly as in the theorems.
 
 \section*{Notes for the authors (remove before submission)}
