@@ -20,3 +20,6 @@ import WSp2l.M4Constr
 import WSp2l.M4Upper
 import WSp2l.M4Main
 import WSp2l.FourDvd
+import WSp2l.PLTwo
+import WSp2l.LowerEven
+import WSp2l.TwoModFour
