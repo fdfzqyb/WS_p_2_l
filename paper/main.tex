@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\WS}{\mathrm{WS}}
+\newcommand{\sig}{\sigma}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\od}{\mathrm{od}}
+\newcommand{\interval}[1]{[#1]}
+\DeclareMathOperator{\lcm}{lcm}
+
+\title{Two-colour modular weak Schur numbers\\ for odd moduli and moduli divisible by four}
+\author{\textit{[authors to be added]}}
+\date{\textit{Draft --- \today}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For positive integers $m,\ell$, a set $S\subset\N$ is \emph{weakly $\ell$-sum-free modulo $m$} if it contains no pairwise
+distinct $x_1,\dots,x_\ell,y$ with $x_1+\dots+x_\ell\equiv y \pmod m$. Let $\WS_m(2,\ell)$ be the largest $n$ such that
+$\{1,\dots,n\}$ can be split into two such sets. We determine $\WS_m(2,\ell)$ for every odd $m\ge5$ and $\ell\ge m^2$
+(it equals $2\ell+2$), for $m=4$ and every $\ell\ge2$ (it equals $2\ell+4$, $2\ell+3$ or $2\ell+1$ according to
+$\ell \bmod 4$), and for every $m\ge 8$ divisible by $4$ and $\ell\ge m^2$ (it equals $2\ell+4$ for odd $\ell$ and $2\ell+3$ for
+even $\ell$). The proofs are elementary: a counting argument plus a pigeonhole principle for odd moduli, and, for even moduli,
+a ``parity lemma'' that forces all large admissible sets to be almost entirely of one parity. All statements have been
+machine-checked in Lean~4 with Mathlib.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $m,\ell\ge1$. A finite set $S\subset\N=\{1,2,\dots\}$ is \emph{weakly $\ell$-sum-free modulo $m$}, or briefly
+\emph{$(m,\ell)$-free}, if there are no pairwise distinct $x_1,\dots,x_\ell,y\in S$ with
+$x_1+\dots+x_\ell\equiv y\pmod m$. For $n\in\N$ write $[n]=\{1,\dots,n\}$. We say that $n$ is
+\emph{$(m,\ell)$-splittable} if $[n]=A\sqcup B$ with $A,B$ both $(m,\ell)$-free, and we define
+\[
+ \WS_m(2,\ell)=\max\{n : n \text{ is $(m,\ell)$-splittable}\}.
+\]
+(Splittability is inherited by smaller $n$, Lemma~\ref{lem:basic}(c), so $n$ is splittable if and only if $n\le \WS_m(2,\ell)$. That the maximum exists
+follows from the bound $\WS_m(k,\ell)\le k\ell m-1$ of~\cite{DSWH25}; for the cases treated below it also follows from our upper bounds.) The number $\WS_m(k,\ell)$ for $k$ colours is defined in the same way. For $\ell=2$ and without the congruence
+this is the classical \emph{weak Schur number}; the modular version was introduced by Chappelon, Revuelta and Sanz~\cite{CRS13}, who
+determined $\WS_m(k,\ell)$ for $m\in\{1,2,3\}$ and all $k,\ell$ (for instance, for $k=2$ and $m=3$ the value is $2\ell+2$ for
+$\ell\equiv 0,1,5 \pmod 9$ and $2\ell+1$ otherwise, $\ell\ge5$). According to its abstract, the recent paper of
+D'Orville, Sim, Wong and Ho~\cite{DSWH25} proves $k\ell\le\WS_m(k,\ell)\le k\ell m-1$, determines
+$\WS_m(1,\ell)$ for large $\ell$, and determines $\WS_m(k,\ell)$ for prime $m$, $\ell\not\equiv1 \pmod m$ and $k,\ell$ sufficiently large;
+we have not been able to consult its full text (see the notes at the end).
+
+In this note we look at the smallest nontrivial number of colours, $k=2$, and at moduli beyond $3$.
+
+\begin{theorem}[odd moduli]\label{thm:odd}
+Let $m\ge5$ be odd and $\ell\ge m^2$. Then $\WS_m(2,\ell)=2\ell+2$.
+\end{theorem}
+
+\begin{theorem}[modulus $4$]\label{thm:four}
+For $\ell\ge2$,
+\[
+\WS_4(2,\ell)=\begin{cases}2\ell+4,&\ell\text{ odd},\\ 2\ell+3,&\ell\equiv0\pmod 4,\\ 2\ell+1,&\ell\equiv2\pmod 4.\end{cases}
+\]
+\end{theorem}
+
+\begin{theorem}[moduli divisible by $4$]\label{thm:fourdvd}
+Let $m\ge8$ with $4\mid m$ and $\ell\ge m^2$. Then $\WS_m(2,\ell)=2\ell+4$ if $\ell$ is odd and $\WS_m(2,\ell)=2\ell+3$ if $\ell$ is even.
+\end{theorem}
+
+Thus for $\ell\equiv 2 \pmod 4$ the value for $m=4$ is smaller than for the larger multiples $m$ of $4$ (in the range $\ell\ge m^2$).
+The hypothesis $\ell\ge m^2$ is certainly not sharp: exhaustive computation (Section~\ref{sec:data}) shows that the formulas hold from much
+smaller $\ell$ on for the moduli we tested ($\ell\ge 6$ for $m=5,9$, $\ell\ge9$ for $m=7$, $\ell\ge3$ for $m=8,12$).
+For $m\equiv2\pmod 4$ the computed values behave differently (they appear to be periodic in $\ell$ with a longer period;
+for $m=6$ the data are consistent with period $18$) and we have no general statement.
+
+\paragraph{Method.}
+The central observation (Lemma~\ref{lem:crit}) is that an $(m,\ell)$-free set with exactly $\ell+2$ elements is characterised by a
+condition on pairs: $T$ is free iff $\sigma(T)\not\equiv 2y+x\pmod m$ for all distinct $x,y\in T$. For odd $m$ the map $a\mapsto2a$
+is a bijection of $\Z/m$, and a pigeonhole argument shows that any $T\subset[2\ell+3]$ with $\ell+2$ elements violates this condition (Section~\ref{sec:odd}); a swapping argument gives a matching splitting of $[2\ell+2]$. For even $m$ the same condition only constrains
+the elements $x$ of the same parity as $\sigma(T)$, and the real work is to show that such elements are few
+(the \emph{parity lemma}, Sections~\ref{sec:parity}--\ref{sec:fourdvd}). For $m=4$ this is a short case analysis; for
+$4\mid m$ it is a counting argument with one delicate extremal case, ruled out by a parity argument.
+
+\paragraph{Formalization.}
+All results in this paper (Theorems~\ref{thm:odd}, \ref{thm:four}, \ref{thm:fourdvd}) have been formalized in Lean~4~\cite{Lean4} with
+Mathlib~\cite{Mathlib}; the code is available at \url{https://github.com/fdfzqyb/WS_p_2_l}. The formal proof of the parity lemma for
+$4\mid m$ treats the extremal case (Step~5 of Theorem~\ref{thm:PL}) by the alternating-set argument given below.
+Section~\ref{sec:lean} describes precisely what was formalized.
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a finite $T\subset\N$ put $\sigma(T)=\sum_{t\in T}t$, and let $T_{\ev}$, $T_{\od}$ be its sets of even and odd elements.
+Residues modulo $m$ are identified with $\Z/m\Z$ whenever convenient.
+
+\begin{lemma}[basic facts]\label{lem:basic}
+\begin{enumerate}[label=(\alph*)]
+\item Subsets of $(m,\ell)$-free sets are $(m,\ell)$-free, and every set with at most $\ell$ elements is $(m,\ell)$-free.
+\item If $m'\mid m$, every $(m',\ell)$-free set is $(m,\ell)$-free.
+\item If $n$ is $(m,\ell)$-splittable and $n'\le n$, then $n'$ is $(m,\ell)$-splittable.
+\item $\sigma(T)\equiv|T_{\od}|\pmod 2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is clear: a violating configuration in a subset is a violating configuration in the set; if $|S|\le\ell$ there is no room for
+$\ell+1$ distinct elements. (b) A congruence mod $m$ implies the congruence mod $m'$. (c) Intersect both parts with $[n']$.
+(d) Reduce $\sigma(T)=\sum t$ modulo $2$.
+\end{proof}
+
+\begin{lemma}[criteria for sets of size $\ell+2$ and $\ell+1$]\label{lem:crit}
+\begin{enumerate}[label=(\alph*)]
+\item If $|T|=\ell+2$, then $T$ is $(m,\ell)$-free iff $\sigma(T)\not\equiv 2y+x\pmod m$ for all distinct $x,y\in T$.
+\item If $|U|=\ell+1$, then $U$ is $(m,\ell)$-free iff $\sigma(U)\not\equiv 2y\pmod m$ for all $y\in U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) A violation consists of $y\in T$ and an $\ell$-subset $X\subset T\setminus\{y\}$ with $\sigma(X)\equiv y$. The set
+$T\setminus\{y\}$ has $\ell+1$ elements, so $X=T\setminus\{x,y\}$ for a unique $x\ne y$, and $\sigma(X)=\sigma(T)-x-y$. Hence
+the congruence reads $\sigma(T)-x-y\equiv y$, i.e.\ $\sigma(T)\equiv2y+x$. (b) is identical with $X=U\setminus\{y\}$ and
+$\sigma(U)-y\equiv y$.
+\end{proof}
+
+\begin{lemma}[residue classes]\label{lem:classes}
+For $N,q\ge1$ and any residue $a$, the number of $x\in[N]$ with $x\equiv a\pmod q$ lies between $\lfloor N/q\rfloor$ and $\lfloor N/q\rfloor+1$.
+\end{lemma}
+
+\begin{lemma}[sums]\label{lem:sums}
+The even numbers in $[2k]$ are $k$ in number with sum $k(k+1)$; the odd numbers in $[2k]$ are $k$ in number with sum $k^2$.
+\end{lemma}
+
+\section{Odd moduli}\label{sec:odd}
+
+\begin{proposition}[upper bound]\label{prop:oddup}
+Let $m$ be odd and $\ell\ge m^2$. If $S\subset[2\ell+3]$ is $(m,\ell)$-free then $|S|\le\ell+1$. In particular $2\ell+3$ is not splittable.
+\end{proposition}
+\begin{proof}
+Put $N=2\ell+3$, $k=\lfloor N/m\rfloor$. Suppose $|S|\ge \ell+2$ and choose $T\subset S$ with $|T|=\ell+2$; $T$ is free
+by Lemma~\ref{lem:basic}(a). Let $\sigma=\sigma(T)$ and let $H\subset\Z/m$ be the set of residues containing at least two elements of $T$; put $h=|H|$.
+By Lemma~\ref{lem:classes} every class has at most $k+1$ elements of $[N]$, and classes outside $H$ contain at most one element of $T$, so
+\[ \ell+2=|T|\le h(k+1)+(m-h)=hk+m. \]
+We claim $2h\ge m+1$. Otherwise $2h\le m$, hence $2h\le m-1$ since $m$ is odd, so $(2h+1)k\le mk\le N=2\ell+3$. Since $N\ge 2m^2+3$, we have $k\ge 2m$. Therefore
+$2hk\le 2\ell+3-k\le2\ell+3-2m$, and $2(\ell+2)\le 2hk+2m\le 2\ell+3$, a contradiction.
+
+As $m$ is odd, $a\mapsto 2a$ and $b\mapsto\sigma-b$ are bijections of $\Z/m$, so $2H$ and $\sigma-H$ both have $h$ elements, and $2h>m$ forces
+$2H\cap(\sigma-H)\ne\emptyset$: there are $a,b\in H$ with $2a+b\equiv\sigma$. Choose $y\in T$ in the class $a$ and $x\in T$ in the class $b$, with $x\ne y$ (possible: if $a\ne b$ they are in different classes; if $a=b$ the class has at least two elements).
+Then $\sigma\equiv 2y+x$, contradicting Lemma~\ref{lem:crit}(a).
+\end{proof}
+
+\begin{lemma}[swapping]\label{lem:swap}
+Let $P\subset\N$ be finite, $r\in\Z/m$, and let $E,F\subset P$ have $|E|=|F|=m-1$, with all elements of $E$ in the class $r$ and all
+elements of $F$ in the class $r+1$. Let $m-1\le w$ and $w+(m-1)\le|P|$. Then for every $\tau\in\Z/m$ there is $W\subset P$ with $|W|=w$ and $\sigma(W)\equiv\tau\pmod m$.
+\end{lemma}
+\begin{proof}
+$E,F$ are disjoint. Choose $X\subset P\setminus(E\cup F)$ with $|X|=w-(m-1)$ (possible since $|P\setminus(E\cup F)|=|P|-2(m-1)\ge w-(m-1)$) and
+put $W_0=E\cup X$, so $|W_0|=w$ and $W_0\cap F=\emptyset$. Let $j\in\{0,\dots,m-1\}$ be the residue of $\tau-\sigma(W_0)$, choose $E_j\subset E$ and
+$F_j\subset F$ with $|E_j|=|F_j|=j$ and put $W=(W_0\setminus E_j)\cup F_j$. Then $|W|=w$ and
+$\sigma(W)\equiv\sigma(W_0)-jr+j(r+1)=\sigma(W_0)+j\equiv\tau$.
+\end{proof}
+
+\begin{proposition}[lower bound]\label{prop:oddlow}
+Let $m\ge5$ be odd and $\ell\ge m^2$. Then $2\ell+2$ is $(m,\ell)$-splittable.
+\end{proposition}
+\begin{proof}
+Let $n=2\ell+2$ and $t=(\ell+1)(2\ell+3)=\sigma([n])$. Since $2$ is invertible modulo $m$ we can choose $u\ne v$ in $\Z/m$ with $2(u+v)\equiv t$
+(take $(u,v)=(0,t/2)$ if $t\not\equiv0$ and $(1,-1)$ otherwise). Since $m\ge5$ there is a residue $r\notin\{u,v,u-1,v-1\}$; then neither $r$ nor $r+1$ is in $\{u,v\}$.
+Let $C_a=\{x\in[n]:x\equiv a\}$ and $P=[n]\setminus(C_u\cup C_v)$, and put $c=\lfloor n/m\rfloor$. By Lemma~\ref{lem:classes}, $c\le|C_a|\le c+1$, and $5c\le mc\le n$, $\ell\ge m^2\ge5m$.
+Hence $c\ge2m$, so we can pick $E\subset C_r$, $F\subset C_{r+1}$ of size $m-1$, inside $P$. Put $w=\ell+1-|C_v|$. Then
+\[ w\ge\ell-c\ge\tfrac{3\ell-2}{5}\ge m-1,\qquad |P|-w=\ell+1-|C_u|\ge\ell-c\ge m-1. \]
+By Lemma~\ref{lem:swap} there is $W\subset P$ with $|W|=w$ and $\sigma(W)\equiv2u-\sigma(C_v)$. Let $U=C_v\cup W$ and $V=[n]\setminus U$.
+Then $|U|=\ell+1=|V|$, $\sigma(U)\equiv2u$, and $\sigma(V)\equiv t-2u\equiv2v$. No element of $U$ is $\equiv u$ (elements of $C_v$ are $\equiv v\ne u$; elements of $W\subset P$ avoid the class $u$), and no element of $V$ is
+$\equiv v$ (since $C_v\subset U$). If $\sigma(U)\equiv2y$ for some $y\in U$ then $2y\equiv2u$, so $y\equiv u$, which is impossible; similarly for $V$. By Lemma~\ref{lem:crit}(b), $U$ and $V$ are free.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+Proposition~\ref{prop:oddlow} shows that $2\ell+2$ is splittable, and Proposition~\ref{prop:oddup} together with Lemma~\ref{lem:basic}(c) shows that no $n\ge2\ell+3$ is.
+\end{proof}
+
+\section{The parity lemma and its consequences for even moduli}\label{sec:parity}
+
+\begin{definition}
+For $m,\ell,K\in\N$ let $\mathrm{PL}(m,\ell,K)$ be the statement: for every $(m,\ell)$-free $T\subset[2\ell+5]$ with $|T|=\ell+2$, if $\sigma(T)$ is even then
+$|T_{\ev}|\le K$, and if $\sigma(T)$ is odd then $|T_{\od}|\le K$. (``At most $K$ elements have the parity of $\sigma(T)$.'')
+\end{definition}
+
+\begin{proposition}\label{prop:reduction}
+Assume $\mathrm{PL}(m,\ell,K)$ with $2K\le\ell$, and let $T\subset[2\ell+5]$ be $(m,\ell)$-free.
+\begin{enumerate}[label=(\alph*)]
+\item If $|T|\ge\ell+3$, then all elements of $T$ are odd, and $\ell$ is even.
+\item If $\ell$ is odd, then $2\ell+5$ is not $(m,\ell)$-splittable.
+\item If $\ell$ is even, then $2\ell+4$ is not $(m,\ell)$-splittable.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let first $|T|=\ell+3$, with $E=|T_\ev|$, $O=|T_\od|$, $\sigma=\sigma(T)$, so $E+O=\ell+3$ and $\sigma\equiv O\pmod 2$. For $t\in T$ the set $T\setminus\{t\}$ is free with $\ell+2$ elements and sum $\sigma-t$, so $\mathrm{PL}$ applies to it.
+\emph{Suppose $T$ has an even element $e$ and an odd element $o$.} If $O$ is odd, then $\sigma-o$ is even and $T\setminus\{o\}$ has $E$ even elements, so $E\le K$; also $\sigma-e$ is odd and
+$T\setminus\{e\}$ has $O$ odd elements, so $O\le K$. Thus $\ell+3=E+O\le2K\le\ell$, absurd. If $O$ is even, then $\sigma-o$ is odd and $T\setminus\{o\}$ has $O-1$ odd elements, so $O-1\le K$; $\sigma-e$ is even and $T\setminus\{e\}$ has $E-1$ even elements, so $E-1\le K$; thus $\ell+3\le2K+2\le\ell+2$, absurd.
+\emph{Suppose $T$ has no odd element.} Then $\sigma-t$ is even and $T\setminus\{t\}$ has $\ell+2>K$ even elements, contradicting $\mathrm{PL}$.
+\emph{So $T$ is all odd.} If $\ell$ were odd, $T\setminus\{t\}$ would consist of $\ell+2$ odd numbers, its sum would be odd, and $\mathrm{PL}$ would give $\ell+2\le K$, absurd. For $|T|>\ell+3$, each $x\in T$ lies in an $(\ell+3)$-subset, hence is odd.
+
+(b) If $[2\ell+5]=A\sqcup B$ with both free then one part has at least $\ell+3$ elements and (a) forces $\ell$ even.
+
+(c) Suppose $[2\ell+4]=A\sqcup B$. There are $\ell+2$ even and $\ell+2$ odd numbers in $[2\ell+4]$. If, say, $|A|\ge\ell+3$, then $A$ is all odd by (a), so $B$ contains all $\ell+2$ even numbers; this set has even sum and $\ell+2>K$ even elements, contradicting $\mathrm{PL}$. Hence $|A|=|B|=\ell+2$. Write $E_A,O_A,E_B,O_B$ for the numbers of even/odd elements, so $E_A+E_B=O_A+O_B=\ell+2$. If $\sigma(A),\sigma(B)$ are both even, $\mathrm{PL}$ gives $E_A+E_B\le2K<\ell+2$; if both are odd, $O_A+O_B\le2K<\ell+2$. If $\sigma(A)$ is even and $\sigma(B)$ odd, then $O_A$ is even and $O_B$ is odd, so $O_A+O_B$ is odd, contradicting $O_A+O_B=\ell+2$ even.
+\end{proof}
+
+\section{The modulus \texorpdfstring{$4$}{4}}\label{sec:four}
+
+\begin{lemma}[parity lemma for $m=4$]\label{lem:PL4}
+For $\ell\ge1$, $\mathrm{PL}(4,\ell,1)$ holds.
+\end{lemma}
+\begin{proof}
+Let $T\subset[2\ell+5]$ be free modulo $4$, $|T|=\ell+2$, $\sigma=\sigma(T)$. Since $2y\equiv0$ for even $y$ and $2y\equiv2\pmod 4$ for odd $y$, Lemma~\ref{lem:crit}(a) says: for distinct $x,y\in T$,
+\begin{equation}\label{eq:four}
+ y\text{ even}\Rightarrow x\not\equiv\sigma\ (4),\qquad y\text{ odd}\Rightarrow x\not\equiv\sigma+2\ (4).
+\end{equation}
+Also, no residue class mod $4$ contains all of $T$, because by Lemma~\ref{lem:classes} it contains at most $\lfloor(2\ell+5)/4\rfloor+1<\ell+2$ elements of $[2\ell+5]$.
+
+\emph{$\sigma$ even, and $T$ has two even elements.} By \eqref{eq:four} (choosing an even $y\ne x$) every $x\in T$ satisfies $x\not\equiv\sigma\pmod 4$. If $T$ had an odd element $o$ then, applying \eqref{eq:four} to $y=o$ and an even $x$, $x\not\equiv\sigma+2$ as well; but an even $x$ is $\equiv\sigma$ or $\sigma+2\pmod 4$ ($\sigma$ is even), contradiction. So $T$ is all even, hence all $\equiv\sigma+2\pmod 4$, contradicting the remark on classes.
+
+\emph{$\sigma$ odd, and $T$ has two odd elements.} By \eqref{eq:four} every $x\in T$ satisfies $x\not\equiv\sigma+2$. If $T$ had an even element $e$, then (with $y=e$) every odd $x$ would have $x\not\equiv\sigma$, but an odd $x$ is $\equiv\sigma$ or $\sigma+2$, contradiction. So $T$ is all odd, hence all $\equiv\sigma\pmod4$, contradicting the remark on classes.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:four}]
+Let $\ell\ge2$; then $2K=2\le\ell$ for $K=1$. If $\ell$ is odd, Proposition~\ref{prop:reduction}(b) shows $2\ell+5$ is not splittable. If $\ell$ is even, Proposition~\ref{prop:reduction}(c) shows $2\ell+4$ is not splittable. It remains to treat $\ell\equiv2\pmod4$, where we show that $2\ell+2$ is not splittable.
+Assume $[2\ell+2]=A\sqcup B$ with both parts free. There are $\ell+1$ even numbers, with sum $S_e=(\ell+1)(\ell+2)\equiv0\pmod4$ (Lemma~\ref{lem:sums}), and $\ell+1$ odd numbers; also $\ell$ is even.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{$|A|\ge\ell+3$.} By Proposition~\ref{prop:reduction}(a) $A$ is all odd, so $B$ contains all $\ell+1$ even numbers and $|A|\le\ell+1$, contradiction.
+\item \emph{$|A|=\ell+2$, $|B|=\ell$.} Apply Lemma~\ref{lem:PL4} to $A$. If $\sigma(A)$ is even, $A$ has at most one even element, so $B$ has at least $\ell$ even elements, hence $B$ is all even and $A$ consists of one even and $\ell+1$ odd elements; then $\sigma(A)\equiv\ell+1\equiv1\pmod 2$, a contradiction. If $\sigma(A)$ is odd, $A$ has at most one odd element, so $B$ has at least $\ell$ odd elements, hence $B$ is all odd, and $A$ consists of all $\ell+1$ even numbers and one odd number $o$. Then $\sigma(A)=S_e+o\equiv o\pmod 4$, whereas Lemma~\ref{lem:crit}(a) with $x=o$, $y=2$ requires $\sigma(A)\not\equiv 4+o\equiv o\pmod 4$. Contradiction. The case $|A|=\ell,|B|=\ell+2$ is symmetric.
+\item \emph{$|A|=|B|=\ell+1$.} Now $\sigma(A)+\sigma(B)=(\ell+1)(2\ell+3)$ is odd, so one of them, say $\sigma(B)$, is even. By Lemma~\ref{lem:crit}(b), $\sigma(B)\not\equiv2y$ for all $y\in B$. If $\sigma(B)\equiv0\pmod4$, then $B$ has no even element, so $B$ consists of $\ell+1$ (an odd number of) odd numbers and $\sigma(B)$ is odd, contradiction. If $\sigma(B)\equiv2\pmod4$, then $B$ has no odd element, so $B$ is the set of all even numbers and $\sigma(B)=S_e\equiv0$, contradiction.
+\end{enumerate}
+Since $|A|+|B|=2\ell+2$, one of (i)--(iii) (or its mirror image) occurs. Thus $\WS_4(2,\ell)\le2\ell+1$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:four}]
+We exhibit splittings; freeness is checked with Lemma~\ref{lem:crit} and the sums of Lemma~\ref{lem:sums}.
+
+\emph{$\ell\equiv2\pmod4$, $n=2\ell+1$.} $A$ = odd numbers, $B$ = even numbers of $[n]$. $|B|=\ell$, so $B$ is free. $|A|=\ell+1$ is odd, so $\sigma(A)$ is odd, whereas $2y$ is even; thus $A$ is free by Lemma~\ref{lem:crit}(b).
+
+\emph{$\ell\equiv0\pmod4$, $n=2\ell+3$.} $B=\{\text{even numbers of }[n]\}\cup\{1\}$, $A=\{\text{odd numbers}\}\setminus\{1\}$. $|B|=\ell+2$, $\sigma(B)=1+(\ell+1)(\ell+2)\equiv1+2=3\pmod4$. For distinct $x,y\in B$: if $x$ is even then $2y+x$ has the parity of $x$, even, whereas $\sigma(B)$ is odd; if $x=1$ then $y$ is even and $2y+1\equiv1\not\equiv3\pmod 4$. So $B$ is free. $A$ has $\ell+1$ odd elements, so $\sigma(A)$ is odd and $A$ is free by Lemma~\ref{lem:crit}(b).
+
+\emph{$\ell$ odd, $n=2\ell+4$.} Let $e_0=2$ if $\ell\equiv1$ and $e_0=4$ if $\ell\equiv3\pmod 4$ and put $A=(\{\text{odd}\}\setminus\{1\})\cup\{e_0\}$, $B=(\{\text{even}\}\setminus\{e_0\})\cup\{1\}$, both of size $\ell+2$. The sum of the odd numbers of $[n]$ is $(\ell+2)^2\equiv1$, hence $\sigma(A)\equiv1-1+e_0\equiv e_0\pmod 4$. The sum of the even numbers is $(\ell+2)(\ell+3)$, which is $\equiv0$ for $\ell\equiv1$ and $\equiv2$ for $\ell\equiv3$, so in both cases $\sigma(B)=(\ell+2)(\ell+3)-e_0+1\equiv3\pmod4$. For distinct $x,y\in A$: if $x$ and $y$ are odd then $2y+x$ is odd whereas $\sigma(A)$ is even; if $x=e_0$ then $y$ is odd and $2y+x\equiv2+e_0\not\equiv e_0$; if $y=e_0$ then $x$ is odd and the parities differ. For $B$, the verification is identical to the previous case. So $A,B$ are free.
+\end{proof}
+
+\section{Moduli divisible by \texorpdfstring{$4$}{4}}\label{sec:fourdvd}
+
+\begin{theorem}[parity lemma for $4\mid m$]\label{thm:PL}
+Let $4\mid m$, $\ell\ge m^2$, $n\le2\ell+5$, and let $T\subset[n]$ be $(m,\ell)$-free with $|T|=\ell+2$. Then at most $\ell/2$ elements of $T$ have the same parity as $\sigma(T)$; that is, $\mathrm{PL}(m,\ell,\lfloor\ell/2\rfloor)$ holds. (The proof below gives strict inequality; the formalization proves the stated, slightly weaker, form, which is all that is needed.)
+\end{theorem}
+
+\begin{proof}
+Write $m=2M$, so $M$ is even; $\Z/M$ has $M/2$ elements of each parity, and the parity of an integer is determined by its residue mod $M$ and by its residue mod $m$. Let $\sigma=\sigma(T)$, $\varepsilon\in\{0,1\}$ with $\sigma\equiv\varepsilon\pmod 2$, $X=\{x\in T:x\equiv\varepsilon\}$ and $Y=T\setminus X$.
+
+\emph{Step 0 (criterion).} For distinct $x,y\in T$ with $x\not\equiv\varepsilon\pmod2$ the number $2y+x$ has the wrong parity to be $\equiv\sigma\pmod m$. So Lemma~\ref{lem:crit}(a) only concerns $x\in X$. For $x\in X$ the integer $w_x=(\sigma-x)/2$ is defined and $2y\equiv\sigma-x\pmod m$ iff $y\equiv w_x\pmod M$. Hence
+\begin{equation}\tag{$\star$}
+ \text{for all }x\in X,\ y\in T\setminus\{x\}:\qquad y\not\equiv w_x\pmod M.
+\end{equation}
+The class $w_x \bmod M$ depends only on $x\bmod m$, and distinct classes mod $m$ give distinct classes mod $M$. Let $P\subset\Z/m$ be the set of classes of elements of $X$, $p=|P|$, and $W\subset\Z/M$ the set of the corresponding $w$'s; $|W|=p$.
+
+\emph{Step 1 (exceptions).} Let $E_W=\{y\in T:y\bmod M\in W\}$. If two distinct $y_1,y_2\in T$ were $\equiv w\pmod M$ for some $w\in W$, pick $x\in X$ with $w_x\equiv w$; ($\star$) would force $y_1=x=y_2$. So $|E_W|\le p$.
+
+\emph{Step 2 (counting).} Split $P=P_A\sqcup P_B$ according to whether the class $w\in W$ attached to $r\in P$ has the parity $\varepsilon$ ($P_A$) or not ($P_B$); put $a=|P_A|$, $b=|P_B|$, so $p=a+b\le M$ (each of $a,b$ is at most $M/2$ because $W$ contains at most $M/2$ elements of each parity). Let $P_{ok}=\{r\in P: r\bmod M\notin W\}$, $q=|P_{ok}|\le p$. Let $c=\lceil n/m\rceil\le(2\ell+4+m)/m$. Then $\lceil n/M\rceil\le2c$.
+Elements of $X\setminus E_W$ lie in classes of $P_{ok}$, so $|X\setminus E_W|\le cq$. Elements of $Y\setminus E_W$ have parity $1-\varepsilon$ and avoid $W$, so they lie in one of the $M/2-b$ classes mod $M$ of parity $1-\varepsilon$ outside $W$, giving $|Y\setminus E_W|\le(M/2-b)\cdot2c$. Together with Step~1:
+\begin{equation}\tag{1}
+ \ell+2\le c\,(q+M-2b)+M.
+\end{equation}
+The classes mod $M$ of $P_{ok}$ have parity $\varepsilon$, avoid $W\supset g(P_A)$ (where $g(r)\in W$ is the class attached to $r$), and every class mod $M$ has at most two preimages mod $m$. Counting inside the $M/2$ classes of parity $\varepsilon$:
+\begin{equation}\tag{2}
+ \lceil q/2\rceil+a\le M/2,\qquad\text{and trivially}\qquad (3)\ q\le a+b.
+\end{equation}
+
+\emph{Step 3 (the extremal case).} From (1) and $c\le(2\ell+4+m)/m$,
+\[ q+M-2b\ \ge\ \frac{(\ell+2-M)\,m}{2\ell+4+m}\ =\ M-\frac{m^2}{2\ell+4+m}\ >\ M-\tfrac12\qquad(\text{as }\ell\ge m^2), \]
+so $q\ge2b$. With (3), $a\ge q/2$, and with (2), $q\le M-2a\le M-q$, so $q\le M/2$. If $q=M/2$ then: $a\ge M/4$ and $a\le M/2-\lceil M/4\rceil$ force $4\mid M$ and $a=M/4$; then $b\le q/2=M/4$ and $b\ge q-a=M/4$, so $b=M/4$ and $q=p$, i.e.\ $P_{ok}=P$; and equality in (2) gives that $P\bmod M$ has exactly $q/2$ elements (so $P$ is closed under $r\mapsto r+M$) and that $P\bmod M$ and $g(P_A)$ partition the $M/2$ classes of parity $\varepsilon$.
+
+\emph{Step 4 ($q\le M/2-1$).} By Step~1 we have $|X|\le cq+p$, hence
+\[ |X|\ \le\ c\Big(\frac M2-1\Big)+M\ \le\ \frac{(2\ell+4+m)(m-4)}{4m}+\frac m2\ =\ \frac\ell2+\frac{3m}4-\frac{2\ell+4}m\ <\ \frac\ell2, \]
+because $\ell\ge m^2$ gives $(2\ell+4)/m>2m>3m/4$.
+
+\emph{Step 5 ($q=M/2$ is impossible).} Assume the extremal structure of Step~3 and, for a class $r\in\Z/m$ of parity $\varepsilon$, put $\rho(r)=\sigma-2r\pmod m$; then $\rho(r)$ also has parity $\varepsilon$. We claim
+\begin{equation}\tag{4}
+ r\in P\iff\rho(r)\notin P\qquad(r\in\Z/m,\ r\equiv\varepsilon\pmod 2).
+\end{equation}
+Indeed, $P$ is closed under adding $M$, so $r\in P$ iff $r\bmod M\in P\bmod M$ iff $r\bmod M\notin g(P_A)$. Now $r\bmod M\in g(P_A)$ iff there is $r'\in P_A$ with $(\sigma-r')/2\equiv r\pmod M$, i.e.\ $r'\equiv\sigma-2r=\rho(r)\pmod m$; and if $\rho(r)\in P$ then automatically $\rho(r)\in P_A$, because its attached class is $\equiv r\equiv\varepsilon$. Hence $r\bmod M\in g(P_A)$ iff $\rho(r)\in P$, proving (4).
+Write $m=2^jo$ with $o$ odd, $j\ge2$, choose $r_2$ with $3r_2\equiv\sigma\pmod{2^j}$ ($3$ is invertible mod $2^j$; note $r_2\equiv\sigma\pmod 2$) and let $S=\{r\in\Z/m:r\equiv r_2\pmod{2^j}\}$, so $|S|=o$ is odd and all $r\in S$ have parity $\varepsilon$. For $r\in S$, $\rho(r)\equiv\sigma-2r_2\equiv r_2\pmod{2^j}$, so $\rho(S)\subset S$. $\rho$ is injective on $S$: if $\rho(r)=\rho(r')$ then $2r\equiv2r'\pmod m$, i.e.\ $r\equiv r'\pmod{M}$, and together with $r\equiv r'\pmod{2^j}$ and $o$ odd this gives $r\equiv r'\pmod{\operatorname{lcm}(M,2^j)}=m$. So $\rho$ permutes $S$. By (4), $\rho$ maps $S\cap P$ into $S\setminus P$ and $S\setminus P$ into $S\cap P$; being injective, it gives $|S\cap P|=|S\setminus P|$. Hence $|S|$ is even, contradicting $|S|=o$ odd.
+
+Steps 3 and 5 show $q\le M/2-1$, and Step~4 then gives $|X|<\ell/2$.
+\end{proof}
+
+\begin{proposition}[lower bounds for $4\mid m$]\label{prop:lowfour}
+Let $4\mid m$ and $\ell\ge2$. If $\ell$ is odd, $2\ell+4$ is $(m,\ell)$-splittable; if $\ell\equiv0\pmod4$, $2\ell+3$ is $(m,\ell)$-splittable. If moreover $m\ge8$, $m\le\ell$ and $\ell\equiv2\pmod4$, then $2\ell+3$ is $(m,\ell)$-splittable.
+\end{proposition}
+\begin{proof}
+The first two statements follow from the splittings used in the proof of Theorem~\ref{thm:four} and Lemma~\ref{lem:basic}(b). For the last one let $n=2\ell+3$, $S_e=(\ell+1)(\ell+2)\equiv0\pmod 4$ the sum of the $\ell+1$ even numbers in $[n]$. Choose $e_2\in\{8,12\}$ with $4+e_2\not\equiv S_e\pmod m$ (possible: if both $12\equiv S_e$ and $16\equiv S_e$ then $m\mid4$). Let $\mathcal E$ be the set of even numbers of $[n]$ without $4$ and $e_2$, let $\mathcal O=\{1,1+m,1+2m\}\subset[n]$ (all odd, all $\equiv1$ modulo $m$ and modulo $4$), and put $B=\mathcal E\cup\mathcal O$, $A=[n]\setminus B$. Then $|B|=\ell+2$, $|A|=\ell+1$, and $\sigma(B)=S_e-4-e_2+3+3m\equiv3\pmod4$ is odd.
+\emph{$A$ is free.} $A$ contains exactly $\ell+2-3=\ell-1$ odd numbers, an odd number, so $\sigma(A)$ is odd while $2y$ is even (note $2\mid m$); apply Lemma~\ref{lem:crit}(b).
+\emph{$B$ is free.} Let $x\ne y$ in $B$ and suppose $\sigma(B)\equiv2y+x\pmod m$. Reducing mod $2$ shows $x$ is odd, so $x\in\mathcal O$. If $y$ is even, reducing mod $4$ gives $\sigma(B)\equiv x\equiv1\pmod 4$, but $\sigma(B)\equiv3$. If $y\in\mathcal O$, then $2y+x\equiv3\pmod m$ and so $S_e-4-e_2+3\equiv3$, i.e.\ $S_e\equiv4+e_2\pmod m$, contrary to the choice of $e_2$. By Lemma~\ref{lem:crit}(a), $B$ is free.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fourdvd}]
+Let $4\mid m$, $m\ge8$, $\ell\ge m^2$ (so $\ell\ge m\ge8$ and $2K\le\ell$ for $K=\lfloor\ell/2\rfloor$). Theorem~\ref{thm:PL} gives $\mathrm{PL}(m,\ell,\lfloor\ell/2\rfloor)$. If $\ell$ is odd, Proposition~\ref{prop:reduction}(b) shows that $2\ell+5$ is not splittable and Proposition~\ref{prop:lowfour} that $2\ell+4$ is. If $\ell$ is even, Proposition~\ref{prop:reduction}(c) shows that $2\ell+4$ is not splittable and Proposition~\ref{prop:lowfour} that $2\ell+3$ is.
+\end{proof}
+
+\section{Computational evidence and the case \texorpdfstring{$m\equiv2 \pmod 4$}{m = 2 mod 4}}\label{sec:data}
+
+We computed $\WS_m(2,\ell)$ by exhaustive search over residue-count vectors (a set is free iff a condition on the number of its elements in each class modulo $m$ holds, so one searches over splittings of the vector of class sizes of $[n]$; the program reproduces the Chappelon--Revuelta--Sanz formulas for $m=2,3$). Table~\ref{tab:data} lists $\WS_m(2,\ell)-2\ell$.
+
+\begin{table}[h]
+\centering\small
+\input{table_c.tex}
+\caption{Values of $\WS_m(2,\ell)-2\ell$, computed by exhaustive search.}\label{tab:data}
+\end{table}
+
+For $m=5,7,9$ the value stabilises at $2$ from $\ell=6,9,6$ on, for $m=8,12$ it alternates $3,4$ from $\ell=3$ on, as predicted by Theorems~\ref{thm:odd} and \ref{thm:fourdvd}. We also computed the corresponding numbers up to $m=24$ (and $\ell\le 40$ for $m\le8$) and found the same alternation for $m=16,20,24$. For $m\equiv2 \pmod4$ ($m=6,10,14,18$) the values lie in $\{2,3,4\}$ without such a simple pattern; for $m=6$ the data up to $\ell=47$ are consistent with period $18$. The parity argument of Section~\ref{sec:fourdvd} breaks down for these moduli, because $M=m/2$ is odd and the residues modulo $M$ no longer see the class modulo~$4$. For comparison, the values for more colours behave differently: e.g.\ $\WS_5(k,\ell)$ for $\ell=6,\dots,8$ is $14,16,18$ ($k=2$), $23,27,30$ ($k=3$), $32,38,41$ ($k=4$) and $40,54,64$ ($k=5$); in the range computed ($6\le\ell\le10$) the excess $\WS_5(k,\ell)-k\ell$ stays small for $k<5$, whereas for $k=5$ it increases quickly with $\ell$, which is consistent with the possibility of putting a whole nonzero residue class into one colour once $k\ge m$. We do not pursue more than two colours here.
+
+\section{The Lean formalization}\label{sec:lean}
+
+The development is in the repository \url{https://github.com/fdfzqyb/WS_p_2_l} (directory \texttt{lean/}), written for Lean~4.36 and Mathlib. It builds without \texttt{sorry} and the main theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The definitions are: \texttt{WSF m l S} (no $X\subseteq S$ with $|X|=\ell$ and $y\in S\setminus X$ with $\sum X\equiv y\ (m)$), \texttt{Feasible m l n} ($[n]$ is a disjoint union of two such sets) and \texttt{IsWS m l n} ($n$ is the greatest feasible number). The theorems formalized are
+\texttt{isWS\_odd} (Theorem~\ref{thm:odd}), \texttt{isWS\_four\_odd}, \texttt{isWS\_four\_zero}, \texttt{isWS\_four\_two} (Theorem~\ref{thm:four}) and \texttt{isWS\_four\_dvd} (Theorem~\ref{thm:fourdvd}), the last one via \texttt{pl\_four\_dvd} (Theorem~\ref{thm:PL}).
+The proofs follow the arguments above. In particular the parity lemma for $4\mid m$ is proved in the files \texttt{PLCount}, \texttt{PLRes}, \texttt{PLArith}, \texttt{PLSat}, \texttt{PLMain}: \texttt{pl\_core} carries out Steps~0--4 and shows that either $|X|\le\ell/2$ or the extremal case of Step~3 occurs; \texttt{pl\_saturated\_false} derives property~(4) from that case, and \texttt{no\_alternating\_set} is the parity argument of Step~5. The formal statements quantify over naturals with explicit hypotheses ($m$ odd, $5\le m$, $m^2\le \ell$, etc.) exactly as in the theorems.
+
+\section*{Notes for the authors (remove before submission)}
+\begin{itemize}[nosep]
+\item \textbf{Literature check outstanding.} The closest published work is~\cite{DSWH25} (and the companion paper on non-weak modular Schur numbers~\cite{DSWH25b}). We have only been able to read the abstract of~\cite{DSWH25}. It must be checked whether that paper contains any statement for $k=2$, in particular for prime $m$ (which overlaps with Theorem~\ref{thm:odd}); the introduction should then be revised to state precisely what is new.
+\item The proofs here follow the machine-checked proofs, but the typeset text is a human-readable summary and was not itself machine-checked; in particular small numerical constants (e.g.\ in Step~2 of Theorem~\ref{thm:PL}) should be re-verified against the Lean files when editing.
+\item Disclosure of AI assistance in producing proofs, computations and the Lean formalization must follow the policy of the target venue.
+\item The hypotheses $\ell\ge m^2$ are not optimal; a cheap improvement would be to determine the true thresholds computationally and prove a linear bound.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{CRS13} J.~Chappelon, M.~P.~Revuelta, M.~I.~Sanz, \emph{Modular Schur numbers}, Electron.\ J.\ Combin.\ \textbf{20}(2) (2013), \#P61; arXiv:1306.5635.
+\bibitem{DSWH25} J.~D'Orville, K.~A.~Sim, K.~B.~Wong, C.~K.~Ho, \emph{Modular generalisations of weak Schur numbers}, Ramanujan J.\ \textbf{67} (2025), no.~4, Article 84.
+\bibitem{DSWH25b} J.~D'Orville, K.~A.~Sim, K.~B.~Wong, C.~K.~Ho, \emph{Modular generalizations of Schur numbers}, Integers \textbf{25} (2025), \#A62.
+\bibitem{ABRS23} T.~Ahmed, L.~Boza, M.~P.~Revuelta, M.~I.~Sanz, \emph{Exact values and lower bounds on the $n$-color weak Schur numbers for $n=2,3$}, Ramanujan J.\ \textbf{62} (2023), 347--363.
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, CADE-28, 2021.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020.
+\end{thebibliography}
+
+\end{document}

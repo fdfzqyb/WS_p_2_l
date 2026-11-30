@@ -37,6 +37,7 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
 
 ## Layout
 
+* `paper/` — LaTeX draft of a paper (`main.tex`, compiled `main.pdf`); a draft for the authors, with a list of open items at the end.
 * `notes/WS_p_2_l.md` — the full hand proofs (written in Chinese) and the computational evidence.
 * `lean/` — Lean 4 (v4.36.0) + Mathlib (v4.36.0) project.  Build with `cd lean && lake exe cache get && lake build`.
   Main files: `Basic.lean` (definitions, criteria), `OddUpper.lean`, `OddLower.lean`, `Swap.lean`,
