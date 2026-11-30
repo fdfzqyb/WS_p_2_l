@@ -6,6 +6,11 @@ import WSp2l.OddMain
 import WSp2l.Parity
 import WSp2l.Reduction
 import WSp2l.PL4
+import WSp2l.PLSat
+import WSp2l.PLRes
+import WSp2l.PLArith
+import WSp2l.PLCount
+import WSp2l.PLMain
 import WSp2l.M4Constr
 import WSp2l.M4Upper
 import WSp2l.M4Main
