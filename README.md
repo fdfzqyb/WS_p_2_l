@@ -8,8 +8,7 @@ sets) is the general-`m` form of [CRS, Lemmas 4.2/5.2]; the class-counting (proj
 [CRS, Props. 3.1/3.2]; for `m=4` the odd/even splitting and the total-sum parity argument for
 `ℓ ≡ 2 (mod 4)` correspond to [CRS, Claims 4.6/4.5], and `WS_4(2,ℓ) ≥ WS_2(2,ℓ)` with the `m=2` values of
 [CRS, Thm 1.3].  The `ℓ+2`-element criterion (`wsf_iff_of_card_eq_add_two`) and everything built on it
-are ours.  The relation to D'Orville–Sim–Wong–Ho (Ramanujan J. 67 (2025), Art. 84) has **not** been
-checked (full text unavailable); do not claim novelty against it.
+are ours.  Relation to D'Orville–Sim–Wong–Ho (Ramanujan J. 67 (2025), Art. 84): see Caveats below.
 
 ## Results
 
@@ -35,12 +34,15 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
 
 ## Caveats (please read)
 
-* **Novelty is not established.**  The closest published work I could identify is D'Orville–Sim–Wong–Ho,
-  *Modular generalisations of weak Schur numbers*, Ramanujan J. 67 (2025), Art. 84.  I could only read
-  its abstract (paywalled).  A second-hand account says it gives exact values for prime `m`, `ℓ ≢ 1 (mod m)`
-  and `ℓ`, `k` large, and general bounds `kl ≤ WS_m(k,l) ≤ klm−1`.  Whether the prime-modulus case
-  `k = 2` below overlaps with it is **unverified**; the full text should be checked before any claim of
-  novelty.
+* **Relation to the literature (D'Orville–Sim–Wong–Ho, Ramanujan J. 67 (2025), Art. 84, read in full).**
+  That paper proves `kℓ ≤ WS_m(k,ℓ) ≤ kℓm−1` (Prop. 2.2, Thm 7.3), determines `WS_m(1,ℓ)` for `ℓ ≥ m`
+  (Thms 3.4, 5.3, 5.5) and gives, for **`k ≥ 6m`** and `ℓ ≥ m(k+1)−1`, an upper bound (Thm 7.5) that is
+  attained for prime `m`, `ℓ ≢ 1 (mod m)` (Thm 7.8).  Every exact value for `k` colours there needs
+  `k ≥ 6m`, so it contains no exact value for `k = 2` beyond `m ≤ 3` (from CRS13); its general bounds for
+  `k = 2` are `2ℓ ≤ WS ≤ 2ℓm−1`, far from `2ℓ+O(1)`.  The `k = 2` theorems in this repository are therefore
+  not covered by it.  Overlaps in method: the size-`ℓ+1` criterion also appears there as Lemma 3.2
+  (`k = 1`, even moduli), and the invertibility of 2 modulo an odd modulus is used in its Lemma 5.4 (`k = 1`).
+  A later paper on `WS_m(2,ℓ)` could still exist; search again before any submission.
 * The results have not been peer reviewed.
 * The Lean statements are only as good as the definitions in `lean/WSp2l/Basic.lean`.  As a sanity check,
   the formal formulas for `m = 4` agree with the brute-force table in `data/` for `ℓ = 2..70`, and the
