@@ -1,7 +1,7 @@
 # Theta(m) = largest l for which a (m,l)-free set with l+2 elements exists inside [1,2l+3] (odd m).
-# Exact CP-SAT model on residue-count vectors (scripts/exist_free.py).
-# Scanned l = 2..m^2+10 for m <= 17, and l = 2..260 for m = 19, 21, 23 (so for m >= 19 values above 260 were not examined).
-# For l > Theta(m) the upper-bound argument works.  Proven in Lean: it works as soon as 4l >= m(m+3).
+# Exact CP-SAT model on residue-count vectors (scripts/exist_free.py).  The values are exact: every l <= m^2+10 (m <= 17) resp. every l <= 260 (m = 19, 21, 23) was examined,
+# and 260 > m(m+3)/4 for these m, so by the proved upper bound (Lean: no_big_class2) no larger l can occur.
+# For l > Theta(m) the upper-bound argument works; proven in Lean: it works as soon as 4l >= m(m+3).
 5 5
 7 11
 9 9

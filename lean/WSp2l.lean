@@ -30,3 +30,4 @@ import WSp2l.SixStruct
 import WSp2l.SixNec
 import WSp2l.SixMain
 import WSp2l.SixFinal
+import WSp2l.SixDvd

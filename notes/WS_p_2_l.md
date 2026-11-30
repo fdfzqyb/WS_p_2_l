@@ -15,6 +15,7 @@
 | 定理 3：4 \| m，m ≥ 8，ℓ ≥ m²：WS_m(2,ℓ) = 2ℓ+4 / 2ℓ+3 | 有（含奇偶引理的完整手寫證明） | **完整**（`isWS_four_dvd`，無 `sorry`；奇偶引理即 `pl_four_dvd`）。以 PL 為假設的化歸版本仍保留為 `isWS_four_dvd_of_PL` |
 | m ≡ 2 (mod 4)，ℓ ≥ m²：2ℓ+2 ≤ WS_m(2,ℓ) ≤ 2ℓ+4（ℓ 偶時 ≤ 2ℓ+3） | 有（見「m ≡ 2 (mod 4)」一節） | **完整**（`exists_isWS_two_mod_four`，無 `sorry`）。**精確值未定**，只有計算數據 |
 | m = 6，ℓ ≥ 36：WS_6(2,ℓ) = 2ℓ + f(ℓ mod 18)（f = 4：ℓ ≡ 1,5；f = 3：ℓ ≡ 0,9,10,12,15；否則 2） | 有（見「m = 6」一節；其中有限檢查由電腦窮舉） | **完整**（`isWS_six`，無 `sorry`，不用 `native_decide`）。ℓ < 36 沒有形式化 |
+| m ≡ 6 (mod 12)，ℓ ≥ m²：ℓ ≡ 1,5 (mod 18) 時 WS = 2ℓ+4；ℓ ≡ 0,10,12 (mod 18) 時 WS = 2ℓ+3 | 有（WS_m ≥ WS_6，因 6 \| m；上界用定理 4） | **完整**（`isWS_six_dvd`，`SixDvd.lean`，無 `sorry`） |
 | k ≥ 3 | 無 | 無 |
 
 形式化的定義（`lean/WSp2l/Basic.lean`）：`WSF m l S` 表示不存在 `X ⊆ S`、`|X| = l`、`y ∈ S∖X` 使 `∑X ≡ y (mod m)`；`Feasible m l n` 表示 `{1..n}` 可分成兩個這樣的集合；`IsWS m l n` 表示 `n` 是最大的可行值。
