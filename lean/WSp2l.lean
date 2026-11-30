@@ -23,3 +23,10 @@ import WSp2l.FourDvd
 import WSp2l.PLTwo
 import WSp2l.LowerEven
 import WSp2l.TwoModFour
+import WSp2l.SixCls
+import WSp2l.SixCheck
+import WSp2l.SixBridge
+import WSp2l.SixStruct
+import WSp2l.SixNec
+import WSp2l.SixMain
+import WSp2l.SixFinal
