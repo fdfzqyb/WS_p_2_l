@@ -11,12 +11,16 @@ set with `x₁+⋯+x_ℓ ≡ y (mod m)`).  Notation follows Chappelon–Revuelta
 |---|---|---|---|
 | odd `m ≥ 5`, `ℓ ≥ m²` | `WS_m(2,ℓ) = 2ℓ+2` | `notes/WS_p_2_l.md` | **complete** (`isWS_odd`) |
 | `m = 4`, `ℓ ≥ 2` | `2ℓ+4` (ℓ odd), `2ℓ+3` (ℓ ≡ 0 mod 4), `2ℓ+1` (ℓ ≡ 2 mod 4) | yes | **complete** (`isWS_four_odd`, `isWS_four_zero`, `isWS_four_two`) |
-| `4 ∣ m`, `m ≥ 8`, `ℓ ≥ m²` | `2ℓ+4` (ℓ odd), `2ℓ+3` (ℓ even) | yes, including the parity lemma | **conditional**: `isWS_four_dvd` assumes the parity lemma `PL m ℓ (ℓ/2)`; **the parity lemma is not formalized** |
+| `4 ∣ m`, `m ≥ 8`, `ℓ ≥ m²` | `2ℓ+4` (ℓ odd), `2ℓ+3` (ℓ even) | yes, including the parity lemma | **complete** (`isWS_four_dvd`; the parity lemma is `pl_four_dvd`) |
 | `m ≡ 2 (mod 4)`, `k ≥ 3` colours | — | none (computational data only) | none |
 
 Everything in `lean/` compiles with no `sorry` and depends only on `propext`, `Classical.choice`,
-`Quot.sound`.  The one thing that is *assumed*, not proved, in Lean is the hypothesis `hPL` of
-`isWS_four_dvd`.
+`Quot.sound`; no hypothesis is assumed.  (Earlier versions of `isWS_four_dvd` took the parity lemma
+as a hypothesis; that version survives as `isWS_four_dvd_of_PL`.)
+
+The Lean proof of the parity lemma follows the hand proof (Lemma C in the notes) for steps 0–4, but
+handles the saturated case (step 5) by a different, more formalization-friendly argument: see
+`PLSat.lean` and the remark in `notes/WS_p_2_l.md`.
 
 ## Caveats (please read)
 
@@ -37,7 +41,9 @@ Everything in `lean/` compiles with no `sorry` and depends only on `propext`, `C
 * `lean/` — Lean 4 (v4.36.0) + Mathlib (v4.36.0) project.  Build with `cd lean && lake exe cache get && lake build`.
   Main files: `Basic.lean` (definitions, criteria), `OddUpper.lean`, `OddLower.lean`, `Swap.lean`,
   `OddMain.lean` (odd moduli); `Parity.lean`, `Reduction.lean` (parity-lemma reductions);
-  `PL4.lean`, `M4Constr.lean`, `M4Upper.lean`, `M4Main.lean` (modulus 4); `FourDvd.lean` (conditional `4 ∣ m`).
+  `PL4.lean`, `M4Constr.lean`, `M4Upper.lean`, `M4Main.lean` (modulus 4);
+  `PLSat.lean`, `PLRes.lean`, `PLArith.lean`, `PLCount.lean`, `PLMain.lean` (the parity lemma for
+  `4 ∣ m`, `pl_four_dvd`); `FourDvd.lean` (`4 ∣ m`, `m ≥ 8`).
 * `scripts/` — brute-force solvers (`ws2f.cpp`, `wsk.cpp` for general `k`), exhaustive checks of the
   lemmas, and the CP-SAT experiment on the parity lemma (`pl_cp.py`).
 * `data/` — tables of `WS_m(2,ℓ)` computed by brute force.
