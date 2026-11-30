@@ -12,7 +12,8 @@ set with `x₁+⋯+x_ℓ ≡ y (mod m)`).  Notation follows Chappelon–Revuelta
 | odd `m ≥ 5`, `4ℓ ≥ m(m+3)` | `WS_m(2,ℓ) = 2ℓ+2` | `notes/WS_p_2_l.md`, `paper/` | **complete** (`isWS_odd2`; the lower bound `2ℓ+2 ≤ WS_m(2,ℓ)` already holds for `ℓ ≥ m+1`, `feasible_odd2`; the earlier `ℓ ≥ m²` version `isWS_odd` is kept) |
 | `m = 4`, `ℓ ≥ 2` | `2ℓ+4` (ℓ odd), `2ℓ+3` (ℓ ≡ 0 mod 4), `2ℓ+1` (ℓ ≡ 2 mod 4) | yes | **complete** (`isWS_four_odd`, `isWS_four_zero`, `isWS_four_two`) |
 | `4 ∣ m`, `m ≥ 8`, `ℓ ≥ m²` | `2ℓ+4` (ℓ odd), `2ℓ+3` (ℓ even) | yes, including the parity lemma | **complete** (`isWS_four_dvd`; the parity lemma is `pl_four_dvd`) |
-| `m ≡ 2 (mod 4)`, `m ≥ 6`, `ℓ ≥ m²` | `2ℓ+2 ≤ WS ≤ 2ℓ+4` (`≤ 2ℓ+3` for even `ℓ`); **exact value not determined** (data: all three values occur, period `m²/2` in `ℓ`, no closed formula) | yes, for the bounds | **complete for the bounds** (`exists_isWS_two_mod_four`) |
+| `m ≡ 2 (mod 4)`, `m ≥ 6`, `ℓ ≥ m²` | `2ℓ+2 ≤ WS ≤ 2ℓ+4` (`≤ 2ℓ+3` for even `ℓ`); **exact value not determined in general** (data: all three values occur, period `m²/2` in `ℓ`, no closed formula) | yes, for the bounds | **complete for the bounds** (`exists_isWS_two_mod_four`) |
+| `m = 6`, `ℓ ≥ 36` | `2ℓ + f(ℓ mod 18)`, `f = 4` (`ℓ ≡ 1,5`), `3` (`ℓ ≡ 0,9,10,12,15`), `2` otherwise | sketch in the notes; the finite checks are computer-verified | **complete** (`isWS_six`; finite checks by `decide`, no `native_decide`). Numerically also true for `2 ≤ ℓ < 36`, not proved |
 | `k ≥ 3` colours | — | none | none |
 
 **On the ranges of `ℓ`.**  For odd `m` the range was tightened from `ℓ ≥ m²` to `4ℓ ≥ m(m+3)`.  Computations (`data/odd_threshold_free_set.txt`) indicate that the upper-bound argument really needs only `ℓ` of order `m` (largest failing `ℓ` is `65` for `m = 23`), so the proved range is not sharp; improving it to a linear bound would need new ideas.  For `4 ∣ m` the range `ℓ ≥ m²` was not improved (observed: the formula holds from `ℓ = 7` for `m = 24`).
@@ -49,7 +50,8 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
   `PLSat.lean`, `PLRes.lean`, `PLArith.lean`, `PLCount.lean`, `PLMain.lean` (the parity lemma for
   `4 ∣ m`, `pl_four_dvd`); `FourDvd.lean` (`4 ∣ m`, `m ≥ 8`);
   `PLTwo.lean` (parity lemma for `m ≡ 2 (mod 4)`, `pl_two_mod_four`), `LowerEven.lean` (lower bound for even `m ≥ 6`),
-  `TwoModFour.lean` (`m ≡ 2 (mod 4)` bounds).
+  `TwoModFour.lean` (`m ≡ 2 (mod 4)` bounds);
+  `SixCls.lean`, `SixCheck.lean`, `SixBridge.lean`, `SixStruct.lean`, `SixNec.lean`, `SixMain.lean`, `SixFinal.lean` (`m = 6`, `isWS_six`).
 * `scripts/` — brute-force solvers (`ws2f.cpp`, `wsk.cpp` for general `k`), exhaustive checks of the
   lemmas, the CP-SAT experiment on the parity lemma (`pl_cp.py`), and for `m ≡ 2 (mod 4)` a class-level
   CP-SAT solver (`ws_cls.py`) plus a full-class half-system search (`ws_fc.cpp`, `ws_fc4.cpp`).
