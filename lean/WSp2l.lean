@@ -33,3 +33,4 @@ import WSp2l.SixFinal
 import WSp2l.SixDvd
 import WSp2l.Support
 import WSp2l.HalfSystem
+import WSp2l.ThreeCrit

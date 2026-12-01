@@ -35,11 +35,11 @@ distinct $x_1,\dots,x_\ell,y$ with $x_1+\dots+x_\ell\equiv y \pmod m$. Let $\WS_
 $\{1,\dots,n\}$ can be split into two such sets. We determine $\WS_m(2,\ell)$ for every odd $m\ge5$ and $4\ell\ge m(m+3)$
 (it equals $2\ell+2$), for $m=4$ and every $\ell\ge2$ (it equals $2\ell+4$, $2\ell+3$ or $2\ell+1$ according to
 $\ell \bmod 4$), and for every $m\ge 8$ divisible by $4$ and $\ell\ge m^2$ (it equals $2\ell+4$ for odd $\ell$ and $2\ell+3$ for
-even $\ell$). For $m\equiv2\pmod4$ and $\ell\ge m^2$ we show $2\ell+2\le\WS_m(2,\ell)\le2\ell+4$, and we determine $\WS_6(2,\ell)$ exactly for
-$\ell\ge36$ (it depends on $\ell\bmod18$; this last part relies on a finite verification that was carried out inside Lean). For $m\equiv2\pmod4$ we also prove that every free set with $\ell+2$ elements meets at most $m/2$ residue classes, and deduce an exact criterion for the value $2\ell+4$ in terms of unions of $m/2$ residue classes, hence the periodicity of this value in $\ell$.
+even $\ell$). For $m\equiv2\pmod4$ and $\ell\ge m^2$ we show $2\ell+2\le\WS_m(2,\ell)\le2\ell+4$; we prove that every free set with $\ell+2$ elements meets at most $m/2$ residue classes, and deduce exact finite criteria, in terms of subsets of $\mathbb Z/m$ with $m/2$ elements, for when the value is $2\ell+4$, $2\ell+3$ or $2\ell+2$, hence its periodicity in $\ell$ with period $m^2/2$. For $m=6$ this gives $\WS_6(2,\ell)$ exactly for
+$\ell\ge36$ (it depends on $\ell\bmod18$; this last part relies on a finite verification that was carried out inside Lean).
 The proofs are elementary: a counting argument plus a pigeonhole principle for odd moduli, and, for even moduli,
 a ``parity lemma'' that forces all large admissible sets to be almost entirely of one parity. All statements have been
-machine-checked in Lean~4 with Mathlib, except the periodicity remark in Theorem~\ref{thm:half}.
+machine-checked in Lean~4 with Mathlib, except the periodicity assertions (Theorem~\ref{thm:value}), which follow from the criteria by a short congruence computation.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -78,8 +78,8 @@ Let $m\ge8$ with $4\mid m$ and $\ell\ge m^2$. Then $\WS_m(2,\ell)=2\ell+4$ if $\
 Let $m\ge6$ with $m\equiv2\pmod 4$ and $\ell\ge m^2$. Then $\WS_m(2,\ell)$ exists, $2\ell+2\le\WS_m(2,\ell)\le2\ell+4$, and $\WS_m(2,\ell)\le2\ell+3$ if $\ell$ is even.
 \end{theorem}
 
-\begin{theorem}[value $2\ell+4$ for $m\equiv2\pmod4$]\label{thm:halfintro}
-Let $m\ge6$ with $m\equiv2\pmod 4$ and $\ell\ge m^2$. Then $\WS_m(2,\ell)=2\ell+4$ if and only if $[2\ell+4]$ splits into two unions of $m/2$ complete residue classes satisfying an explicit congruence condition (Theorem~\ref{thm:half}). In particular the set of such $\ell$ is periodic with period $m^2/2$.
+\begin{theorem}[exact value for $m\equiv2\pmod4$]\label{thm:valueintro}
+Let $m\ge6$ with $m\equiv2\pmod 4$ and $\ell\ge m^2$. Then $\WS_m(2,\ell)\in\{2\ell+2,2\ell+3,2\ell+4\}$ is determined by two explicit finite criteria on subsets of $\Z/m$ with $m/2$ elements (Theorems~\ref{thm:half}, \ref{thm:three} and~\ref{thm:value}): $[2\ell+4]$ is splittable iff it splits into two complementary unions of $m/2$ complete residue classes satisfying a congruence condition, and $[2\ell+3]$ is splittable iff a similar condition holds for a union of $m/2$ classes with a bounded number of elements moved to the other part. In particular $\WS_m(2,\ell)-2\ell$ is periodic in $\ell$ with period $m^2/2$.
 \end{theorem}
 
 \begin{theorem}[modulus $6$]\label{thm:six}
@@ -90,8 +90,8 @@ Thus for $\ell\equiv 2 \pmod 4$ the value for $m=4$ is smaller than for the larg
 The hypotheses on $\ell$ are certainly not sharp: exhaustive computation (Section~\ref{sec:data}) shows that the formulas hold from much
 smaller $\ell$ on for the moduli we tested ($\ell\ge 6$ for $m=5,9$, $\ell\ge9$ for $m=7$, $\ell\ge3$ for $m=8,12$).
 In Theorem~\ref{thm:odd} the range $4\ell\ge m(m+3)$ comes from a counting argument; the lower bound $2\ell+2\le\WS_m(2,\ell)$ already holds for $\ell\ge m+1$ (Proposition~\ref{prop:oddlow}). Computations suggest that the true range is of order $m$ rather than $m^2$ (Section~\ref{sec:data}), but a proof of this would need new ideas. The range $\ell\ge m^2$ in Theorem~\ref{thm:fourdvd} was not improved.
-For $m\equiv2\pmod 4$ the situation is different: Theorem~\ref{thm:two} gives only bounds. Computations show that all three values
-$2\ell+2,2\ell+3,2\ell+4$ occur, and that for $\ell\ge m^2$ the value is periodic in $\ell$ with period $m^2/2$ (checked for $m=6,10,14,18$). We prove that every free set with $\ell+2$ elements meets at most $m/2$ residue classes (Lemma~\ref{lem:support}); this gives an exact criterion for the value $2\ell+4$ and its periodicity (Theorem~\ref{thm:half}), but we know no closed formula, and the distinction between $2\ell+2$ and $2\ell+3$ is not proved for general $m$; for $m=6$
+For $m\equiv2\pmod 4$ the situation is different: Theorem~\ref{thm:two} gives only bounds, and all three values
+$2\ell+2,2\ell+3,2\ell+4$ occur. We prove that every free set with $\ell+2$ elements meets at most $m/2$ residue classes (Lemma~\ref{lem:support}); this gives exact finite criteria for the values $2\ell+4$ and $2\ell+3$ and the periodicity in $\ell$ with period $m^2/2$ (Theorems~\ref{thm:half}, \ref{thm:three}, \ref{thm:value}; the periodicity was observed numerically for $m=6,10,14,18$). We know no closed formula: the set of $\ell$ with a given value is irregular (Section~\ref{sec:data}). For $m=6$
 the exact value is given by Theorem~\ref{thm:six}. Together with Theorem~\ref{thm:two} it also gives partial exact values for every $m\equiv6\pmod{12}$ (Corollary~\ref{cor:sixdvd}). The formula of Theorem~\ref{thm:six} agrees with the computed values for every $\ell$ with $2\le\ell\le139$ (exhaustive search up to $\ell=47$, a class-level solver beyond).
 
 \paragraph{Method.}
@@ -104,7 +104,7 @@ doubling map is injective on residues of a fixed parity, and the parity lemma be
 $\ell$ modulo about $m^2/2$.
 
 \paragraph{Formalization.}
-All results in this paper (Theorems~\ref{thm:odd}, \ref{thm:four}, \ref{thm:fourdvd}, \ref{thm:two}, \ref{thm:half}, \ref{thm:six}; for Theorem~\ref{thm:half} not the periodicity remark) have been formalized in Lean~4~\cite{Lean4} with
+All results in this paper (Theorems~\ref{thm:odd}, \ref{thm:four}, \ref{thm:fourdvd}, \ref{thm:two}, \ref{thm:half}, \ref{thm:three}, \ref{thm:six}; for Theorem~\ref{thm:value} the criteria, not the periodicity) have been formalized in Lean~4~\cite{Lean4} with
 Mathlib~\cite{Mathlib}; the code is available at \url{https://github.com/fdfzqyb/WS_p_2_l}. The formal proof of the parity lemma for
 $4\mid m$ treats the extremal case (Step~5 of Theorem~\ref{thm:PL}) by the alternating-set argument given below.
 Section~\ref{sec:lean} describes precisely what was formalized.
@@ -396,9 +396,31 @@ Let $m=2M$ with $M\ge3$ odd, $\ell\ge m^2$ and $n=2\ell+4$. For $S\subset\Z/m$ l
 As $n\ge2m$, every class has at least two elements in $[n]$. By Lemma~\ref{lem:crit}(a) a set $A_S$ with $\ell+2$ elements is then free iff $\sigma(A_S)\notin\{2a+b:a\ne b\in S\}\cup\{3a:a\in S\}=D(S)$, and likewise for the complement. By Theorem~\ref{thm:two} the value is at most $2\ell+4$, so it equals $2\ell+4$ iff $[n]$ is splittable, and by Corollary~\ref{cor:half}(b) every splitting is a half-system; conversely a half-system satisfying the conditions is a splitting. For the periodicity: replacing $\ell$ by $\ell+m^2/2$ replaces $n$ by $n+m^2$, so every class gains $m$ elements, $|A_S|$ gains $Mm=m^2/2$, and $\sigma(A_S)\equiv\sum_{r\in S}r\,c_r\pmod m$ (where $c_r$ is the size of the class $r$ in $[n]$, since each class sum is $c_r r+m\binom{c_r}2$ up to the choice of representative) is unchanged; the same holds for the complement.
 \end{proof}
 
+For the value $2\ell+3$ we need the splittings of $[2\ell+3]$, whose parts have $\ell+2$ and $\ell+1$ elements. The larger part $A$ still meets exactly $M$ classes (Lemma~\ref{lem:support}), but it need not fill them: some elements of these classes lie in the other part $B$.
+
+\begin{theorem}[exact criterion for the value $\ge2\ell+3$]\label{thm:three}
+Let $m=2M$ with $M\ge3$ odd, $\ell\ge m^2$ and $n=2\ell+3$. For $S\subset\Z/m$ with $|S|=M$ put $A_S=\{x\in[n]:x\bmod m\in S\}$ and $N(S)=|A_S|-(\ell+2)$. Then $[n]$ is $(m,\ell)$-splittable if and only if there are $S$ with $|S|=M$ and $N(S)\ge0$, and integers $d_r\ge0$ $(r\in S)$ with $\sum_{r\in S}d_r=N(S)$, such that
+\[
+ \tau:=\sigma(A_S)-\sum_{r\in S}r\,d_r\pmod m\quad\text{satisfies}\quad \tau\notin D(S)\ \text{ and }\ \sigma([n])-\tau\notin 2\bigl((\Z/m\setminus S)\cup\{r\in S:d_r\ge1\}\bigr).
+\]
+(Here $D(S)=\{2a+b:a,b\in S\}$ as before and $2X=\{2x:x\in X\}$, all modulo $m$.)
+\end{theorem}
+\begin{proof}
+Write $q=\lfloor n/m\rfloor$; as $\ell\ge m^2$ we have $q\ge M+3$, every class has between $q-1$ and $q+1$ elements in $[n]$, and $Mq\le\ell+1$.
+($\Rightarrow$) Let $[n]=A\sqcup B$ with both parts free. As in the proof of Corollary~\ref{cor:half}(b), no free subset of $[2\ell+4]\supset[n]$ has $\ell+3$ elements, so the sizes are $\ell+2$ and $\ell+1$; say $|A|=\ell+2$. By Lemma~\ref{lem:support} the set $S$ of classes met by $A$ has at most $M$ elements; if $|S|\le M-1$ then $\ell+2=|A|\le(q+1)(M-1)\le\ell+1+M-q-1$, which contradicts $q\ge M+3$. So $|S|=M$ and $A\subset A_S$. Let $d_r=|B\cap\{x\equiv r\}|$ for $r\in S$; then $\sum d_r=|A_S|-|A|=N(S)$ and $N(S)\le M(q+1)-(\ell+2)\le M-1$, so each class of $S$ keeps at least $q-1-(M-1)\ge2$ elements in $A$. By Lemma~\ref{lem:crit}(a) (all classes of $A$ with $\ge2$ elements) $\sigma(A)\notin D(S)$, and $\sigma(A)\equiv\sigma(A_S)-\sum r\,d_r=\tau$. By Lemma~\ref{lem:crit}(b) applied to $B$, $\sigma(B)\not\equiv2y$ for every class $y$ met by $B$; these are the classes outside $S$ (contained in $B$ entirely) and the classes $r\in S$ with $d_r\ge1$, and $\sigma(B)=\sigma([n])-\sigma(A)\equiv\sigma([n])-\tau$.
+($\Leftarrow$) For each $r\in S$ choose $d_r$ elements of $[n]$ in the class $r$ (possible, since $d_r\le N(S)\le M-1<q-1$), let $D$ be the set of the chosen elements, $A=A_S\setminus D$ and $B=[n]\setminus A$. Then $|A|=\ell+2$ and $|B|=\ell+1$, every class of $S$ keeps at least two elements in $A$, so $A$ is free by Lemma~\ref{lem:crit}(a) and $\sigma(A)\equiv\tau\notin D(S)$. The classes met by $B$ are those outside $S$ and those $r\in S$ with $d_r\ge1$, and $\sigma(B)\equiv\sigma([n])-\tau$ is not twice any of them, so $B$ is free by Lemma~\ref{lem:crit}(b).
+\end{proof}
+
+\begin{theorem}[exact value for $m\equiv2\pmod4$]\label{thm:value}
+Let $m\ge6$, $m\equiv2\pmod 4$ and $\ell\ge m^2$. Then $\WS_m(2,\ell)=2\ell+4$ if the criterion of Theorem~\ref{thm:half} holds, $\WS_m(2,\ell)=2\ell+3$ if the criterion of Theorem~\ref{thm:three} holds but that of Theorem~\ref{thm:half} does not, and $\WS_m(2,\ell)=2\ell+2$ otherwise. Consequently $\ell\mapsto\WS_m(2,\ell)-2\ell\in\{2,3,4\}$ is periodic on $\ell\ge m^2$ with period $m^2/2$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:two} the value lies in $\{2\ell+2,2\ell+3,2\ell+4\}$, and by Lemma~\ref{lem:basic}(c) it is the largest $k\le2\ell+4$ for which $[k]$ is splittable. Apply Theorems~\ref{thm:half} and~\ref{thm:three}. Periodicity: replacing $\ell$ by $\ell+m^2/2$ replaces $n$ by $n+m^2$, so every class gains $m$ elements, $N(S)$ and the family of admissible $(d_r)$ are unchanged, $\sigma(A_S)\equiv\sum_{r\in S}r\,c_r$ is unchanged modulo $m$, and so is $\sigma([n])=n(n+1)/2$ (it changes by $\frac{m^2}2(2n+1+m^2)\equiv0\pmod m$). The same applies to the criterion of Theorem~\ref{thm:half}.
+\end{proof}
+
 \subsection{The modulus 6}\label{sec:six}
 
-The value $\WS_m(2,\ell)$ for $m\equiv2\pmod 4$ is not determined by Theorem~\ref{thm:two}. For $m=6$ we can determine it, but the proof of Theorem~\ref{thm:six} contains a finite verification (S5 below) for which we give no hand proof; it was carried out by evaluation in the Lean kernel (\texttt{decide}, without \texttt{native\_decide}).
+Theorem~\ref{thm:two} alone does not determine $\WS_m(2,\ell)$ for $m\equiv2\pmod 4$; by Theorem~\ref{thm:value} it is given by finite criteria, which for $m=6$ yield a closed formula (Theorem~\ref{thm:six}). We give the proof of that formula that was found before the criteria and does not use them (only the support lemma). It contains a finite verification (S5 below) for which we give no hand proof; it was carried out by evaluation in the Lean kernel (\texttt{decide}, without \texttt{native\_decide}).
 We outline the proof, writing $k\in\{3,4\}$ for $n=2\ell+k$ and $\ell=18j+i$ with $0\le i<18$, $j\ge2$.
 \begin{enumerate}[label=\textbf{S\arabic*.},nosep,leftmargin=*]
 \item \emph{Class-level criterion} (the projection method of~\cite[Propositions~3.1, 3.2]{CRS13}). Let $\mathrm{cnt}_r(A)$ be the number of elements of $A$ in class $r\bmod6$. By Lemma~\ref{lem:crit}, a set $A$ with $\ell+2$ elements is free iff there are no classes $a\ne b$ with $\mathrm{cnt}_a,\mathrm{cnt}_b\ge1$ and $\sigma(A)\equiv2a+b$ and no class $a$ with $\mathrm{cnt}_a\ge2$ and $\sigma(A)\equiv3a$; a set with $\ell+1$ elements is free iff $\sigma(A)\not\equiv2a$ for every class with $\mathrm{cnt}_a\ge1$. So freeness depends only on the \emph{type} of $A$ (for each class: $0$, $1$ or $\ge2$ elements) and on $\sigma(A)\bmod6$.
@@ -428,6 +450,22 @@ We computed $\WS_m(2,\ell)$ by exhaustive search over residue-count vectors, fol
 \caption{Values of $\WS_m(2,\ell)-2\ell$, computed by exhaustive search over residue-count vectors (the longer ranges for $m\equiv2\pmod4$ quoted in the text come from a different, class-level solver).}\label{tab:data}
 \end{table}
 
+\paragraph{The values for $m\equiv2\pmod4$ over one period.}
+By Theorem~\ref{thm:value} the value $\WS_m(2,\ell)-2\ell$ for $\ell\ge m^2$ depends only on $\ell\bmod m^2/2$ and can be computed from the two finite criteria (programs \texttt{ws\_fc4.cpp} for the value $4$ and \texttt{ws\_def3.cpp} for the value $\ge3$ in the repository; for $m=6,\dots,18$ they agree with the independent solver of the previous paragraph on every computed $\ell$). The number of residues $\ell\bmod m^2/2$ with each value is:
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+$m$ & 6 & 10 & 14 & 18 & 22 & 26\\
+period $m^2/2$ & 18 & 50 & 98 & 162 & 242 & 338\\
+\midrule
+value $2\ell+2$ & 11 & 12 & 7 & 4 & 2 & 2\\
+value $2\ell+3$ & 5 & 27 & 70 & 124 & 206 & 280\\
+value $2\ell+4$ & 2 & 11 & 21 & 34 & 34 & 56\\
+\bottomrule
+\end{tabular}
+\end{center}
+So for larger $m$ the value $2\ell+2$ becomes rare, and $2\ell+3$ is the generic value.
+
 \paragraph{Thresholds for odd $m$.}
 Let $\Theta(m)$ be the largest $\ell$ for which some $(m,\ell)$-free set with $\ell+2$ elements exists inside $[2\ell+3]$; this is exactly the situation that the proof of Proposition~\ref{prop:oddup} has to exclude, and it can be decided exactly by a constraint-solver on residue-count vectors. Proposition~\ref{prop:oddup} shows $\Theta(m)<m(m+3)/4$. The computed values are:
 \begin{center}\small
@@ -448,7 +486,7 @@ For $m=5,7,9$ the value stabilises at $2$ from $\ell=6,9,6$ on, for $m=8,12$ it 
 The development is in the repository \url{https://github.com/fdfzqyb/WS_p_2_l} (directory \texttt{lean/}), written for Lean~4.36 and Mathlib. It builds without \texttt{sorry} and the main theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The definitions are: \texttt{WSF m l S} (no $X\subseteq S$ with $|X|=\ell$ and $y\in S\setminus X$ with $\sum X\equiv y\ (m)$), \texttt{Feasible m l n} ($[n]$ is a disjoint union of two such sets) and \texttt{IsWS m l n} ($n$ is the greatest feasible number). The theorems formalized are
 \texttt{isWS\_odd2} (Theorem~\ref{thm:odd}; the earlier version \texttt{isWS\_odd} with $\ell\ge m^2$ is kept), \texttt{isWS\_four\_odd}, \texttt{isWS\_four\_zero}, \texttt{isWS\_four\_two} (Theorem~\ref{thm:four}) and \texttt{isWS\_four\_dvd} (Theorem~\ref{thm:fourdvd}), the last one via \texttt{pl\_four\_dvd} (Theorem~\ref{thm:PL}). Theorem~\ref{thm:two} is \texttt{exists\_isWS\_two\_mod\_four} (files \texttt{PLTwo}, \texttt{LowerEven}, \texttt{TwoModFour}; the parity lemma of Lemma~\ref{lem:PLtwo} is \texttt{pl\_two\_mod\_four}, and the lower bound is \texttt{feasible\_even}, proved there with the earlier $(m-1)$-fold swap lemma instead of Lemma~\ref{lem:swap}). Theorem~\ref{thm:six} is \texttt{isWS\_six} (files \texttt{SixCls}, \texttt{SixStruct}, \texttt{SixCheck}, \texttt{SixBridge}, \texttt{SixNec}, \texttt{SixMain}, \texttt{SixFinal}); the support step S3 of Section~\ref{sec:six} is the case $M=3$ of the class-level form \texttt{support\_le\_cls} of Lemma~\ref{lem:support}, whereas the finite model of S5 is proved there by \texttt{decide} (kernel evaluation), which adds no axioms and does not use \texttt{native\_decide}. In particular, for $m=6$ the trust base includes this kernel computation, which has no human-readable proof.
-Lemma~\ref{lem:support} is \texttt{support\_le} (file \texttt{Support}; the set form) and \texttt{support\_le\_cls} (class-level form); Corollary~\ref{cor:half}(a) is \texttt{support\_big} and Corollary~\ref{cor:half}(b) is \texttt{half\_system} (file \texttt{HalfSystem}); the equivalence of Theorem~\ref{thm:half} is \texttt{feasible\_iff\_half} together with \texttt{isWS\_top\_iff\_feasible}. The periodicity statement at the end of Theorem~\ref{thm:half} is a short arithmetic remark that was not formalized. Corollary~\ref{cor:sixdvd} is \texttt{isWS\_six\_dvd} (file \texttt{SixDvd}). Some arguments in the text are slightly shorter than the formal ones; for instance, the first case of Proposition~\ref{prop:reduction}(c) is dispatched in Lean through the even numbers and the parity lemma, whereas in the text it follows at once from the fact that $[2\ell+4]$ contains only $\ell+2$ odd numbers.
+Lemma~\ref{lem:support} is \texttt{support\_le} (file \texttt{Support}; the set form) and \texttt{support\_le\_cls} (class-level form); Corollary~\ref{cor:half}(a) is \texttt{support\_big} and Corollary~\ref{cor:half}(b) is \texttt{half\_system} (file \texttt{HalfSystem}); the equivalence of Theorem~\ref{thm:half} is \texttt{feasible\_iff\_half} together with \texttt{isWS\_top\_iff\_feasible}. Theorem~\ref{thm:three} is \texttt{feasible\_three\_iff} (file \texttt{ThreeCrit}), and the three-way case distinction of Theorem~\ref{thm:value} is \texttt{isWS\_two\_mod\_four\_cases}. The periodicity statements (in Theorems~\ref{thm:half} and~\ref{thm:value}) are short arithmetic remarks that were not formalized. Corollary~\ref{cor:sixdvd} is \texttt{isWS\_six\_dvd} (file \texttt{SixDvd}). Some arguments in the text are slightly shorter than the formal ones; for instance, the first case of Proposition~\ref{prop:reduction}(c) is dispatched in Lean through the even numbers and the parity lemma, whereas in the text it follows at once from the fact that $[2\ell+4]$ contains only $\ell+2$ odd numbers.
 The proofs follow the arguments above. In particular the parity lemma for $4\mid m$ is proved in the files \texttt{PLCount}, \texttt{PLRes}, \texttt{PLArith}, \texttt{PLSat}, \texttt{PLMain}: \texttt{pl\_core} carries out Steps~0--4 and shows that either $|X|\le\ell/2$ or the extremal case of Step~3 occurs; \texttt{pl\_saturated\_false} derives property~(P4) from that case, and \texttt{no\_alternating\_set} is the parity argument of Step~5. The formal statements quantify over naturals with explicit hypotheses ($m$ odd, $5\le m$, $m(m+3)\le 4\ell$, etc.) exactly as in the theorems.
 
 \section*{Use of AI tools}

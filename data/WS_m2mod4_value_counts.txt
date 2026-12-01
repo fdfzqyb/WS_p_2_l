@@ -1,0 +1,8 @@
+# Number of residues l mod m^2/2 (l >= m^2) with WS_m(2,l) - 2l = 2, 3, 4, from the criteria C3 (scripts/ws_def3.cpp) and C4 (scripts/ws_fc4.cpp).
+# columns: m period count2 count3 count4
+6 18 11 5 2
+10 50 12 27 11
+14 98 7 70 21
+18 162 4 124 34
+22 242 2 206 34
+26 338 2 280 56
