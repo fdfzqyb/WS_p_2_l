@@ -1,6 +1,8 @@
-import sys
-sys.path.insert(0,'.')
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 from ws import make
+TABLE = os.path.join(HERE, '..', 'data', 'WS_m_2_l_table.txt')
 def cv(items,m):
     a=[0]*m
     for t in items: a[t%m]+=1
@@ -27,6 +29,13 @@ for l in range(2,81):
 print("construction failures:",bad)
 # compare formula with brute-force table
 formula=lambda l: 2*l+4 if l%2 else (2*l+3 if l%4==0 else 2*l+1)
-rows=[l.split() for l in open('f_m4.txt') if 'TIMEOUT' not in l and l.strip()]
-d={int(r[1]):int(r[2]) for r in rows}
-print("table range",min(d),max(d),"formula mismatches:",[l for l in d if d[l]!=formula(l)])
+d={}
+with open(TABLE) as fh:
+    for line in fh:
+        r = line.split()
+        if len(r) == 3 and r[0] == '4':          # rows: m l WS
+            d[int(r[1])] = int(r[2])
+mismatch = [l for l in d if d[l] != formula(l)]
+print("table range",min(d),max(d),"formula mismatches:",mismatch)
+if bad or mismatch:
+    sys.exit(1)
