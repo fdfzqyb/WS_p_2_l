@@ -2,12 +2,13 @@ import Mathlib
 import WSp2l.Basic
 import WSp2l.OddUpper
 import WSp2l.Swap
+import WSp2l.Swap2
 import WSp2l.OddLower
 
 /-!
 # Even modulus: lower bound `WS_m(2,ℓ) ≥ 2ℓ+2`
 
-For `m = 2M` with `M ≥ 3` and `ℓ ≥ m²`, `{1,…,2ℓ+2}` splits into two weakly `ℓ`-sum-free sets
+For `m = 2M` with `M ≥ 3` and `ℓ ≥ 3m`, `{1,…,2ℓ+2}` splits into two weakly `ℓ`-sum-free sets
 modulo `m`, each with `ℓ+1` elements.
 
 Construction.  Let `P` be the set of `x ∈ [1,2ℓ+2]` that are **not** multiples of `M`.  By the swapping
@@ -43,7 +44,7 @@ lemma not_dvd_of_cast_eq {M x k : ℕ} (hmM : m = 2 * M) (hk1 : 0 < k) (hkM : k 
   rw [Nat.mod_eq_zero_of_dvd hdvd, Nat.mod_eq_of_lt hkM] at h2
   omega
 
-theorem feasible_even [NeZero m] {M : ℕ} (hmM : m = 2 * M) (hM3 : 3 ≤ M) (hl : m ^ 2 ≤ l) :
+theorem feasible_even [NeZero m] {M : ℕ} (hmM : m = 2 * M) (hM3 : 3 ≤ M) (hl : 3 * m ≤ l) :
     Feasible m l (2 * l + 2) := by
   classical
   have hm : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
@@ -56,33 +57,58 @@ theorem feasible_even [NeZero m] {M : ℕ} (hmM : m = 2 * M) (hM3 : 3 ≤ M) (hl
   let cls : ZMod m → Finset ℕ := fun a => (Icc 1 n).filter (fun x : ℕ => (x : ZMod m) = a)
   have hcls_lo : ∀ a, n / m - 1 ≤ (cls a).card := fun a => card_residue_class_ge n a
   have hcls_mem : ∀ a x, x ∈ cls a ↔ x ∈ Icc 1 n ∧ (x : ZMod m) = a := fun a x => mem_filter
-  have hnm : m ≤ n / m := by
-    rw [Nat.le_div_iff_mul_le hm]; nlinarith
-  obtain ⟨E, hEsub, hEc⟩ := exists_subset_card_eq (s := cls 1) (n := m - 1)
-    (by have := hcls_lo 1; omega)
-  obtain ⟨F, hFsub, hFc⟩ := exists_subset_card_eq (s := cls (1 + 1)) (n := m - 1)
-    (by have := hcls_lo (1 + 1); omega)
-  have hEr : ∀ x ∈ E, (x : ZMod m) = 1 := fun x hx => ((hcls_mem 1 x).mp (hEsub hx)).2
-  have hFr : ∀ x ∈ F, (x : ZMod m) = 1 + 1 := fun x hx => ((hcls_mem (1 + 1) x).mp (hFsub hx)).2
-  have hEP : E ⊆ P := by
-    intro x hx
-    rw [hPmem]
-    refine ⟨((hcls_mem 1 x).mp (hEsub hx)).1, ?_⟩
-    refine not_dvd_of_cast_eq (k := 1) hmM (by norm_num) (by omega) ?_
-    rw [hEr x hx]; simp
-  have hFP : F ⊆ P := by
-    intro x hx
-    rw [hPmem]
-    refine ⟨((hcls_mem (1 + 1) x).mp (hFsub hx)).1, ?_⟩
-    refine not_dvd_of_cast_eq (k := 2) hmM (by norm_num) (by omega) ?_
-    rw [hFr x hx]; norm_num
+  have hnm : 3 ≤ n / m := by
+    rw [Nat.le_div_iff_mul_le hm]; omega
+  -- the pool classes: all classes except `0` and `M`
+  have hMne : (M : ZMod m) ≠ 0 := by
+    intro h
+    have := (ZMod.natCast_eq_zero_iff M m).mp h
+    have := Nat.le_of_dvd (by omega) this
+    omega
+  obtain ⟨Q, hQ⟩ : ∃ Q : Finset (ZMod m), Q = univ \ {0, (M : ZMod m)} := ⟨_, rfl⟩
+  have hQmem : ∀ q, q ∈ Q ↔ q ≠ 0 ∧ q ≠ (M : ZMod m) := by
+    intro q; rw [hQ]; simp
+  have hQc : Q.card = m - 2 := by
+    rw [hQ, card_sdiff_of_subset (subset_univ _), card_univ, ZMod.card, card_pair hMne.symm]
+  have hpair : ∀ d : ZMod m, d ≠ 0 → ∃ a ∈ Q, a + d ∈ Q := by
+    intro d hd
+    have hcard : ({0, (M : ZMod m), 0 - d, (M : ZMod m) - d} : Finset (ZMod m)).card
+        < (univ : Finset (ZMod m)).card := by
+      have h4 := Finset.card_le_four (a := (0 : ZMod m)) (b := (M : ZMod m)) (c := 0 - d)
+        (d := (M : ZMod m) - d)
+      rw [card_univ, ZMod.card]; omega
+    obtain ⟨a, -, ha⟩ := Finset.exists_mem_notMem_of_card_lt_card hcard
+    simp only [mem_insert, mem_singleton, not_or] at ha
+    refine ⟨a, (hQmem a).mpr ⟨ha.1, ha.2.1⟩, (hQmem (a + d)).mpr ⟨?_, ?_⟩⟩
+    · intro h; apply ha.2.2.1; rw [← h]; ring
+    · intro h; apply ha.2.2.2; rw [← h]; ring
+  have hP2 : ∀ q ∈ Q, 2 ≤ (P.filter (fun x : ℕ => (x : ZMod m) = q)).card := by
+    intro q hq
+    have hq' := (hQmem q).mp hq
+    have hsub : cls q ⊆ P.filter (fun x : ℕ => (x : ZMod m) = q) := by
+      intro x hx
+      have hx' := (hcls_mem q x).mp hx
+      rw [mem_filter, hPmem]
+      refine ⟨⟨hx'.1, ?_⟩, hx'.2⟩
+      intro hdvd
+      -- `M ∣ x` forces `x ≡ 0` or `x ≡ M (mod m)`
+      obtain ⟨t, ht⟩ := hdvd
+      rcases Nat.even_or_odd t with ⟨s, hs⟩ | ⟨s, hs⟩
+      · apply hq'.1
+        rw [← hx'.2, ht, hs, show M * (s + s) = m * s by rw [hmM]; ring]
+        simp
+      · apply hq'.2
+        rw [← hx'.2, ht, hs, show M * (2 * s + 1) = m * s + M by rw [hmM]; ring]
+        simp
+    have := card_le_card hsub
+    have := hcls_lo q
+    omega
   -- size of the pool
   have hPcard : P.card = n - n / M := by rw [hP]; exact card_not_dvd n M
   have hnM : n / M ≤ n / 3 := Nat.div_le_div_left hM3 (by norm_num)
-  have hl6 : 6 * m ≤ l := by nlinarith
-  have hPc : l + 1 + (m - 1) ≤ P.card := by
-    rw [hPcard]; omega
-  obtain ⟨V, hVP, hVc, hVs⟩ := exists_sum_subset hEP hFP hEc hFc hEr hFr (w := l + 1)
+  have hPc : l + 1 + Q.card ≤ P.card := by
+    rw [hPcard, hQc]; omega
+  obtain ⟨V, hVP, hVc, hVs⟩ := exists_sum_subset2 hP2 hpair (w := l + 1)
     (by omega) hPc (((l % 2 : ℕ) : ZMod m))
   have hVmem : ∀ x ∈ V, x ∈ Icc 1 n ∧ ¬ M ∣ x := fun x hx => (hPmem x).mp (hVP hx)
   have hVsub : V ⊆ Icc 1 n := fun x hx => (hVmem x hx).1

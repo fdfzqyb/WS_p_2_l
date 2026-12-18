@@ -4,6 +4,7 @@ import WSp2l.Parity
 import WSp2l.PLSat
 import WSp2l.PLRes
 import WSp2l.PLCount
+import WSp2l.PLTwoSupp
 
 /-!
 # The parity lemma for `m ≡ 2 (mod 4)`
@@ -16,7 +17,8 @@ parity (it is 2-to-1 when `M` is even).  This makes the parity lemma far easier 
   and `|P_ok| ≤ |P| = |W|`; hence `2 |P_ok| ≤ M`, i.e. `2 |P_ok| ≤ M - 1` since `M` is odd;
 * `|X| ≤ |W| + c |P_ok| ≤ M + c (M-1)/2 ≤ ℓ/2` for `ℓ ≥ m²`.
 
-`pl_two_mod_four : m % 4 = 2 → m ^ 2 ≤ ℓ → PL m ℓ (ℓ / 2)`.
+`pl_two_mod_four : m % 4 = 2 → m (m+6) ≤ 4ℓ → PL m ℓ (ℓ / 2)` (see `PLTwoSupp.lean`; the older
+`pl_two_mod_four_sq` needs `m ^ 2 ≤ ℓ`).
 -/
 
 open Finset
@@ -128,8 +130,8 @@ theorem pl_two_core {l : ℕ} (hmM : m = 2 * M) (hModd : M % 2 = 1) (hl : m ^ 2 
   have hpM' : p ≤ M := by omega
   omega
 
-/-- **The parity lemma for `m ≡ 2 (mod 4)`.** -/
-theorem pl_two_mod_four {m l : ℕ} (hm4 : m % 4 = 2) (hl : m ^ 2 ≤ l) : PL m l (l / 2) := by
+/-- The parity lemma for `m ≡ 2 (mod 4)` in the range `ℓ ≥ m²` (older, lossier counting proof). -/
+theorem pl_two_mod_four_sq {m l : ℕ} (hm4 : m % 4 = 2) (hl : m ^ 2 ≤ l) : PL m l (l / 2) := by
   intro T hT hc hW
   obtain ⟨M, hmM, hModd⟩ : ∃ M, m = 2 * M ∧ M % 2 = 1 := ⟨m / 2, by omega, by omega⟩
   have hcrit := (wsf_iff_of_card_eq_add_two hc).mp hW
@@ -142,6 +144,28 @@ theorem pl_two_mod_four {m l : ℕ} (hm4 : m % 4 = 2) (hl : m ^ 2 ≤ l) : PL m 
   · intro h
     have : T.filter (fun x => x % 2 = 1) = plX (∑ t ∈ T, t) T := by
       unfold plX; rw [h]
+    rw [this]; exact core
+
+/-- **The parity lemma for `m ≡ 2 (mod 4)`, `ℓ ≥ m(m+6)/4`.**  Proved from the support argument
+(`pl_two_supp`); it supersedes `pl_two_mod_four_sq`. -/
+theorem pl_two_mod_four {m l : ℕ} (hm4 : m % 4 = 2) (hl : m * (m + 6) ≤ 4 * l) :
+    PL m l (l / 2) := by
+  intro T hT hc hW
+  obtain ⟨M, hmM, hModd⟩ : ∃ M, m = 2 * M ∧ M % 2 = 1 := ⟨m / 2, by omega, by omega⟩
+  subst hmM
+  have hOdd : Odd M := Nat.odd_iff.mpr hModd
+  have hq : M + 3 ≤ (2 * l + 5) / (2 * M) := by
+    rw [Nat.le_div_iff_mul_le (by omega)]
+    nlinarith
+  have core := pl_two_supp hOdd hT hc hW hq
+  constructor
+  · intro h
+    have : T.filter (fun x => x % 2 = 0) = T.filter (fun x => x % 2 = (∑ t ∈ T, t) % 2) := by
+      rw [h]
+    rw [this]; exact core
+  · intro h
+    have : T.filter (fun x => x % 2 = 1) = T.filter (fun x => x % 2 = (∑ t ∈ T, t) % 2) := by
+      rw [h]
     rw [this]; exact core
 
 end WSp2l

@@ -10,7 +10,7 @@ import WSp2l.TwoModFour
 /-!
 # Half-systems for `m ≡ 2 (mod 4)`
 
-For `m ≡ 2 (mod 4)` and `ℓ ≥ m²`:
+For `m ≡ 2 (mod 4)` and `ℓ ≥ m(m+6)/4`:
 
 * `half_system`: every splitting of `[1, 2ℓ+4]` into two weakly `ℓ`-sum-free sets consists of two sets
   with `ℓ+2` elements, each the union of the elements of `[1, 2ℓ+4]` in `m/2` residue classes
@@ -23,9 +23,9 @@ open Finset
 
 namespace WSp2l
 
-/-- For `m ≡ 2 (mod 4)` and `ℓ ≥ m²` a weakly `ℓ`-sum-free subset of `[1, 2ℓ+4]` has at most
+/-- For `m ≡ 2 (mod 4)` and `ℓ ≥ m(m+6)/4` a weakly `ℓ`-sum-free subset of `[1, 2ℓ+4]` has at most
 `ℓ+2` elements. -/
-lemma card_le_two_mod_four {m l : ℕ} (hm4 : m % 4 = 2) (hl : m ^ 2 ≤ l) {X : Finset ℕ}
+lemma card_le_two_mod_four {m l : ℕ} (hm4 : m % 4 = 2) (hl : m * (m + 6) ≤ 4 * l) {X : Finset ℕ}
     (hX : X ⊆ Icc 1 (2 * l + 4)) (hW : WSF m l X) : X.card ≤ l + 2 := by
   by_contra hcon
   push Not at hcon
@@ -41,8 +41,8 @@ lemma card_le_two_mod_four {m l : ℕ} (hm4 : m % 4 = 2) (hl : m ^ 2 ≤ l) {X :
   omega
 
 /-- **Half-systems.**  Every splitting of `[1, 2ℓ+4]` into two weakly `ℓ`-sum-free sets modulo
-`m ≡ 2 (mod 4)`, `ℓ ≥ m²`, is a half-system. -/
-theorem half_system {m l : ℕ} (hm4 : m % 4 = 2) (hl : m ^ 2 ≤ l) {A B : Finset ℕ}
+`m ≡ 2 (mod 4)`, `ℓ ≥ m(m+6)/4`, is a half-system. -/
+theorem half_system {m l : ℕ} (hm4 : m % 4 = 2) (hl : m * (m + 6) ≤ 4 * l) {A B : Finset ℕ}
     (hU : A ∪ B = Icc 1 (2 * l + 4)) (hD : Disjoint A B) (hA : WSF m l A) (hB : WSF m l B) :
     A.card = l + 2 ∧ B.card = l + 2 ∧ ∃ S : Finset ℕ, S ⊆ range m ∧ S.card = m / 2 ∧
       A = (Icc 1 (2 * l + 4)).filter (fun x => x % m ∈ S) ∧
@@ -136,12 +136,12 @@ lemma two_le_cnt {m a : ℕ} {A : Finset ℕ} (ha : a < m) (h1 : a + m ∈ A) (h
   rw [card_pair hne] at this
   exact this
 
-/-- **Exact criterion for `[1, 2ℓ+4]` (`m ≡ 2 (mod 4)`, `ℓ ≥ m²`).**  `[1, 2ℓ+4]` splits into two
+/-- **Exact criterion for `[1, 2ℓ+4]` (`m ≡ 2 (mod 4)`, `ℓ ≥ m(m+6)/4`).**  `[1, 2ℓ+4]` splits into two
 weakly `ℓ`-sum-free sets iff there are `m/2` residue classes `S` such that the elements of `[1,2ℓ+4]`
 in the classes of `S` are `ℓ+2` in number, and the sum `σ` of these elements (resp. of the other
 elements) is not `≡ 2a+b` for any two classes `a, b` of `S` (resp. of the complement), where `a = b`
 is allowed. -/
-theorem feasible_iff_half {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m ^ 2 ≤ l) :
+theorem feasible_iff_half {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m * (m + 6) ≤ 4 * l) :
     Feasible m l (2 * l + 4) ↔ ∃ S : Finset ℕ, S ⊆ range m ∧ S.card = m / 2 ∧
       ((Icc 1 (2 * l + 4)).filter (fun x => x % m ∈ S)).card = l + 2 ∧
       (∀ a ∈ S, ∀ b ∈ S,
@@ -244,10 +244,10 @@ theorem feasible_iff_half {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m 
         rw [show 3 * a = 2 * a + a by ring]
         exact this
 
-/-- For `m ≡ 2 (mod 4)`, `ℓ ≥ m²`: the value of `WS_m(2,ℓ)` is `2ℓ+4` iff `[1,2ℓ+4]` is splittable
+/-- For `m ≡ 2 (mod 4)`, `ℓ ≥ m(m+6)/4`: the value of `WS_m(2,ℓ)` is `2ℓ+4` iff `[1,2ℓ+4]` is splittable
 (the value is at most `2ℓ+4` by `exists_isWS_two_mod_four`).  Together with `feasible_iff_half`
 this gives the exact criterion for the top value. -/
-theorem isWS_top_iff_feasible {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m ^ 2 ≤ l) :
+theorem isWS_top_iff_feasible {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m * (m + 6) ≤ 4 * l) :
     IsWS m l (2 * l + 4) ↔ Feasible m l (2 * l + 4) := by
   constructor
   · intro h

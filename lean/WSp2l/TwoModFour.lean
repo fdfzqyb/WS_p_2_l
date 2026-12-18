@@ -8,7 +8,7 @@ import WSp2l.LowerEven
 /-!
 # Moduli `m ≡ 2 (mod 4)`: bounds `2ℓ+2 ≤ WS_m(2,ℓ) ≤ 2ℓ+4`
 
-For `m ≡ 2 (mod 4)`, `m ≥ 6`, `ℓ ≥ m²`:
+For `m ≡ 2 (mod 4)`, `m ≥ 6`, `4ℓ ≥ m(m+6)`:
 
 * `feasible_two_mod_four`  : `{1,…,2ℓ+2}` is `Feasible` (lower bound);
 * `not_feasible_two_mod_four` : `{1,…,2ℓ+5}` is not `Feasible` if `ℓ` is odd, and `{1,…,2ℓ+4}` is not
@@ -25,19 +25,19 @@ namespace WSp2l
 
 variable {m l : ℕ}
 
-theorem feasible_two_mod_four (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m ^ 2 ≤ l) :
+theorem feasible_two_mod_four (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m * (m + 6) ≤ 4 * l) :
     Feasible m l (2 * l + 2) := by
   have : NeZero m := ⟨by omega⟩
-  exact feasible_even (M := m / 2) (by omega) (by omega) hl
+  exact feasible_even (M := m / 2) (by omega) (by omega) (by nlinarith)
 
-theorem not_feasible_two_mod_four (hm4 : m % 4 = 2) (hl : m ^ 2 ≤ l) :
+theorem not_feasible_two_mod_four (hm4 : m % 4 = 2) (hl : m * (m + 6) ≤ 4 * l) :
     (l % 2 = 1 → ¬ Feasible m l (2 * l + 5)) ∧ (l % 2 = 0 → ¬ Feasible m l (2 * l + 4)) := by
   have hPL := pl_two_mod_four hm4 hl
   have hK : 2 * (l / 2) ≤ l := by omega
   exact ⟨fun h => not_feasible_odd_l hPL hK h, fun h => not_feasible_even_l hPL hK h⟩
 
 /-- **Bounds for `m ≡ 2 (mod 4)`.** -/
-theorem exists_isWS_two_mod_four (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m ^ 2 ≤ l) :
+theorem exists_isWS_two_mod_four (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m * (m + 6) ≤ 4 * l) :
     ∃ n, IsWS m l n ∧ 2 * l + 2 ≤ n ∧ n ≤ 2 * l + 4 ∧ (l % 2 = 0 → n ≤ 2 * l + 3) := by
   obtain ⟨hodd, heven⟩ := not_feasible_two_mod_four hm4 hl
   have hfeas := feasible_two_mod_four hm4 hm6 hl

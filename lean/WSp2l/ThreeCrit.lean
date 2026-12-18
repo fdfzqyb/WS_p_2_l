@@ -6,6 +6,7 @@ import WSp2l.SixCls
 import WSp2l.Support
 import WSp2l.TwoModFour
 import WSp2l.HalfSystem
+import WSp2l.ClassCount
 
 /-!
 # The value `≥ 2ℓ+3` for `m ≡ 2 (mod 4)`: a class-level criterion
@@ -17,55 +18,8 @@ open Finset
 
 namespace WSp2l
 
-/-- A residue class has at most `n/m + 1` elements in `[1,n]`. -/
-lemma cnt_Icc_le {m n r : ℕ} : cnt m (Icc 1 n) r ≤ n / m + 1 := by
-  unfold cnt
-  have : ((Icc 1 n).filter (fun x => x % m = r)).card ≤ (range (n / m + 1)).card := by
-    apply Finset.card_le_card_of_injOn (fun x => x / m)
-    · intro x hx
-      simp only [coe_filter, mem_Icc, Set.mem_ofPred_eq] at hx
-      simp only [coe_range, Set.mem_Iio]
-      exact Nat.lt_succ_of_le (Nat.div_le_div_right hx.1.2)
-    · intro x hx y hy hxy
-      simp only [coe_filter, mem_Icc, Set.mem_ofPred_eq] at hx hy
-      simp only at hxy
-      have h := Nat.div_add_mod x m
-      have h' := Nat.div_add_mod y m
-      rw [hxy, hx.2, ← hy.2] at h
-      exact h.symm.trans h'
-  simpa using this
-
-/-- A residue class has at least `n/m - 1` elements in `[1,n]`. -/
-lemma cnt_Icc_ge {m n r : ℕ} (hm : 0 < m) (hr : r < m) : n / m - 1 ≤ cnt m (Icc 1 n) r := by
-  unfold cnt
-  have hq : m * (n / m) ≤ n := Nat.mul_div_le n m
-  have : (range (n / m - 1)).card ≤ ((Icc 1 n).filter (fun x => x % m = r)).card := by
-    apply Finset.card_le_card_of_injOn (fun j => r + m * (j + 1))
-    · intro j hj
-      simp only [coe_range, Set.mem_Iio] at hj
-      simp only [coe_filter, mem_Icc, Set.mem_ofPred_eq]
-      refine ⟨⟨by nlinarith, ?_⟩, ?_⟩
-      · have : m * (j + 1) ≤ m * (n / m - 1) := Nat.mul_le_mul_left m (by omega)
-        have h2 : m * (n / m - 1) + m = m * (n / m) := by
-          rw [Nat.mul_sub_one]; have : m ≤ m * (n / m) := by nlinarith [Nat.pos_of_ne_zero (by omega : n / m ≠ 0)]
-          omega
-        omega
-      · rw [Nat.add_mul_mod_self_left]; exact Nat.mod_eq_of_lt hr
-    · intro j hj k hk h
-      simp only at h
-      have : m * (j + 1) = m * (k + 1) := by omega
-      have := Nat.eq_of_mul_eq_mul_left hm this
-      omega
-  simpa using this
-
-lemma cnt_union_of_disjoint {m : ℕ} {A B : Finset ℕ} (h : Disjoint A B) (r : ℕ) :
-    cnt m (A ∪ B) r = cnt m A r + cnt m B r := by
-  unfold cnt
-  rw [Finset.filter_union, card_union_of_disjoint (Finset.disjoint_filter_filter h)]
-
-
 /-- The numerical facts about `q = (2ℓ+3)/m` used below. -/
-lemma q_facts {M l : ℕ} (hM3 : 3 ≤ M) (hl : (2 * M) ^ 2 ≤ l) :
+lemma q_facts {M l : ℕ} (hM3 : 3 ≤ M) (hl : M * (M + 3) ≤ l) :
     M * ((2 * l + 3) / (2 * M)) ≤ l + 1 ∧ M + 3 ≤ (2 * l + 3) / (2 * M) := by
   have hm : 0 < 2 * M := by omega
   constructor
@@ -75,7 +29,7 @@ lemma q_facts {M l : ℕ} (hM3 : 3 ≤ M) (hl : (2 * M) ^ 2 ≤ l) :
     nlinarith
 
 /-- Forward direction: a splitting of `[1,2ℓ+3]` with parts of sizes `ℓ+2`, `ℓ+1`. -/
-lemma three_forward {M l : ℕ} (hM : Odd M) (hM3 : 3 ≤ M) (hl : (2 * M) ^ 2 ≤ l)
+lemma three_forward {M l : ℕ} (hM : Odd M) (hM3 : 3 ≤ M) (hl : M * (M + 3) ≤ l)
     {A B : Finset ℕ} (hU : A ∪ B = Icc 1 (2 * l + 3)) (hD : Disjoint A B)
     (hA : WSF (2 * M) l A) (hB : WSF (2 * M) l B) (hAc : A.card = l + 2) (hBc : B.card = l + 1) :
     ∃ S : Finset ℕ, S ⊆ range (2 * M) ∧ S.card = M ∧
@@ -242,7 +196,7 @@ lemma three_forward {M l : ℕ} (hM : Odd M) (hM3 : 3 ≤ M) (hl : (2 * M) ^ 2 �
 
 
 /-- Backward direction: the class-level data give a splitting of `[1,2ℓ+3]`. -/
-lemma three_backward {M l : ℕ} (hM3 : 3 ≤ M) (hl : (2 * M) ^ 2 ≤ l)
+lemma three_backward {M l : ℕ} (hM3 : 3 ≤ M) (hl : M * (M + 3) ≤ l)
     (S : Finset ℕ) (hSr : S ⊆ range (2 * M)) (hScard : S.card = M) (d : ℕ → ℕ) (t u : ℕ)
     (h1 : ∑ r ∈ S, d r + (l + 2) =
           ((Icc 1 (2 * l + 3)).filter (fun x => x % (2 * M) ∈ S)).card)
@@ -411,7 +365,7 @@ lemma three_backward {M l : ℕ} (hM3 : 3 ≤ M) (hl : (2 * M) ^ 2 ≤ l)
     exact this
 
 
-/-- **Exact criterion for `[1, 2ℓ+3]` (`m ≡ 2 (mod 4)`, `ℓ ≥ m²`).**  `[1,2ℓ+3]` splits into two
+/-- **Exact criterion for `[1, 2ℓ+3]` (`m ≡ 2 (mod 4)`, `ℓ ≥ m(m+6)/4`).**  `[1,2ℓ+3]` splits into two
 weakly `ℓ`-sum-free sets iff there are `m/2` residue classes `S` (the classes met by the part with
 `ℓ+2` elements) and numbers `d r` of elements of the classes `r ∈ S` that go to the other part, with
 
@@ -419,7 +373,7 @@ weakly `ℓ`-sum-free sets iff there are `m/2` residue classes `S` (the classes 
 * `t`, the sum of the part with `ℓ+2` elements, is `≡ σ(A_S) - ∑ r d_r`, and is not `≡ 2a+b` (`a,b ∈ S`);
 * `u`, the sum of the other part, is `≡ σ([1,2ℓ+3]) - t`, and is not `≡ 2y` for any class `y`
   met by the other part (`y ∉ S`, or `y ∈ S` with `d y > 0`). -/
-theorem feasible_three_iff {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m ^ 2 ≤ l) :
+theorem feasible_three_iff {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m * (m + 6) ≤ 4 * l) :
     Feasible m l (2 * l + 3) ↔ ∃ S : Finset ℕ, S ⊆ range m ∧ S.card = m / 2 ∧
       ∃ (d : ℕ → ℕ) (t u : ℕ),
         ∑ r ∈ S, d r + (l + 2) = ((Icc 1 (2 * l + 3)).filter (fun x => x % m ∈ S)).card ∧
@@ -433,6 +387,7 @@ theorem feasible_three_iff {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m
   have hModd' : Odd M := Nat.odd_iff.mpr hModd
   subst hmM
   have hM3 : 3 ≤ M := by omega
+  have hl' : M * (M + 3) ≤ l := by nlinarith
   have hhalf : 2 * M / 2 = M := by omega
   rw [hhalf]
   constructor
@@ -447,14 +402,14 @@ theorem feasible_three_iff {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m
       rw [← card_union_of_disjoint hD, hU]; simp
     rcases (by omega : (A.card = l + 2 ∧ B.card = l + 1) ∨ (A.card = l + 1 ∧ B.card = l + 2))
       with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact three_forward hModd' hM3 hl hU hD hA hB h1 h2
-    · exact three_forward hModd' hM3 hl (by rw [union_comm]; exact hU) hD.symm hB hA h2 h1
+    · exact three_forward hModd' hM3 hl' hU hD hA hB h1 h2
+    · exact three_forward hModd' hM3 hl' (by rw [union_comm]; exact hU) hD.symm hB hA h2 h1
   · rintro ⟨S, hSr, hSc, d, t, u, h1, h2, h3, h4, h5⟩
-    exact three_backward hM3 hl S hSr hSc d t u h1 h2 h3 h4 h5
+    exact three_backward hM3 hl' S hSr hSc d t u h1 h2 h3 h4 h5
 
-/-- **The three possible values for `m ≡ 2 (mod 4)`.**  For `ℓ ≥ m²` the number `WS_m(2,ℓ)` is `2ℓ+4`
+/-- **The three possible values for `m ≡ 2 (mod 4)`.**  For `4ℓ ≥ m(m+6)` the number `WS_m(2,ℓ)` is `2ℓ+4`
 if `[1,2ℓ+4]` is splittable, `2ℓ+3` if only `[1,2ℓ+3]` is, and `2ℓ+2` otherwise. -/
-theorem isWS_two_mod_four_cases {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m ^ 2 ≤ l) :
+theorem isWS_two_mod_four_cases {m l : ℕ} (hm4 : m % 4 = 2) (hm6 : 6 ≤ m) (hl : m * (m + 6) ≤ 4 * l) :
     (Feasible m l (2 * l + 4) → IsWS m l (2 * l + 4)) ∧
     (Feasible m l (2 * l + 3) → ¬ Feasible m l (2 * l + 4) → IsWS m l (2 * l + 3)) ∧
     (¬ Feasible m l (2 * l + 3) → IsWS m l (2 * l + 2)) := by
