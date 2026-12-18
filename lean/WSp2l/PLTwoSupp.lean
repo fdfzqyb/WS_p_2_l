@@ -70,9 +70,32 @@ lemma fixed_cnt_le_one {M : ℕ} {T : Finset ℕ} (hmpos : 0 < 2 * M)
     _ ≡ x + 2 * y [MOD 2 * M] := Nat.ModEq.add h2.symm (Nat.ModEq.mul_left 2 h1.symm)
     _ = 2 * y + x := by ring
 
-/-- **The parity lemma for `m = 2M`, `M` odd, in the range `q ≥ M + 3`.** -/
+/-- The final arithmetic of the parity lemma: `a` non-fixed classes of the parity of `σ`, `f` fixed
+classes, `h` of the `a` classes among the `s/2+1` possible heavy residues in `[1,s]`, where
+`2ℓ+5 = 2Mq + s`. -/
+lemma pl_arith {M l q s a f h : ℕ} (hModd : M % 2 = 1) (hs : s % 2 = 1) (hq : M + 9 ≤ 2 * q)
+    (hrel : 2 * (M * q) + s = 2 * l + 5) (h1 : 2 * a + f ≤ M) (h2 : h ≤ a)
+    (h3 : h ≤ s / 2 + 1) : 2 * (a * q + h + f) ≤ l := by
+  have hq1 : 0 < q := by omega
+  rcases Nat.lt_or_ge f 2 with hf | hf
+  · have h2a : 2 * a + 1 ≤ M := by omega
+    have e1 : (2 * a + 1) * q ≤ M * q := Nat.mul_le_mul_right q h2a
+    have e2 : (2 * a + 1) * q = 2 * (a * q) + q := by ring
+    generalize a * q = P at *
+    generalize M * q = Q at *
+    omega
+  · obtain ⟨g, rfl⟩ : ∃ g, f = g + 2 := ⟨f - 2, by omega⟩
+    have e1 : (2 * a + (g + 2)) * q ≤ M * q := Nat.mul_le_mul_right q h1
+    have e2 : (2 * a + (g + 2)) * q = 2 * (a * q) + g * q + 2 * q := by ring
+    have e3 : g ≤ g * q := Nat.le_mul_of_pos_right g hq1
+    generalize a * q = P at *
+    generalize M * q = Q at *
+    generalize g * q = G at *
+    omega
+
+/-- **The parity lemma for `m = 2M`, `M` odd, in the range `2q ≥ M + 9`.** -/
 theorem pl_two_supp {M l : ℕ} (hM : Odd M) {T : Finset ℕ} (hT : T ⊆ Icc 1 (2 * l + 5))
-    (hc : T.card = l + 2) (hW : WSF (2 * M) l T) (hq : M + 3 ≤ (2 * l + 5) / (2 * M)) :
+    (hc : T.card = l + 2) (hW : WSF (2 * M) l T) (hq : M + 9 ≤ 2 * ((2 * l + 5) / (2 * M))) :
     (T.filter (fun x => x % 2 = (∑ t ∈ T, t) % 2)).card ≤ l / 2 := by
   classical
   obtain ⟨k, hk⟩ := hM
@@ -163,30 +186,38 @@ theorem pl_two_supp {M l : ℕ} (hM : Odd M) {T : Finset ℕ} (hT : T ⊆ Icc 1 
     exact ⟨(mem_filter.mp hx.1).1, hx.2⟩
   have hsplit : ∑ r ∈ PE \ F, cnt (2 * M) T r + ∑ r ∈ F, cnt (2 * M) T r =
       ∑ r ∈ PE, cnt (2 * M) T r := Finset.sum_sdiff hFsub
-  have hcle : ∀ r, cnt (2 * M) T r ≤ q + 1 := by
-    intro r
-    calc cnt (2 * M) T r ≤ cnt (2 * M) (Icc 1 (2 * l + 5)) r := by
-          unfold cnt
-          exact card_le_card (filter_subset_filter _ hT)
-      _ ≤ q + 1 := cnt_Icc_le
-  have hNF : ∑ r ∈ PE \ F, cnt (2 * M) T r ≤ a * (q + 1) := by
-    have := Finset.sum_le_card_nsmul (PE \ F) (fun r => cnt (2 * M) T r) (q + 1) (fun r _ => hcle r)
-    simpa [ha] using this
+  have hsdef' : ∃ s, s = (2 * l + 5) % (2 * M) := ⟨_, rfl⟩
+  obtain ⟨s, hsdef⟩ := hsdef'
+  have hs : s % 2 = 1 := by
+    rw [hsdef, Nat.mod_mod_of_dvd _ (dvd_mul_right 2 M)]; omega
+  have hrel : 2 * (M * q) + s = 2 * l + 5 := by
+    have := Nat.div_add_mod (2 * l + 5) (2 * M)
+    rw [← hqdef, ← hsdef] at this
+    linarith
+  have hRsub : PE \ F ⊆ range (2 * M) := by
+    intro r hr
+    have hr1 := (mem_sdiff.mp hr).1
+    exact mem_range.mpr (hPlt r (mem_filter.mp hr1).1)
+  have hRpar : ∀ r ∈ PE \ F, r % 2 = σ % 2 := fun r hr => (mem_filter.mp (mem_sdiff.mp hr).1).2
+  have hcleT : ∀ r, cnt (2 * M) T r ≤ cnt (2 * M) (Icc 1 (2 * l + 5)) r := by
+    intro r; unfold cnt; exact card_le_card (filter_subset_filter _ hT)
+  have hNF : ∑ r ∈ PE \ F, cnt (2 * M) T r ≤
+      a * q + ((PE \ F).filter (fun r => 1 ≤ r ∧ r ≤ s)).card := by
+    calc ∑ r ∈ PE \ F, cnt (2 * M) T r
+        ≤ ∑ r ∈ PE \ F, cnt (2 * M) (Icc 1 (2 * l + 5)) r := sum_le_sum (fun r _ => hcleT r)
+      _ = a * q + ((PE \ F).filter (fun r => 1 ≤ r ∧ r ≤ s)).card := by
+        rw [sum_cnt_Icc hmpos (2 * l + 5) hRsub, ← hqdef, ← hsdef]
   have hFsum : ∑ r ∈ F, cnt (2 * M) T r ≤ f := by
     have := Finset.sum_le_card_nsmul F (fun r => cnt (2 * M) T r) 1 (fun r hr => by
       have hr' := mem_filter.mp hr
       exact fixed_cnt_le_one hmpos hcrit (hPlt r (mem_filter.mp hr'.1).1) hr'.2)
     simpa [hf] using this
-  have hXle : X.card ≤ a * (q + 1) + f := by omega
-  have h2X : 2 * (a * (q + 1) + f) ≤ l := by
-    rcases Nat.eq_zero_or_pos f with hf0 | hfpos
-    · -- `f = 0`: `2a ≤ M - 1`
-      have h2a : 2 * a + 1 ≤ M := by omega
-      have e1 : (2 * a + 1) * (q + 1) ≤ M * (q + 1) := Nat.mul_le_mul_right _ h2a
-      nlinarith
-    · have e1 : (2 * a + f) * (q + 1) ≤ M * (q + 1) := Nat.mul_le_mul_right _ h2af
-      have e2 : 1 * q ≤ f * q := Nat.mul_le_mul_right _ hfpos
-      nlinarith
-  omega
+  obtain ⟨h, hh⟩ : ∃ h, h = ((PE \ F).filter (fun r => 1 ≤ r ∧ r ≤ s)).card := ⟨_, rfl⟩
+  have hha : h ≤ a := by rw [hh]; exact card_filter_le _ _
+  have hhs : h ≤ s / 2 + 1 := by rw [hh]; exact card_filter_le_half hRpar
+  have hXle : X.card ≤ a * q + h + f := by rw [← hh] at hNF; omega
+  have key := pl_arith (by omega) hs hq hrel h2af hha hhs
+  rw [Nat.le_div_iff_mul_le (by norm_num)]
+  nlinarith [hXle, key]
 
 end WSp2l

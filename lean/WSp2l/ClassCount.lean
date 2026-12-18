@@ -59,4 +59,86 @@ lemma cnt_union_of_disjoint {m : ℕ} {A B : Finset ℕ} (h : Disjoint A B) (r :
   unfold cnt
   rw [Finset.filter_union, card_union_of_disjoint (Finset.disjoint_filter_filter h)]
 
+
+lemma cnt_Icc_succ {m n r : ℕ} :
+    cnt m (Icc 1 (n + 1)) r = cnt m (Icc 1 n) r + (if (n + 1) % m = r then 1 else 0) := by
+  classical
+  unfold cnt
+  have h : Icc 1 (n + 1) = insert (n + 1) (Icc 1 n) := by
+    ext x; simp only [mem_Icc, mem_insert]; omega
+  have hnot : n + 1 ∉ (Icc 1 n).filter (fun x => x % m = r) := by
+    simp
+  rw [h, Finset.filter_insert]
+  split_ifs with h1
+  · rw [card_insert_of_notMem hnot]
+  · rw [add_zero]
+
+lemma succ_div_mod {m n : ℕ} (hm : 0 < m) :
+    (n % m + 1 = m → (n + 1) / m = n / m + 1 ∧ (n + 1) % m = 0) ∧
+    (n % m + 1 ≠ m → (n + 1) / m = n / m ∧ (n + 1) % m = n % m + 1) := by
+  have h := Nat.div_add_mod n m
+  have hlt := Nat.mod_lt n hm
+  constructor
+  · intro h1
+    exact (Nat.div_mod_unique hm).mpr ⟨by linarith, hm⟩
+  · intro h1
+    exact (Nat.div_mod_unique hm).mpr ⟨by linarith, by omega⟩
+
+/-- **Exact class sizes.**  The class of `r` modulo `m` has `n/m + [1 ≤ r ≤ n mod m]` elements in `[1,n]`. -/
+theorem cnt_Icc_exact {m r : ℕ} (hm : 0 < m) (hr : r < m) :
+    ∀ n, cnt m (Icc 1 n) r = n / m + (if 1 ≤ r ∧ r ≤ n % m then 1 else 0) := by
+  intro n
+  induction n with
+  | zero => simp [cnt]; omega
+  | succ n ih =>
+    rw [cnt_Icc_succ, ih]
+    obtain ⟨hA, hB⟩ := succ_div_mod (m := m) (n := n) hm
+    have hlt := Nat.mod_lt n hm
+    by_cases h : n % m + 1 = m
+    · obtain ⟨e1, e2⟩ := hA h
+      rw [e1, e2]
+      generalize n % m = t at *
+      split_ifs <;> omega
+    · obtain ⟨e1, e2⟩ := hB h
+      rw [e1, e2]
+      generalize n % m = t at *
+      split_ifs <;> omega
+
+/-- The sum of the class sizes over a set `R` of classes. -/
+lemma sum_cnt_Icc {m : ℕ} (hm : 0 < m) (n : ℕ) {R : Finset ℕ} (hR : R ⊆ range m) :
+    ∑ r ∈ R, cnt m (Icc 1 n) r =
+      R.card * (n / m) + (R.filter (fun r => 1 ≤ r ∧ r ≤ n % m)).card := by
+  classical
+  rw [sum_congr rfl (fun r hr => cnt_Icc_exact hm (mem_range.mp (hR hr)) n)]
+  rw [sum_add_distrib, sum_const, smul_eq_mul, Finset.sum_boole]
+  simp [mul_comm]
+
+lemma card_filter_le_mod {m n : ℕ} (R : Finset ℕ) :
+    (R.filter (fun r => 1 ≤ r ∧ r ≤ n % m)).card ≤ n % m := by
+  classical
+  calc (R.filter (fun r => 1 ≤ r ∧ r ≤ n % m)).card ≤ (Icc 1 (n % m)).card := by
+        apply card_le_card
+        intro r hr
+        have := (mem_filter.mp hr).2
+        exact mem_Icc.mpr this
+    _ = n % m := by simp
+
+/-- If all elements of `R` have the same parity, at most `s/2 + 1` of them lie in `[1,s]`. -/
+lemma card_filter_le_half {R : Finset ℕ} {p s : ℕ} (hR : ∀ r ∈ R, r % 2 = p) :
+    (R.filter (fun r => 1 ≤ r ∧ r ≤ s)).card ≤ s / 2 + 1 := by
+  classical
+  have : (R.filter (fun r => 1 ≤ r ∧ r ≤ s)).card ≤ (range (s / 2 + 1)).card := by
+    apply Finset.card_le_card_of_injOn (fun r => r / 2)
+    · intro r hr
+      simp only [coe_filter, Set.mem_ofPred_eq] at hr
+      simp only [coe_range, Set.mem_Iio]
+      omega
+    · intro r hr r' hr' h
+      simp only [coe_filter, Set.mem_ofPred_eq] at hr hr'
+      simp only at h
+      have := hR r hr.1
+      have := hR r' hr'.1
+      omega
+  simpa using this
+
 end WSp2l

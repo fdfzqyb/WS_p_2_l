@@ -9,14 +9,14 @@ import WSp2l.SixFinal
 
 If `m ≡ 6 (mod 12)` then `6 ∣ m`, so every set that is weakly `ℓ`-sum-free modulo `6` is weakly
 `ℓ`-sum-free modulo `m`, i.e. `WS_m(2,ℓ) ≥ WS_6(2,ℓ)`.  Together with the upper bounds for
-`m ≡ 2 (mod 4)` this determines `WS_m(2,ℓ)` for `ℓ ≥ max (36, m(m+6)/4)` in some residue classes of `ℓ` modulo `18`.
+`m ≡ 2 (mod 4)` this determines `WS_m(2,ℓ)` for `ℓ ≥ max (36, m(m+18)/8)` in some residue classes of `ℓ` modulo `18`.
 -/
 
 namespace WSp2l
 
 variable {m l : ℕ}
 
-theorem isWS_six_dvd (hm12 : m % 12 = 6) (hl : m * (m + 6) ≤ 4 * l) (hl36 : 36 ≤ l) :
+theorem isWS_six_dvd (hm12 : m % 12 = 6) (hl : m * (m + 18) ≤ 8 * l) (hl36 : 36 ≤ l) :
     (l % 18 = 1 ∨ l % 18 = 5 → IsWS m l (2 * l + 4)) ∧
     (l % 18 = 0 ∨ l % 18 = 10 ∨ l % 18 = 12 → IsWS m l (2 * l + 3)) := by
   have hm6 : 6 ≤ m := by omega

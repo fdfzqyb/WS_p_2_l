@@ -146,16 +146,20 @@ theorem pl_two_mod_four_sq {m l : ℕ} (hm4 : m % 4 = 2) (hl : m ^ 2 ≤ l) : PL
       unfold plX; rw [h]
     rw [this]; exact core
 
-/-- **The parity lemma for `m ≡ 2 (mod 4)`, `ℓ ≥ m(m+6)/4`.**  Proved from the support argument
-(`pl_two_supp`); it supersedes `pl_two_mod_four_sq`. -/
-theorem pl_two_mod_four {m l : ℕ} (hm4 : m % 4 = 2) (hl : m * (m + 6) ≤ 4 * l) :
+/-- **The parity lemma for `m ≡ 2 (mod 4)`, `ℓ ≥ m(m+18)/8`.**  Proved from the support argument
+with exact class sizes (`pl_two_supp`); it supersedes `pl_two_mod_four_sq`. -/
+theorem pl_two_mod_four {m l : ℕ} (hm4 : m % 4 = 2) (hl : m * (m + 18) ≤ 8 * l) :
     PL m l (l / 2) := by
   intro T hT hc hW
   obtain ⟨M, hmM, hModd⟩ : ∃ M, m = 2 * M ∧ M % 2 = 1 := ⟨m / 2, by omega, by omega⟩
   subst hmM
   have hOdd : Odd M := Nat.odd_iff.mpr hModd
-  have hq : M + 3 ≤ (2 * l + 5) / (2 * M) := by
-    rw [Nat.le_div_iff_mul_le (by omega)]
+  have hq : M + 9 ≤ 2 * ((2 * l + 5) / (2 * M)) := by
+    by_contra hcon
+    push Not at hcon
+    have h2q : 2 * ((2 * l + 5) / (2 * M)) ≤ M + 7 := by omega
+    have hlt := Nat.lt_mul_div_succ (2 * l + 5) (show 0 < 2 * M by omega)
+    have e : M * (2 * ((2 * l + 5) / (2 * M))) ≤ M * (M + 7) := Nat.mul_le_mul_left M h2q
     nlinarith
   have core := pl_two_supp hOdd hT hc hW hq
   constructor
