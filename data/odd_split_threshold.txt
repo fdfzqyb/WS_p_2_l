@@ -1,0 +1,16 @@
+# Odd m: Theta(m) = largest l such that some (m,l)-free set with l+2 elements lies in [1,2l+3]  (data/odd_threshold_free_set.txt)
+#        Theta_split(m) = largest l such that [1,2l+3] splits into two (m,l)-free sets, i.e. WS_m(2,l) >= 2l+3.
+# Theta_split <= Theta always (one part of a splitting has >= l+2 elements).  Theta_split computed exactly by scripts/odd_split_scan.py
+# (class-level CP-SAT model, part sizes up to l+5; every non-splittable l between Theta_split and Theta was proved infeasible, no solver timeouts);
+# every splitting at l = Theta_split was rebuilt and verified from the definition (data/odd_split_witnesses.txt).
+# columns: m Theta Theta_split m(m+3)/4 Theta_split/(m(m+3)/4)   [8l >= m(m+3) fails to give WS=2l+2 exactly when Theta_split >= m(m+3)/8: m = 5 and m = 13]
+5 5 5 10.0 0.50
+7 11 8 17.5 0.46
+9 9 5 27.0 0.19
+11 6 5 38.5 0.13
+13 27 27 52.0 0.52
+15 19 13 67.5 0.19
+17 44 37 85.0 0.44
+19 15 15 104.5 0.14
+21 45 45 126.0 0.36
+23 65 54 149.5 0.36
