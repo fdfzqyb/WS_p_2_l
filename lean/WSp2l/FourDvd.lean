@@ -10,7 +10,7 @@ import WSp2l.PLMain
 /-!
 # Moduli divisible by 4 (`m ≥ 8`)
 
-`isWS_four_dvd` determines `WS_m(2,ℓ)` for `4 ∣ m`, `m ≥ 8`, `ℓ ≥ m²`.  It combines
+`isWS_four_dvd` determines `WS_m(2,ℓ)` for `4 ∣ m`, `m ≥ 8`, `8ℓ ≥ m(m+16)`.  It combines
 
 * the reduction `isWS_four_dvd_of_PL`, which assumes the parity lemma `PL m ℓ (ℓ/2)`, and
 * the parity lemma itself, `pl_four_dvd` (`PLMain.lean`).
@@ -183,12 +183,12 @@ theorem feasible_four_dvd_two (hdvd : 4 ∣ m) (hm8 : 8 ≤ m) (hl : l % 4 = 2) 
 
 
 /-- **Reduction for `4 ∣ m`, `m ≥ 8`.**  If the parity lemma `PL m ℓ (ℓ/2)` holds, then for
-`ℓ ≥ m²`: `WS_m(2,ℓ) = 2ℓ+4` (`ℓ` odd) and `2ℓ+3` (`ℓ` even).  The parity lemma is proved
+`8ℓ ≥ m(m+16)`: `WS_m(2,ℓ) = 2ℓ+4` (`ℓ` odd) and `2ℓ+3` (`ℓ` even).  The parity lemma is proved
 in `pl_four_dvd`; see `isWS_four_dvd` for the unconditional statement. -/
-theorem isWS_four_dvd_of_PL (hdvd : 4 ∣ m) (hm8 : 8 ≤ m) (hl : m ^ 2 ≤ l)
+theorem isWS_four_dvd_of_PL (hdvd : 4 ∣ m) (hm8 : 8 ≤ m) (hl : m * (m + 16) ≤ 8 * l)
     (hPL : PL m l (l / 2)) :
     (l % 2 = 1 → IsWS m l (2 * l + 4)) ∧ (l % 2 = 0 → IsWS m l (2 * l + 3)) := by
-  have hml : m ≤ l := le_trans (by nlinarith) hl
+  have hml : m ≤ l := by nlinarith
   have hl2 : 2 ≤ l := by omega
   have hK : 2 * (l / 2) ≤ l := by omega
   constructor
@@ -209,9 +209,9 @@ theorem isWS_four_dvd_of_PL (hdvd : 4 ∣ m) (hm8 : 8 ≤ m) (hl : m ^ 2 ≤ l)
       push Not at h
       exact not_feasible_even_l hPL hK heven (hk.mono (by omega))
 
-/-- **Theorem for `4 ∣ m`, `m ≥ 8`.**  For `ℓ ≥ m²`: `WS_m(2,ℓ) = 2ℓ+4` (`ℓ` odd) and `2ℓ+3`
+/-- **Theorem for `4 ∣ m`, `m ≥ 8`.**  For `8ℓ ≥ m(m+16)`: `WS_m(2,ℓ) = 2ℓ+4` (`ℓ` odd) and `2ℓ+3`
 (`ℓ` even).  No hypotheses beyond the stated ones: the parity lemma is `pl_four_dvd`. -/
-theorem isWS_four_dvd (hdvd : 4 ∣ m) (hm8 : 8 ≤ m) (hl : m ^ 2 ≤ l) :
+theorem isWS_four_dvd (hdvd : 4 ∣ m) (hm8 : 8 ≤ m) (hl : m * (m + 16) ≤ 8 * l) :
     (l % 2 = 1 → IsWS m l (2 * l + 4)) ∧ (l % 2 = 0 → IsWS m l (2 * l + 3)) :=
   isWS_four_dvd_of_PL hdvd hm8 hl (pl_four_dvd hdvd (by omega) hl)
 

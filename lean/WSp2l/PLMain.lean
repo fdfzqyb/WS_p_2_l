@@ -1,4 +1,5 @@
 import Mathlib
+import WSp2l.PLFourSupp
 import WSp2l.Basic
 import WSp2l.Parity
 import WSp2l.PLSat
@@ -9,7 +10,8 @@ import WSp2l.PLCount
 /-!
 # The parity lemma for `4 ∣ m`, `ℓ ≥ m²`
 
-`pl_four_dvd : 4 ∣ m → 0 < m → m ^ 2 ≤ ℓ → PL m ℓ (ℓ / 2)`.
+`pl_four_dvd_sq : 4 ∣ m → 0 < m → m ^ 2 ≤ ℓ → PL m ℓ (ℓ / 2)` (older proof); the version with the
+range `m (m+16) ≤ 8 ℓ` is `pl_four_dvd` below, proved from `pl_four_supp`.
 
 This is Lemma C of `notes/WS_p_2_l.md`.  The proof has two parts:
 
@@ -228,7 +230,7 @@ theorem pl_core {s0 l : ℕ} (hs0 : 0 < s0) (hl : 16 * s0 ^ 2 ≤ l) (hm : m = 4
 
 /-- **The parity lemma.**  For `4 ∣ m` and `ℓ ≥ m²`: a weakly `ℓ`-sum-free `T ⊆ [1,2ℓ+5]` with
 `ℓ+2` elements has at most `ℓ/2` elements of the parity of its sum. -/
-theorem pl_four_dvd {m l : ℕ} (hdvd : 4 ∣ m) (hm : 0 < m) (hl : m ^ 2 ≤ l) :
+theorem pl_four_dvd_sq {m l : ℕ} (hdvd : 4 ∣ m) (hm : 0 < m) (hl : m ^ 2 ≤ l) :
     PL m l (l / 2) := by
   intro T hT hc hW
   obtain ⟨s0, hs0def⟩ := hdvd
@@ -244,6 +246,35 @@ theorem pl_four_dvd {m l : ℕ} (hdvd : 4 ∣ m) (hm : 0 < m) (hl : m ^ 2 ≤ l)
   · intro h
     have : T.filter (fun x => x % 2 = 1) = plX (∑ t ∈ T, t) T := by
       unfold plX; rw [h]
+    rw [this]; exact core
+
+/-- **The parity lemma for `4 ∣ m`, `ℓ ≥ m(m+16)/8`.**  Proved from the support argument with exact
+class sizes (`pl_four_supp`); it supersedes `pl_four_dvd_sq`. -/
+theorem pl_four_dvd {m l : ℕ} (hdvd : 4 ∣ m) (hm : 0 < m) (hl : m * (m + 16) ≤ 8 * l) :
+    PL m l (l / 2) := by
+  intro T hT hc hW
+  obtain ⟨s0, hs0def⟩ := hdvd
+  have hs0 : 0 < s0 := by omega
+  obtain ⟨M, hMdef⟩ : ∃ M, M = 2 * s0 := ⟨_, rfl⟩
+  have hmM : m = 2 * M := by omega
+  subst hmM
+  have hMe : M % 2 = 0 := by omega
+  have hq : M + 8 ≤ 2 * ((2 * l + 5) / (2 * M)) := by
+    by_contra hcon
+    push Not at hcon
+    have h2q : 2 * ((2 * l + 5) / (2 * M)) ≤ M + 6 := by omega
+    have hlt := Nat.lt_mul_div_succ (2 * l + 5) (show 0 < 2 * M by omega)
+    have e : M * (2 * ((2 * l + 5) / (2 * M))) ≤ M * (M + 6) := Nat.mul_le_mul_left M h2q
+    nlinarith
+  have core := pl_four_supp hMe (by omega) hT hc hW hq
+  constructor
+  · intro h
+    have : T.filter (fun x => x % 2 = 0) = T.filter (fun x => x % 2 = (∑ t ∈ T, t) % 2) := by
+      rw [h]
+    rw [this]; exact core
+  · intro h
+    have : T.filter (fun x => x % 2 = 1) = T.filter (fun x => x % 2 = (∑ t ∈ T, t) % 2) := by
+      rw [h]
     rw [this]; exact core
 
 end WSp2l
