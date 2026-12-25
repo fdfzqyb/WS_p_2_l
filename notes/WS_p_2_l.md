@@ -13,11 +13,11 @@
 | m = 4，ℓ ≥ 2：WS₄(2,ℓ) 的三種取值（定理 2） | 有 | **完整**（`isWS_four_odd` / `isWS_four_zero` / `isWS_four_two`） |
 | 化歸：PL ⇒ 偶數模的上界（命題 D 及 n=2ℓ+5 / 2ℓ+4 不可分） | 有 | **完整**（`not_feasible_odd_l`、`not_feasible_even_l`，以 PL 為假設） |
 | 4 \| m，m ≥ 8 的下界（含 ℓ ≡ 2 (mod 4) 的新構造） | 有 | **完整**（`feasible_four_dvd_two`） |
-| 定理 3：4 \| m，m ≥ 8，ℓ ≥ m²：WS_m(2,ℓ) = 2ℓ+4 / 2ℓ+3 | 有（含奇偶引理的完整手寫證明） | **完整**（`isWS_four_dvd`，無 `sorry`；奇偶引理即 `pl_four_dvd`）。以 PL 為假設的化歸版本仍保留為 `isWS_four_dvd_of_PL` |
-| m ≡ 2 (mod 4)，ℓ ≥ m²：2ℓ+2 ≤ WS_m(2,ℓ) ≤ 2ℓ+4（ℓ 偶時 ≤ 2ℓ+3） | 有（見「m ≡ 2 (mod 4)」一節） | **完整**（`exists_isWS_two_mod_four`，無 `sorry`）。**精確值未定**，只有計算數據 |
+| 定理 3：4 \| m，m ≥ 8，8ℓ ≥ m(m+16)：WS_m(2,ℓ) = 2ℓ+4 / 2ℓ+3 | 有（含奇偶引理的完整手寫證明） | **完整**（`isWS_four_dvd`，無 `sorry`；奇偶引理即 `pl_four_dvd`）。以 PL 為假設的化歸版本仍保留為 `isWS_four_dvd_of_PL` |
+| m ≡ 2 (mod 4)，8ℓ ≥ m(m+18)：2ℓ+2 ≤ WS_m(2,ℓ) ≤ 2ℓ+4（ℓ 偶時 ≤ 2ℓ+3） | 有（見「m ≡ 2 (mod 4)」一節） | **完整**（`exists_isWS_two_mod_four`，無 `sorry`）。**精確值未定**，只有計算數據 |
 | m = 6，ℓ ≥ 36：WS_6(2,ℓ) = 2ℓ + f(ℓ mod 18)（f = 4：ℓ ≡ 1,5；f = 3：ℓ ≡ 0,9,10,12,15；否則 2） | 有（見「m = 6」一節；其中有限檢查由電腦窮舉） | **完整**（`isWS_six`，無 `sorry`，不用 `native_decide`）。ℓ < 36 沒有形式化 |
-| m ≡ 2 (mod 4)，ℓ ≥ m²：支撐引理 |T 碰到的類| ≤ m/2；[2ℓ+4] 的每個分割都是 half-system；WS = 2ℓ+4 ⇔ 存在 m/2 個類的聯集滿足顯式同餘條件（故週期 m²/2） | 有（見下「支撐引理」） | **完整**（`Support.lean`：`support_le`、`support_le_cls`、`support_big`；`HalfSystem.lean`：`half_system`、`feasible_iff_half`、`isWS_top_iff_feasible`；週期性只有手證）|
-| m ≡ 6 (mod 12)，ℓ ≥ m²：ℓ ≡ 1,5 (mod 18) 時 WS = 2ℓ+4；ℓ ≡ 0,10,12 (mod 18) 時 WS = 2ℓ+3 | 有（WS_m ≥ WS_6，因 6 \| m；上界用定理 4） | **完整**（`isWS_six_dvd`，`SixDvd.lean`，無 `sorry`） |
+| m ≡ 2 (mod 4)，8ℓ ≥ m(m+18)：支撐引理 |T 碰到的類| ≤ m/2；[2ℓ+4] 的每個分割都是 half-system；WS = 2ℓ+4 ⇔ 存在 m/2 個類的聯集滿足顯式同餘條件（故週期 m²/2） | 有（見下「支撐引理」） | **完整**（`Support.lean`：`support_le`、`support_le_cls`、`support_big`；`HalfSystem.lean`：`half_system`、`feasible_iff_half`、`isWS_top_iff_feasible`；週期性只有手證）|
+| m ≡ 6 (mod 12)，8ℓ ≥ m(m+18) 且 ℓ ≥ 36：ℓ ≡ 1,5 (mod 18) 時 WS = 2ℓ+4；ℓ ≡ 0,10,12 (mod 18) 時 WS = 2ℓ+3 | 有（WS_m ≥ WS_6，因 6 \| m；上界用定理 4） | **完整**（`isWS_six_dvd`，`SixDvd.lean`，無 `sorry`） |
 | k ≥ 3 | 無 | 無 |
 
 形式化的定義（`lean/WSp2l/Basic.lean`）：`WSF m l S` 表示不存在 `X ⊆ S`、`|X| = l`、`y ∈ S∖X` 使 `∑X ≡ y (mod m)`；`Feasible m l n` 表示 `{1..n}` 可分成兩個這樣的集合；`IsWS m l n` 表示 `n` 是最大的可行值。
@@ -30,7 +30,7 @@
 - **上界（精確類大小）。** N=2ℓ+3，k=⌊N/m⌋，N=km+r。每個剩餘類在 [N] 中有 k 或 k+1 個元素。取 ℓ+2 個元素的自由子集 T，令 S\* 為出現的非不動類（3a≠σ），F 為出現的不動類（3a=σ，至多含 1 個元素），s=|S\*|，f=|F|。集合 2S\*、σ−S\*、2F 兩兩不交，故 2s+f ≤ m。又 ℓ+2 ≤ ks + min(s,r) + f。分 f≤1 與 f≥2 兩種情形，用 2k ≥ m+3（由 4ℓ ≥ m(m+3) 與 m 奇得出）推出矛盾。
 - **下界（一次替換）。** 池中有 m−2 個剩餘類 Q，每類至少 2 個元素；對任何 d≠0 存在 a, a+d ∈ Q。取 W₀ 含每類一個代表且避開另一個代表，再替換一個元素即可把和改變 d。因此只需 |Q| ≤ w ≤ |P|−|Q|，即 ℓ ≥ m+1。
 - **數據。** `data/odd_threshold_free_set.txt`：上界論證能失效的最大 ℓ（Θ(m)）對 m = 5,…,23 為 5, 11, 9, 6, 27, 19, 44, 15, 45, 65，遠小於 m(m+3)/4，看起來是 O(m)；證明 O(m) 需要新想法。注意這並不蘊含 Θ(m) 以下定理一定失敗，但確實會失敗：WS₁₃(2,17) = 38 = 2ℓ+4。
-- 4 | m 的範圍 ℓ ≥ m² 沒有改動。
+- 4 | m 的範圍已由 ℓ ≥ m² 降到 8ℓ ≥ m(m+16)（見文末「第三次門檻下降」）。
 
 ## 定理
 
