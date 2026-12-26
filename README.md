@@ -74,3 +74,12 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
 ## Citation
 
 See `CITATION.cff` (GitHub's "Cite this repository" button) and `.zenodo.json` (metadata for the Zenodo archive).  A DOI will be added here once the archive exists.
+
+## License
+
+Copyright 2026 Gerard Ni.
+
+- Code (`lean/`, `scripts/`) is licensed under the Apache License 2.0 (`LICENSE`).
+- The paper (`paper/`), the notes (`notes/`), the data (`data/`) and this README are licensed under Creative Commons Attribution 4.0 International (`LICENSE-CC-BY-4.0.txt`).
+
+The Zenodo record of the whole repository lists Apache-2.0 (a record can carry only one licence); if the paper PDF is deposited on its own, choose CC BY 4.0 there.

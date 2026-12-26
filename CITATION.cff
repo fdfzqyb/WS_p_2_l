@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Ni"
     given-names: "Gerard"
+license: Apache-2.0
 repository-code: "https://github.com/fdfzqyb/WS_p_2_l"
 abstract: >-
   Exact values of the two-colour modular weak Schur numbers WS_m(2,l) for odd
