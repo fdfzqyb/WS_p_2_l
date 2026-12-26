@@ -11,6 +11,9 @@ version: "v1.1"
 date-released: 2026-12-26
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25662706
+    description: "Zenodo, version v1.1"
+  - type: doi
     value: 10.5281/zenodo.25662341
     description: "Zenodo, version v1.0"
   - type: doi
