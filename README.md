@@ -73,7 +73,7 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
 
 ## Conventions in the Lean statements
 
-Lean's `ℕ` contains `0` and `m`, `l` are arbitrary naturals; the paper uses `m, ℓ ≥ 1` and positive integers. This is harmless: `Feasible m l n` splits `Icc 1 n`, so `0` is never coloured; every headline theorem has explicit hypotheses (`m = 4`, or `m ≥ 5` odd, or `m ≥ 8` with `4 ∣ m`, or `m ≥ 6` with `m ≡ 2 mod 4`, together with `ℓ ≥ 2` or an inequality such as `m(m+3) ≤ 4ℓ`) that exclude the degenerate values `m = 0` (where `[MOD 0]` is equality) and `ℓ = 0`; and `IsWS m l n` takes the greatest element of `{k | Feasible m l k}`, which contains `k = 0` but whose greatest element is at least `2ℓ+1`.  The definitions are `WSF`, `Feasible`, `IsWS` in `lean/WSp2l/Basic.lean`; the Lean files have not been reviewed by a human.
+Lean's `ℕ` contains `0` and `m`, `l` are arbitrary naturals; the paper uses `m, ℓ ≥ 1` and positive integers. This is harmless: `Feasible m l n` splits `Icc 1 n`, so `0` is never coloured; every headline theorem has explicit hypotheses (`m = 4`, or `m ≥ 5` odd, or `m ≥ 8` with `4 ∣ m`, or `m ≥ 6` with `m ≡ 2 mod 4`, together with `ℓ ≥ 2` or an inequality such as `m(m+3) ≤ 4ℓ`) that exclude the degenerate values `m = 0` (where `[MOD 0]` is equality) and `ℓ = 0`; and `IsWS m l n` takes the greatest element of `{k | Feasible m l k}`, which contains `k = 0` but whose greatest element is at least `2ℓ+1`.  The definitions are `WSF`, `Feasible`, `IsWS` in `lean/WSp2l/Basic.lean`; the author checked these three definitions against the paper, but the formal proofs have not been reviewed by a human (they are verified by the Lean kernel only).
 
 ## Citation
 
