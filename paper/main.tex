@@ -37,8 +37,7 @@ distinct $x_1,\dots,x_\ell,y$ with $x_1+\dots+x_\ell\equiv y \pmod m$. Let $\WS_
 $\{1,\dots,n\}$ can be split into two such sets. We determine $\WS_m(2,\ell)$ for every odd $m\ge5$ and $4\ell\ge m(m+3)$
 (it equals $2\ell+2$), for $m=4$ and every $\ell\ge2$ (it equals $2\ell+4$, $2\ell+3$ or $2\ell+1$ according to
 $\ell \bmod 4$), and for every $m\ge 8$ divisible by $4$ and $8\ell\ge m(m+16)$ (it equals $2\ell+4$ for odd $\ell$ and $2\ell+3$ for
-even $\ell$). For $m\equiv2\pmod4$ and $8\ell\ge m(m+18)$ we show $2\ell+2\le\WS_m(2,\ell)\le2\ell+4$; we prove that every free set with $\ell+2$ elements meets at most $m/2$ residue classes, and deduce exact finite criteria, in terms of subsets of $\mathbb Z/m$ with $m/2$ elements, for when the value is $2\ell+4$, $2\ell+3$ or $2\ell+2$, hence its periodicity in $\ell$ with period $m^2/2$. For $m=6$ this gives $\WS_6(2,\ell)$ exactly for
-$\ell\ge36$ (it depends on $\ell\bmod18$; this last part relies on a finite verification that was carried out inside Lean).
+even $\ell$). For $m\equiv2\pmod4$ and $8\ell\ge m(m+18)$ we show $2\ell+2\le\WS_m(2,\ell)\le2\ell+4$; we prove that every free set with $\ell+2$ elements meets at most $m/2$ residue classes, and deduce exact finite criteria, in terms of subsets of $\mathbb Z/m$ with $m/2$ elements, for when the value is $2\ell+4$, $2\ell+3$ or $2\ell+2$, hence its periodicity in $\ell$ with period $m^2/2$. For $m=6$ we determine $\WS_6(2,\ell)$ exactly for $\ell\ge36$ (it depends on $\ell\bmod18$), by a direct argument that uses only the support lemma and a finite verification that was carried out inside Lean.
 The proofs are elementary: a counting argument for odd moduli and, for even moduli,
 a ``parity lemma'' that forces all large admissible sets to be almost entirely of one parity. All statements have been
 machine-checked in Lean~4 with Mathlib, except the periodicity assertions (Theorem~\ref{thm:value}), which follow from the criteria by a short congruence computation.
@@ -110,7 +109,7 @@ doubling map is injective on residues of a fixed parity, and the parity lemma be
 $\ell$ modulo about $m^2/2$.
 
 \paragraph{Formalization.}
-All results in this paper (Theorems~\ref{thm:odd}, \ref{thm:four}, \ref{thm:fourdvd}, \ref{thm:two}, \ref{thm:half}, \ref{thm:three}, \ref{thm:six}; for Theorem~\ref{thm:value} the criteria, not the periodicity) have been formalized in Lean~4~\cite{Lean4} with
+All results in this paper (Theorems~\ref{thm:odd}, \ref{thm:four}, \ref{thm:fourdvd}, \ref{thm:two}, \ref{thm:half} (except its last sentence, on periodicity), \ref{thm:three}, \ref{thm:six}; for Theorem~\ref{thm:value} the criteria, not the periodicity) have been formalized in Lean~4~\cite{Lean4} with
 Mathlib~\cite{Mathlib}; the code is available at \url{https://github.com/fdfzqyb/WS_p_2_l}. The formal proof of the parity lemma for
 $4\mid m$ treats the extremal case (Step~4 of Theorem~\ref{thm:PL}) by the alternating-set argument given below.
 Section~\ref{sec:lean} describes precisely what was formalized.
@@ -336,7 +335,7 @@ Let $m=2M$ with $M$ odd, let $T$ be $(m,\ell)$-free with $|T|=\ell+2$, and let $
 Put $\sigma=\sigma(T)$ and $\rho(b)=\sigma-2b$ for $b\in\Z/m$.
 (i) \emph{If $b\in P$ and $\rho(b)\ne b$, then $\rho(b)\notin P$.} Indeed, otherwise pick $y\in T$ in the class $b$ and $x\in T$ in the class $\rho(b)$; then $x\ne y$ and $\sigma\equiv2y+x\pmod m$, contradicting Lemma~\ref{lem:crit}(a).
 (ii) Since $m$ is even, the parity of a class is well defined. Let $E$ be the set of classes with the parity of $\sigma$ and $O$ the set of the other classes; $|E|=|O|=M$. As $\rho(b)\equiv\sigma\pmod 2$ for every $b$, $\rho$ maps $\Z/m$ into $E$; in particular $\rho(b)\ne b$ for $b\in O$.
-(iii) \emph{$\rho$ is injective on $O$.} If $\rho(b)=\rho(b')$ then $2b\equiv2b'\pmod{2M}$, so $b\equiv b'\pmod M$; for $b,b'\in O$ the classes have the same parity, and as $M$ is odd this gives $b\equiv b'\pmod{2M}$.
+(iii) \emph{$\rho$ is injective on any set of classes of the same parity, in particular on $O$ and on $E$.} If $\rho(b)=\rho(b')$ then $2b\equiv2b'\pmod{2M}$, so $b\equiv b'\pmod M$; if $b,b'$ have the same parity then, as $M$ is odd, $b\equiv b'\pmod{2M}$.
 By (i)--(iii), $\rho$ maps $P\cap O$ injectively into $E\setminus P$, so $|P\cap O|\le|E\setminus P|=M-|P\cap E|$, i.e.\ $|P|=|P\cap E|+|P\cap O|\le M$.
 \end{proof}
 
@@ -415,7 +414,7 @@ By Theorem~\ref{thm:two} the value lies in $\{2\ell+2,2\ell+3,2\ell+4\}$, and by
 
 \subsection{The modulus 6}\label{sec:six}
 
-Theorem~\ref{thm:two} alone does not determine $\WS_m(2,\ell)$ for $m\equiv2\pmod 4$; by Theorem~\ref{thm:value} it is given by finite criteria, which for $m=6$ yield a closed formula (Theorem~\ref{thm:six}). We give a direct proof of that formula that uses only the support lemma, not the criteria. It contains a finite verification (S5 below) for which we give no hand proof; it was carried out by evaluation in the Lean kernel (\texttt{decide}, without \texttt{native\_decide}).
+Theorem~\ref{thm:two} alone does not determine $\WS_m(2,\ell)$ for $m\equiv2\pmod 4$; by Theorem~\ref{thm:value} it is given by finite criteria. For $m=6$ there is a closed formula (Theorem~\ref{thm:six}), which we prove directly, using only the support lemma and not the criteria. It contains a finite verification (S5 below) for which we give no hand proof; it was carried out by evaluation in the Lean kernel (\texttt{decide}, without \texttt{native\_decide}).
 We outline the proof, writing $k\in\{3,4\}$ for $n=2\ell+k$ and $\ell=18j+i$ with $0\le i<18$, $j\ge2$.
 \begin{enumerate}[label=\textbf{S\arabic*.},nosep,leftmargin=*]
 \item \emph{Class-level criterion} (the projection method of~\cite[Propositions~3.1, 3.2]{CRS13}). Let $\mathrm{cnt}_r(A)$ be the number of elements of $A$ in class $r\bmod6$. By Lemma~\ref{lem:crit}, a set $A$ with $\ell+2$ elements is free iff there are no classes $a\ne b$ with $\mathrm{cnt}_a,\mathrm{cnt}_b\ge1$ and $\sigma(A)\equiv2a+b$ and no class $a$ with $\mathrm{cnt}_a\ge2$ and $\sigma(A)\equiv3a$; a set with $\ell+1$ elements is free iff $\sigma(A)\not\equiv2a$ for every class with $\mathrm{cnt}_a\ge1$. So freeness depends only on the \emph{type} of $A$ (for each class: $0$, $1$ or $\ge2$ elements) and on $\sigma(A)\bmod6$.
