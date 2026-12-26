@@ -110,7 +110,7 @@ $\ell$ modulo about $m^2/2$.
 
 \paragraph{Formalization.}
 All results in this paper (Theorems~\ref{thm:odd}, \ref{thm:four}, \ref{thm:fourdvd}, \ref{thm:two}, \ref{thm:half} (except its last sentence, on periodicity), \ref{thm:three}, \ref{thm:six}; for Theorem~\ref{thm:value} the criteria, not the periodicity) have been formalized in Lean~4~\cite{Lean4} with
-Mathlib~\cite{Mathlib}; the code is available at \url{https://github.com/fdfzqyb/WS_p_2_l}. The formal proof of the parity lemma for
+Mathlib~\cite{Mathlib}; the code is available at \url{https://github.com/fdfzqyb/WS_p_2_l} and is archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25662340}, the DOI of all versions). The formal proof of the parity lemma for
 $4\mid m$ treats the extremal case (Step~4 of Theorem~\ref{thm:PL}) by the alternating-set argument given below.
 Section~\ref{sec:lean} describes precisely what was formalized.
 
@@ -484,7 +484,7 @@ For comparison, the values for more colours behave differently: e.g.\ $\WS_5(k,\
 
 \section{The Lean formalization}\label{sec:lean}
 
-The development is in the repository \url{https://github.com/fdfzqyb/WS_p_2_l} (directory \texttt{lean/}), written for Lean~4.36 and Mathlib. It builds without \texttt{sorry}, uses no \texttt{native\_decide}, and the main theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The development is in the repository \url{https://github.com/fdfzqyb/WS_p_2_l} (directory \texttt{lean/}), written for Lean~4.36 and Mathlib; the repository, including the paper, is archived on Zenodo with DOI \href{https://doi.org/10.5281/zenodo.25662340}{10.5281/zenodo.25662340} (the DOI of all versions, which always resolves to the latest). It builds without \texttt{sorry}, uses no \texttt{native\_decide}, and the main theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The definitions are \texttt{WSF m l S} (no $X\subseteq S$ with $|X|=\ell$ and $y\in S\setminus X$ with $\sum X\equiv y\ (m)$), \texttt{Feasible m l n} ($[n]$ is a disjoint union of two such sets) and \texttt{IsWS m l n} ($n$ is the greatest feasible number); the formal statements quantify over naturals with explicit hypotheses (for instance \texttt{Odd m}, \texttt{5 $\le$ m}, \texttt{m * (m + 3) $\le$ 4 * l}) exactly as in the theorems. The correspondence is as follows. (Conventions: Lean's \texttt{Nat} contains $0$ and the parameters \texttt{m}, \texttt{l} are arbitrary naturals, whereas in this paper $m,\ell\ge1$ and $\N=\{1,2,\dots\}$. This does not affect the statements: in \texttt{Feasible} the two parts cover \texttt{Icc 1 n}, so $0$ is never coloured, and the helper lemmas about arbitrary \texttt{Finset Nat} are more general than needed and are applied only to subsets of \texttt{Icc 1 n}; every theorem below carries explicit hypotheses $m\ge4$ (namely $m=4$, $m\ge5$ odd, $m\ge8$ with $4\mid m$, or $m\ge6$ with $m\equiv2\bmod4$) and $\ell\ge2$ or an inequality forcing $\ell$ large, so the degenerate values $m=0$ (where \texttt{[MOD 0]} is equality) and $\ell=0$ never occur; and \texttt{IsWS m l n} asks for the greatest element of $\{k:\texttt{Feasible m l k}\}$, which contains $k=0$, but the greatest element is at least $2\ell+1>0$.)
 \begin{itemize}[nosep]
 \item Theorem~\ref{thm:odd}: \texttt{isWS\_odd2}. Theorem~\ref{thm:four}: \texttt{isWS\_four\_odd}, \texttt{isWS\_four\_zero}, \texttt{isWS\_four\_two}.

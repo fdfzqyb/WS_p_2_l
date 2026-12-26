@@ -79,6 +79,8 @@ Lean's `ℕ` contains `0` and `m`, `l` are arbitrary naturals; the paper uses `m
 
 See `CITATION.cff` (GitHub's "Cite this repository" button) and `.zenodo.json` (metadata for the Zenodo archive).  Archived on Zenodo: version v1.0 is [10.5281/zenodo.25662341](https://doi.org/10.5281/zenodo.25662341); the DOI for all versions (it always resolves to the latest) is [10.5281/zenodo.25662340](https://doi.org/10.5281/zenodo.25662340).  The v1.0 archive is the repository at tag `v1.0` (commit `6d72f4a`).
 
+Changes: v1.1 adds the Zenodo DOI to the paper (introduction and Section 9); the mathematics and the Lean files are unchanged from v1.0.
+
 ## License
 
 Copyright 2026 Gerard Ni.
