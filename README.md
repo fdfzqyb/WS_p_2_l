@@ -71,6 +71,10 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
 * `data/` — tables of `WS_m(2,ℓ)`: brute force (`WS_m_2_l_table.txt`), and for `m ≡ 2 (mod 4)` the stable-regime
   tables from the class-level solver (`WS_m_2_l_table_m2mod4.txt`, `WS4_residues_m2mod4.txt`).
 
+## Conventions in the Lean statements
+
+Lean's `ℕ` contains `0` and `m`, `l` are arbitrary naturals; the paper uses `m, ℓ ≥ 1` and positive integers. This is harmless: `Feasible m l n` splits `Icc 1 n`, so `0` is never coloured; every headline theorem has explicit hypotheses (`m = 4`, or `m ≥ 5` odd, or `m ≥ 8` with `4 ∣ m`, or `m ≥ 6` with `m ≡ 2 mod 4`, together with `ℓ ≥ 2` or an inequality such as `m(m+3) ≤ 4ℓ`) that exclude the degenerate values `m = 0` (where `[MOD 0]` is equality) and `ℓ = 0`; and `IsWS m l n` takes the greatest element of `{k | Feasible m l k}`, which contains `k = 0` but whose greatest element is at least `2ℓ+1`.  The definitions are `WSF`, `Feasible`, `IsWS` in `lean/WSp2l/Basic.lean`; the Lean files have not been reviewed by a human.
+
 ## Citation
 
 See `CITATION.cff` (GitHub's "Cite this repository" button) and `.zenodo.json` (metadata for the Zenodo archive).  A DOI will be added here once the archive exists.
