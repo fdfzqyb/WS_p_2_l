@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Two-colour modular weak Schur numbers for large l"
+type: software
+authors:
+  - family-names: "Ni"
+    given-names: "Gerard"
+repository-code: "https://github.com/fdfzqyb/WS_p_2_l"
+abstract: >-
+  Exact values of the two-colour modular weak Schur numbers WS_m(2,l) for odd
+  moduli, for m = 4 and for multiples of 4 (large l), and structural results
+  (support lemma, exact finite criteria, periodicity) for m = 2 mod 4,
+  including m = 6. The repository contains the paper, a Lean 4 / Mathlib
+  formalization, and the computer searches. The mathematical arguments,
+  programs, Lean files and paper text were produced with AI assistance
+  (Claude Code); see the section "Use of AI tools" in the paper.
+keywords:
+  - weak Schur numbers
+  - modular Schur numbers
+  - sum-free sets
+  - Lean 4
+  - formal verification

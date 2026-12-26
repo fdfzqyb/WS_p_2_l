@@ -70,3 +70,7 @@ handles the saturated case (step 5) by a different, more formalization-friendly 
   CP-SAT solver (`ws_cls.py`) plus a full-class half-system search (`ws_fc.cpp`, `ws_fc4.cpp`).
 * `data/` — tables of `WS_m(2,ℓ)`: brute force (`WS_m_2_l_table.txt`), and for `m ≡ 2 (mod 4)` the stable-regime
   tables from the class-level solver (`WS_m_2_l_table_m2mod4.txt`, `WS4_residues_m2mod4.txt`).
+
+## Citation
+
+See `CITATION.cff` (GitHub's "Cite this repository" button) and `.zenodo.json` (metadata for the Zenodo archive).  A DOI will be added here once the archive exists.
