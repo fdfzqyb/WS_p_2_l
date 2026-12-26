@@ -77,7 +77,7 @@ Lean's `ℕ` contains `0` and `m`, `l` are arbitrary naturals; the paper uses `m
 
 ## Citation
 
-See `CITATION.cff` (GitHub's "Cite this repository" button) and `.zenodo.json` (metadata for the Zenodo archive).  A DOI will be added here once the archive exists.
+See `CITATION.cff` (GitHub's "Cite this repository" button) and `.zenodo.json` (metadata for the Zenodo archive).  Archived on Zenodo: version v1.0 is [10.5281/zenodo.25662341](https://doi.org/10.5281/zenodo.25662341); the DOI for all versions (it always resolves to the latest) is [10.5281/zenodo.25662340](https://doi.org/10.5281/zenodo.25662340).  The v1.0 archive is the repository at tag `v1.0` (commit `6d72f4a`).
 
 ## License
 
